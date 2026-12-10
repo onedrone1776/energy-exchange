@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology · Energy Exchange</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Energy<span>Exchange</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portal.html">Portal</a>
+        <a href="methodology.html" aria-current="page">Methodology</a>
+        <a href="data.html">Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap prose">
+    <h1>Methodology</h1>
+    <p class="lead">Every site figure starts from IT capacity and a few stated defaults. Reported values replace the defaults wherever operators publish them, and every estimate is labelled as one.</p>
+
+    <h2>Energy use</h2>
+    <pre>Energy (MWh/yr) = IT capacity (MW) × utilisation × PUE × 8,760 hours</pre>
+    <ul>
+      <li>Utilisation defaults to <b data-a="utilisation">60%</b>, an assumption for a typical colocation site.</li>
+      <li>PUE (power usage effectiveness) defaults to <b data-a="pueDefault">1.55</b>, near the global survey average reported by the <a href="https://intelligence.uptimeinstitute.com/resource/mapping-pue-trends-data-center-region-age-and-size">Uptime Institute</a>. An operator's published fleet PUE replaces it, for example Google's 1.09 in 2025.</li>
+    </ul>
+
+    <h2>Cost and premium</h2>
+    <ul>
+      <li>Energy cost = energy use × the grid zone's business tariff for large consumers.</li>
+      <li>Power premium = (business tariff − average wholesale price) ÷ average wholesale price. It reflects network charges, taxes and supplier margin.</li>
+    </ul>
+
+    <h2>Water and carbon</h2>
+    <pre>Water (m³/yr) = Energy (MWh/yr) × (on-site WUE + grid water intensity), both in litres per kWh</pre>
+    <ul>
+      <li>On-site water use effectiveness (WUE) defaults to <b data-a="wueOnsite">1.9</b> litres per kWh, a commonly cited industry average (<a href="https://eesi.org/articles/view/data-centers-and-water-consumption">EESI</a>).</li>
+      <li>Grid water intensity is the water used to generate the zone's electricity, from its generation mix.</li>
+      <li>CO₂ = energy use × the zone's average carbon intensity.</li>
+      <li>Water stress (0 to 5) follows <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a>.</li>
+    </ul>
+
+    <h2>Alternative energy score</h2>
+    <p>Each site is compared with up to four alternatives: a solar power purchase agreement (PPA), a wind PPA, hydro or geothermal where the zone has it, and solar plus battery. Each alternative still pays the zone's network charge, taken as the tariff minus the wholesale price.</p>
+    <pre>Alternative price = new-build energy cost + (tariff − wholesale price)</pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="t-left">Component</th><th>Weight</th><th class="t-left">What it measures</th></tr></thead>
+        <tbody>
+          <tr><td class="t-left">Cost saving</td><td data-w="cost">60%</td><td class="t-left">(tariff − alternative price) ÷ tariff</td></tr>
+          <tr><td class="t-left">Carbon reduction</td><td data-w="carbon">20%</td><td class="t-left">Drop in gCO₂/kWh compared with the zone average</td></tr>
+          <tr><td class="t-left">Water reduction</td><td data-w="water">15%</td><td class="t-left">Drop in grid water intensity, weighted up in high-stress basins</td></tr>
+          <tr><td class="t-left">Supply hours</td><td data-w="hours">5%</td><td class="t-left">Share of the year's hours the option can supply on its own</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Data quality labels</h2>
+    <ul>
+      <li><span class="pill">Live</span> measured and updated within the last hour.</li>
+      <li><span class="pill">Reported</span> published by an operator or regulator.</li>
+      <li><span class="pill">Estimated</span> calculated by the methods above.</li>
+      <li><span class="pill">Modelled</span> from a model or static atlas, such as solar potential.</li>
+    </ul>
+    <p class="sub">In this prototype, site capacities and zone prices are sample values, so every site figure is an estimate.</p>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a></div></footer>
+
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/metrics.js"></script>
+  <script>
+    (function () {
+      const A = EE.ASSUMPTIONS;
+      const set = (sel, v) => document.querySelectorAll(sel).forEach((el) => { el.textContent = v; });
+      set('[data-a="utilisation"]', Math.round(A.utilisation * 100) + '%');
+      set('[data-a="pueDefault"]', String(A.pueDefault));
+      set('[data-a="wueOnsite"]', String(A.wueOnsite));
+      document.querySelectorAll('[data-w]').forEach((td) => { td.textContent = Math.round(A.weights[td.dataset.w] * 100) + '%'; });
+    })();
+  </script>
+</body>
+</html>

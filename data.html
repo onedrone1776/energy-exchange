@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data and sources · Energy Exchange</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Energy<span>Exchange</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portal.html">Portal</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="data.html" aria-current="page">Data</a>
+      </nav>
+    </div>
+  </header>
+  <div class="banner"><div class="wrap">Prototype: the files below hold sample values, not measurements.</div></div>
+
+  <main class="wrap">
+    <h1>Data and sources</h1>
+    <p class="lead">Download the prototype's data files, see what each field means, and see which public sources the live version will draw on.</p>
+
+    <section class="section">
+      <h2>Downloads</h2>
+      <div class="grid four">
+        <div class="card"><h3>Sites</h3><p class="sub">50 sample data center sites with operator, location, grid zone, IT capacity and reported PUE.</p><p><a class="btn secondary" href="data/sites.csv" download>sites.csv</a></p></div>
+        <div class="card"><h3>Grid zones</h3><p class="sub">31 zones with prices, carbon, water, water stress and the cost of new solar, wind and hydro.</p><p><a class="btn secondary" href="data/zones.csv" download>zones.csv</a></p></div>
+        <div class="card"><h3>Site estimates</h3><p class="sub">Energy, cost, premium, water, CO₂ and best alternative per site, from the portal's Download CSV button.</p><p><a class="btn secondary" href="portal.html">Open the portal</a></p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Field guide</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th class="t-left">File</th><th class="t-left">Field</th><th class="t-left">Meaning</th><th class="t-left">Unit</th></tr></thead>
+          <tbody>
+            <tr><td class="t-left">sites</td><td class="t-left">it_mw</td><td class="t-left">IT capacity of the site</td><td class="t-left">MW</td></tr>
+            <tr><td class="t-left">sites</td><td class="t-left">reported_pue</td><td class="t-left">Operator's published fleet PUE; blank means the default is used</td><td class="t-left">ratio</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">wholesale_usd_mwh</td><td class="t-left">Average wholesale power price</td><td class="t-left">US$/MWh</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">tariff_usd_mwh</td><td class="t-left">Business tariff for large consumers, before VAT</td><td class="t-left">US$/MWh</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">carbon_g_kwh</td><td class="t-left">Average grid carbon intensity</td><td class="t-left">gCO₂/kWh</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">renewable_pct</td><td class="t-left">Renewable share of generation</td><td class="t-left">%</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">grid_water_l_kwh</td><td class="t-left">Water used to generate the zone's electricity</td><td class="t-left">L/kWh</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">water_stress</td><td class="t-left">Baseline water stress score</td><td class="t-left">0 to 5</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">solar_ppa_usd_mwh, wind_ppa_usd_mwh</td><td class="t-left">Cost of new solar or wind energy, before network charges</td><td class="t-left">US$/MWh</td></tr>
+            <tr><td class="t-left">zones</td><td class="t-left">firm_clean, firm_clean_usd_mwh</td><td class="t-left">Firm clean supply available (hydro or geothermal) and its cost</td><td class="t-left">US$/MWh</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Sources for the live version</h2>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th class="t-left">Source</th><th class="t-left">Region</th><th class="t-left">What it gives</th><th class="t-left">Update speed</th></tr></thead>
+          <tbody>
+            <tr><td class="t-left"><a href="https://www.eia.gov/electricity/930-content/about.html">EIA-930 Hourly Grid Monitor</a></td><td class="t-left">North America</td><td class="t-left">US demand, generation by fuel, CO₂</td><td class="t-left">Hourly</td></tr>
+            <tr><td class="t-left"><a href="https://pypi.org/project/gridstatus">ISO markets via gridstatus</a></td><td class="t-left">North America</td><td class="t-left">Wholesale prices, load, fuel mix</td><td class="t-left">5 to 15 minutes</td></tr>
+            <tr><td class="t-left"><a href="https://energy-information.canada.ca/en/resources/high-frequency-electricity-data">Canada high-frequency electricity data</a></td><td class="t-left">North America</td><td class="t-left">Provincial load and production</td><td class="t-left">Minutes to hourly</td></tr>
+            <tr><td class="t-left"><a href="https://transparency.entsoe.eu/content/static_content/Static%20content/faq/FAQ.html">ENTSO-E Transparency Platform</a></td><td class="t-left">EMEA</td><td class="t-left">Day-ahead prices, load, generation</td><td class="t-left">15 to 60 minutes</td></tr>
+            <tr><td class="t-left"><a href="https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en">EU data centre database</a></td><td class="t-left">EMEA</td><td class="t-left">Reported data centre energy and water</td><td class="t-left">Yearly</td></tr>
+            <tr><td class="t-left"><a href="https://db.nomics.world/Eurostat/nrg_pc_205">Eurostat non-household prices</a></td><td class="t-left">EMEA</td><td class="t-left">Business electricity prices</td><td class="t-left">Twice a year</td></tr>
+            <tr><td class="t-left"><a href="https://registry.opendata.aws/ons-opendata-portal/">ONS open data</a></td><td class="t-left">South America</td><td class="t-left">Brazil generation, load, marginal cost, reservoirs</td><td class="t-left">Daily</td></tr>
+            <tr><td class="t-left"><a href="https://www.valoraanalitik.com/xm-sinergox-informacion-sector-electrico-colombiano-solo-lugar/">XM Sinergox</a></td><td class="t-left">South America</td><td class="t-left">Colombia demand, prices, hydrology</td><td class="t-left">Hourly to daily</td></tr>
+            <tr><td class="t-left"><a href="https://www.eskom.co.za/dataportal/">Eskom Data Portal</a></td><td class="t-left">Africa</td><td class="t-left">South Africa demand and renewables</td><td class="t-left">Daily</td></tr>
+            <tr><td class="t-left"><a href="https://ember-energy.org/data/api">Ember API</a></td><td class="t-left">All</td><td class="t-left">Generation mix and carbon intensity by country</td><td class="t-left">Monthly to yearly</td></tr>
+            <tr><td class="t-left"><a href="https://electricitymaps.com/free-tier">Electricity Maps</a></td><td class="t-left">All</td><td class="t-left">Live grid carbon intensity</td><td class="t-left">Live</td></tr>
+            <tr><td class="t-left"><a href="https://iea.org/reports/energy-and-ai/energy-demand-from-ai">IEA Energy and AI</a></td><td class="t-left">All</td><td class="t-left">Data center electricity by region</td><td class="t-left">Yearly</td></tr>
+            <tr><td class="t-left"><a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a></td><td class="t-left">All</td><td class="t-left">Water stress and drought risk</td><td class="t-left">Static</td></tr>
+            <tr><td class="t-left"><a href="https://en.wikipedia.org/wiki/Global_Solar_Atlas">Global Solar Atlas</a> and Global Wind Atlas</td><td class="t-left">All</td><td class="t-left">Solar and wind potential</td><td class="t-left">Static</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a></div></footer>
+</body>
+</html>

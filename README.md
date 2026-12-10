@@ -10,6 +10,8 @@ A prototype website and portal that shows how data centers use electricity and w
 | --- | --- |
 | `index.html` | Home: what the project measures and headline totals |
 | `portal.html` | Portal: region filter, search, totals, site map, power premium by grid zone, top savings, sortable site table, CSV download |
+| `methodology.html` | How every estimate and the alternative score are calculated |
+| `data.html` | Data downloads, field guide and the sources for the live version |
 
 ## Run it locally
 
@@ -59,4 +61,3 @@ All logic is in `assets/js/metrics.js`.
 
 1. Replace the sample site list with a maintained site database.
 2. Add scheduled jobs that pull live grid prices and carbon intensity into `data/`.
-3. Add methodology and data source pages to the site.
