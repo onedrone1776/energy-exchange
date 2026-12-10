@@ -28,6 +28,46 @@
     return { sites, zones };
   }
 
+  // Run report written by the hourly data job; null when it is missing.
+  async function loadStatus() {
+    try { return await d3.json(base + 'status.json'); } catch (e) { return null; }
+  }
+
+  const TRACKED = [
+    ['wholesale_usd_mwh', 'Wholesale price'],
+    ['carbon_g_kwh', 'Carbon intensity'],
+    ['renewable_pct', 'Renewable share']
+  ];
+  const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', sample: 'Sample' };
+
+  // How many zone values come from a refreshed source rather than the sample.
+  function freshness(zones) {
+    let refreshed = 0, total = 0;
+    const sources = new Set();
+    zones.forEach((z) => TRACKED.forEach(([f]) => {
+      total++;
+      const label = z[f + '_label'] || 'sample';
+      if (label !== 'sample') {
+        refreshed++;
+        if (z[f + '_source']) sources.add(z[f + '_source'].replace(/ \(.*\)$/, '').replace(/ mix$/, ''));
+      }
+    }));
+    return { refreshed, total, sources: [...sources].sort() };
+  }
+
+  // "2026-12-10T21" or a full timestamp, shown as "2026-12-10 21:00".
+  function asOf(v) {
+    v = (v || '').slice(0, 16).replace('T', ' ');
+    return /\d{4}-\d\d-\d\d \d\d$/.test(v) ? v + ':00' : v;
+  }
+
+  // "Ember (monthly), Reported, 2026-09-01" for one zone field.
+  function provenance(z, field) {
+    const label = z[field + '_label'] || 'sample';
+    if (label === 'sample') return 'Sample value';
+    return [z[field + '_source'], LABELS[label] || label, asOf(z[field + '_as_of'])].filter(Boolean).join(', ');
+  }
+
   function loadBasemap() {
     return d3.csv(base + 'basemap.csv');
   }
@@ -101,7 +141,7 @@
     const used = new Set(rows.map((d) => d.zone));
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const w = +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100) };
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, 'wholesale_usd_mwh') };
     }).sort((a, b) => b.premium_pct - a.premium_pct);
   }
 
@@ -109,5 +149,5 @@
   const fmt = d3.format(',');
   const fmt1 = d3.format(',.1f');
 
-  window.EE = { ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadBasemap, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  window.EE = { TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadBasemap, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();

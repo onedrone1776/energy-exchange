@@ -26,14 +26,16 @@ No build step or package install is needed. D3 v7 is included in `assets/js/`.
 
 ## Publish with GitHub Pages
 
-`.github/workflows/pages.yml` deploys the site on every push to `main`. To turn it on, open **Settings → Pages** in this repository and set **Source** to **GitHub Actions**. GitHub Pages on a private repository needs a paid GitHub plan; on a free plan, make the repository public first.
+`.github/workflows/pages.yml` deploys the site on every push to `main`. To turn it on, open **Settings → Pages** in this repository and set **Source** to **GitHub Actions**. The site is meant to be public: make the repository public under **Settings → General → Danger Zone → Change visibility** (Pages on a private repository needs a paid GitHub plan).
 
 ## Data
 
 | File | Contents |
 | --- | --- |
 | `data/sites.csv` | 50 sample sites: operator, city, grid zone, coordinates, IT capacity (MW), reported fleet PUE where published |
-| `data/zones.csv` | 31 grid zones: wholesale price, business tariff (US$/MWh), carbon intensity (gCO₂/kWh), renewable share, grid water intensity (L/kWh), water stress (0 to 5), new solar, wind and hydro or geothermal costs |
+| `data/zones.csv` | Refreshed by the hourly data job (see Live data). 31 grid zones: wholesale price, business tariff (US$/MWh), carbon intensity (gCO₂/kWh), renewable share, grid water intensity (L/kWh), water stress (0 to 5), new solar, wind and hydro or geothermal costs |
+| `data/status.json` | Report of the last data run: which providers worked and how many values they refreshed |
+| `data/baseline/zones_sample.csv` | The fixed sample zone values the data job starts from |
 | `data/basemap.csv` | Hand-simplified continent outlines for the map background |
 
 ## Methodology
@@ -57,7 +59,38 @@ All logic is in `assets/js/metrics.js`.
 | South America | ONS open data (Brazil), CCEE, XM (Colombia), CAMMESA (Argentina), Coordinador Eléctrico Nacional (Chile) |
 | Africa | Eskom Data Portal, World Bank Africa Electricity Grids Explorer |
 
+## Live data (phase 1: free sources)
+
+`.github/workflows/ingest.yml` runs every hour. It runs `python -m pipeline.run`, which:
+
+1. Starts from `data/baseline/zones_sample.csv` and the last published `data/zones.csv`.
+2. Asks each provider whose key is set for fresh values. A provider without a key is skipped, and a failing provider never stops the run.
+3. Writes `data/zones.csv` with a `_source`, `_as_of` and `_label` column for each refreshed field (wholesale price, carbon intensity, renewable share), and `data/status.json` with the run report.
+4. Commits the files when the zone table changed, then redeploys the site.
+
+A value that could not be refreshed keeps its last good value. The portal and the data page show which values are live, reported, estimated or sample, and when.
+
+| Provider | Zones | Fields | Key (repository secret) | Cost |
+| --- | --- | --- | --- | --- |
+| [Ember](https://ember-energy.org/data/api/) | Countries outside the live feeds (Latin America, Africa, Middle East, GB, Mexico) | Carbon intensity, renewable share (monthly) | `EMBER_API_KEY` | Free |
+| [EIA-930](https://www.eia.gov/opendata/register.php) | US balancing authorities | Renewable share (live), carbon intensity (estimated from the mix) | `EIA_API_KEY` | Free |
+| [ENTSO-E](https://transparency.entsoe.eu) | EU and Nordic bidding zones | Day-ahead price in US$ (ECB rate), renewable share, carbon (estimated) | `ENTSOE_API_KEY` | Free (request API access by email after registering) |
+| [Electricity Maps](https://www.electricitymaps.com/data-portal) | Any zone in `pipeline/config.py` | Live carbon intensity, overrides the free values | `ELECTRICITYMAPS_API_KEY` | Paid, optional upgrade |
+
+Add keys under **Settings → Secrets and variables → Actions → New repository secret**. To upgrade to a paid service later, add its key; no code change is needed for Electricity Maps. Other paid providers go in `pipeline/providers/` and return `Update` records.
+
+Run it yourself:
+
+```sh
+pip install -r pipeline/requirements.txt
+EIA_API_KEY=... python -m pipeline.run
+pip install pytest && python -m pytest tests
+```
+
+Business tariffs, water and alternative energy prices stay sample values in this phase.
+
 ## Next steps
 
 1. Replace the sample site list with a maintained site database.
-2. Add scheduled jobs that pull live grid prices and carbon intensity into `data/`.
+2. Add free tariff sources (Eurostat, EIA retail prices) and water stress from WRI Aqueduct.
+3. Phase 2: move the data into a database with an API when hourly history is needed.

@@ -18,11 +18,11 @@
       </nav>
     </div>
   </header>
-  <div class="banner"><div class="wrap">Prototype: the files below hold sample values, not measurements.</div></div>
+  <div class="banner"><div class="wrap">Grid values refresh hourly from free public sources once their API keys are set; everything else is sample data.</div></div>
 
   <main class="wrap">
     <h1>Data and sources</h1>
-    <p class="lead">Download the prototype's data files, see what each field means, and see which public sources the live version will draw on.</p>
+    <p class="lead">Download the data files, see how fresh each grid value is and where it came from, and see what each field means.</p>
 
     <section class="section">
       <h2>Downloads</h2>
@@ -31,6 +31,19 @@
         <div class="card"><h3>Grid zones</h3><p class="sub">31 zones with prices, carbon, water, water stress and the cost of new solar, wind and hydro.</p><p><a class="btn secondary" href="data/zones.csv" download>zones.csv</a></p></div>
         <div class="card"><h3>Site estimates</h3><p class="sub">Energy, cost, premium, water, CO₂ and best alternative per site, from the portal's Download CSV button.</p><p><a class="btn secondary" href="portal.html">Open the portal</a></p></div>
       </div>
+    </section>
+
+    <section class="section" id="freshness">
+      <h2>Data freshness</h2>
+      <p class="sub" id="run-summary">Loading the latest data run…</p>
+      <div class="grid four" id="providers"></div>
+      <div class="card table-wrap" style="margin-top:16px">
+        <table>
+          <thead><tr><th class="t-left">Zone</th><th class="t-left">Region</th><th class="t-left">Wholesale price</th><th class="t-left">Carbon intensity</th><th class="t-left">Renewable share</th></tr></thead>
+          <tbody id="fresh-rows"></tbody>
+        </table>
+      </div>
+      <p class="sub">Live: read from a grid operator feed. Reported: published by a data provider, usually monthly. Estimated: worked out from the generation mix with standard emission factors. Sample: a fixed prototype value. Tariffs, water and alternative prices are sample values in this phase.</p>
     </section>
 
     <section class="section">
@@ -55,15 +68,18 @@
     </section>
 
     <section class="section">
-      <h2>Sources for the live version</h2>
+      <h2>Sources</h2>
       <div class="card table-wrap">
         <table>
           <thead><tr><th class="t-left">Source</th><th class="t-left">Region</th><th class="t-left">What it gives</th><th class="t-left">Update speed</th></tr></thead>
           <tbody>
-            <tr><td class="t-left"><a href="https://www.eia.gov/electricity/930-content/about.html">EIA-930 Hourly Grid Monitor</a></td><td class="t-left">North America</td><td class="t-left">US demand, generation by fuel, CO₂</td><td class="t-left">Hourly</td></tr>
+            <tr><td class="t-left"><a href="https://www.eia.gov/electricity/930-content/about.html">EIA-930 Hourly Grid Monitor</a> <span class="sub">(in use, free)</span></td><td class="t-left">North America</td><td class="t-left">US demand, generation by fuel, CO₂</td><td class="t-left">Hourly</td></tr>
+            <tr><td class="t-left"><a href="https://ember-energy.org/data/api/">Ember electricity data</a> <span class="sub">(in use, free, CC BY 4.0)</span></td><td class="t-left">All</td><td class="t-left">Monthly carbon intensity and renewable share by country</td><td class="t-left">Monthly</td></tr>
+            <tr><td class="t-left"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB euro reference rates</a> <span class="sub">(in use, free)</span></td><td class="t-left">All</td><td class="t-left">Euro to US dollar conversion</td><td class="t-left">Daily</td></tr>
+            <tr><td class="t-left"><a href="https://www.electricitymaps.com/data-portal">Electricity Maps</a> <span class="sub">(optional paid upgrade)</span></td><td class="t-left">All</td><td class="t-left">Real-time carbon intensity by grid zone</td><td class="t-left">Hourly or faster</td></tr>
             <tr><td class="t-left"><a href="https://pypi.org/project/gridstatus">ISO markets via gridstatus</a></td><td class="t-left">North America</td><td class="t-left">Wholesale prices, load, fuel mix</td><td class="t-left">5 to 15 minutes</td></tr>
             <tr><td class="t-left"><a href="https://energy-information.canada.ca/en/resources/high-frequency-electricity-data">Canada high-frequency electricity data</a></td><td class="t-left">North America</td><td class="t-left">Provincial load and production</td><td class="t-left">Minutes to hourly</td></tr>
-            <tr><td class="t-left"><a href="https://transparency.entsoe.eu/content/static_content/Static%20content/faq/FAQ.html">ENTSO-E Transparency Platform</a></td><td class="t-left">EMEA</td><td class="t-left">Day-ahead prices, load, generation</td><td class="t-left">15 to 60 minutes</td></tr>
+            <tr><td class="t-left"><a href="https://transparency.entsoe.eu/content/static_content/Static%20content/faq/FAQ.html">ENTSO-E Transparency Platform</a> <span class="sub">(in use, free)</span></td><td class="t-left">EMEA</td><td class="t-left">Day-ahead prices, load, generation</td><td class="t-left">15 to 60 minutes</td></tr>
             <tr><td class="t-left"><a href="https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en">EU data centre database</a></td><td class="t-left">EMEA</td><td class="t-left">Reported data centre energy and water</td><td class="t-left">Yearly</td></tr>
             <tr><td class="t-left"><a href="https://db.nomics.world/Eurostat/nrg_pc_205">Eurostat non-household prices</a></td><td class="t-left">EMEA</td><td class="t-left">Business electricity prices</td><td class="t-left">Twice a year</td></tr>
             <tr><td class="t-left"><a href="https://registry.opendata.aws/ons-opendata-portal/">ONS open data</a></td><td class="t-left">South America</td><td class="t-left">Brazil generation, load, marginal cost, reservoirs</td><td class="t-left">Daily</td></tr>
@@ -79,6 +95,9 @@
       </div>
     </section>
   </main>
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/metrics.js"></script>
+  <script src="assets/js/data-status.js"></script>
 
   <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a></div></footer>
 </body>

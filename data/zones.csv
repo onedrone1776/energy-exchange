@@ -1,32 +1,32 @@
-zone,zone_name,region,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct,grid_water_l_kwh,water_stress,solar_ppa_usd_mwh,wind_ppa_usd_mwh,firm_clean,firm_clean_usd_mwh
-US-VA,Virginia (PJM),North America,55,85,330,12,2.0,2.0,55,50,,
-US-TX,Texas (ERCOT),North America,40,75,370,32,1.6,3.0,40,35,,
-US-OR,Oregon (Northwest),North America,45,70,230,65,2.5,1.0,55,50,Hydro,50
-US-AZ,Arizona,North America,50,85,380,20,2.2,4.5,38,55,,
-US-CA,California (CAISO),North America,60,160,210,55,1.5,4.0,45,60,,
-US-IL,Illinois (PJM),North America,45,80,290,15,2.5,1.5,60,45,,
-US-OH,Ohio (PJM),North America,50,80,520,5,2.0,1.0,60,55,,
-US-GA,Georgia (Southeast),North America,45,80,380,10,2.3,1.5,50,70,,
-CA-QC,Quebec,North America,30,50,2,99,1.0,0.5,70,60,Hydro,45
-CA-ON,Ontario,North America,35,95,60,35,2.0,1.0,75,60,,
-MX-QRO,Mexico (Queretaro),North America,55,110,400,25,1.5,4.5,40,45,,
-IE,Ireland,EMEA,120,190,280,40,0.8,0.5,80,70,,
-GB,Great Britain,EMEA,95,200,140,50,0.6,2.0,70,65,,
-NL,Netherlands,EMEA,85,150,280,50,0.7,1.5,65,60,,
-DE,Germany,EMEA,85,170,330,55,1.0,2.0,55,65,,
-FR,France,EMEA,60,120,30,25,2.5,2.0,60,65,,
-SE,Sweden,EMEA,40,80,20,70,1.0,0.5,70,40,Hydro,40
-NO,Norway,EMEA,40,70,25,98,0.5,0.5,90,40,Hydro,35
-ES,Spain,EMEA,65,120,120,55,0.8,4.0,40,50,,
-IT,Italy,EMEA,110,190,270,45,0.8,3.5,50,70,,
-AE,United Arab Emirates,EMEA,50,75,400,10,0.5,5.0,25,60,,
-SA,Saudi Arabia,EMEA,40,50,550,2,0.5,5.0,20,45,,
-BR,Brazil,South America,40,95,60,88,3.0,2.5,37,30,Hydro,35
-CL,Chile,South America,60,110,250,65,1.0,4.5,30,40,,
-CO,Colombia,South America,70,130,150,70,2.0,1.0,45,60,Hydro,55
-AR,Argentina,South America,45,80,330,25,1.5,2.0,45,35,,
-ZA,South Africa,Africa,70,95,700,12,1.4,4.0,40,45,,
-NG,Nigeria,Africa,80,150,400,20,1.0,1.5,50,80,,
-KE,Kenya,Africa,90,150,90,90,1.5,3.0,50,55,Geothermal,75
-EG,Egypt,Africa,50,70,450,12,1.0,5.0,30,35,,
-GH,Ghana,Africa,90,150,400,40,1.5,1.5,55,80,,
+zone,zone_name,region,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct,grid_water_l_kwh,water_stress,solar_ppa_usd_mwh,wind_ppa_usd_mwh,firm_clean,firm_clean_usd_mwh,wholesale_usd_mwh_source,wholesale_usd_mwh_as_of,wholesale_usd_mwh_label,carbon_g_kwh_source,carbon_g_kwh_as_of,carbon_g_kwh_label,renewable_pct_source,renewable_pct_as_of,renewable_pct_label
+US-VA,Virginia (PJM),North America,55,85,330,12,2.0,2.0,55,50,,,Sample,,sample,Sample,,sample,Sample,,sample
+US-TX,Texas (ERCOT),North America,40,75,370,32,1.6,3.0,40,35,,,Sample,,sample,Sample,,sample,Sample,,sample
+US-OR,Oregon (Northwest),North America,45,70,230,65,2.5,1.0,55,50,Hydro,50,Sample,,sample,Sample,,sample,Sample,,sample
+US-AZ,Arizona,North America,50,85,380,20,2.2,4.5,38,55,,,Sample,,sample,Sample,,sample,Sample,,sample
+US-CA,California (CAISO),North America,60,160,210,55,1.5,4.0,45,60,,,Sample,,sample,Sample,,sample,Sample,,sample
+US-IL,Illinois (PJM),North America,45,80,290,15,2.5,1.5,60,45,,,Sample,,sample,Sample,,sample,Sample,,sample
+US-OH,Ohio (PJM),North America,50,80,520,5,2.0,1.0,60,55,,,Sample,,sample,Sample,,sample,Sample,,sample
+US-GA,Georgia (Southeast),North America,45,80,380,10,2.3,1.5,50,70,,,Sample,,sample,Sample,,sample,Sample,,sample
+CA-QC,Quebec,North America,30,50,2,99,1.0,0.5,70,60,Hydro,45,Sample,,sample,Sample,,sample,Sample,,sample
+CA-ON,Ontario,North America,35,95,60,35,2.0,1.0,75,60,,,Sample,,sample,Sample,,sample,Sample,,sample
+MX-QRO,Mexico (Queretaro),North America,55,110,400,25,1.5,4.5,40,45,,,Sample,,sample,Sample,,sample,Sample,,sample
+IE,Ireland,EMEA,120,190,280,40,0.8,0.5,80,70,,,Sample,,sample,Sample,,sample,Sample,,sample
+GB,Great Britain,EMEA,95,200,140,50,0.6,2.0,70,65,,,Sample,,sample,Sample,,sample,Sample,,sample
+NL,Netherlands,EMEA,85,150,280,50,0.7,1.5,65,60,,,Sample,,sample,Sample,,sample,Sample,,sample
+DE,Germany,EMEA,85,170,330,55,1.0,2.0,55,65,,,Sample,,sample,Sample,,sample,Sample,,sample
+FR,France,EMEA,60,120,30,25,2.5,2.0,60,65,,,Sample,,sample,Sample,,sample,Sample,,sample
+SE,Sweden,EMEA,40,80,20,70,1.0,0.5,70,40,Hydro,40,Sample,,sample,Sample,,sample,Sample,,sample
+NO,Norway,EMEA,40,70,25,98,0.5,0.5,90,40,Hydro,35,Sample,,sample,Sample,,sample,Sample,,sample
+ES,Spain,EMEA,65,120,120,55,0.8,4.0,40,50,,,Sample,,sample,Sample,,sample,Sample,,sample
+IT,Italy,EMEA,110,190,270,45,0.8,3.5,50,70,,,Sample,,sample,Sample,,sample,Sample,,sample
+AE,United Arab Emirates,EMEA,50,75,400,10,0.5,5.0,25,60,,,Sample,,sample,Sample,,sample,Sample,,sample
+SA,Saudi Arabia,EMEA,40,50,550,2,0.5,5.0,20,45,,,Sample,,sample,Sample,,sample,Sample,,sample
+BR,Brazil,South America,40,95,60,88,3.0,2.5,37,30,Hydro,35,Sample,,sample,Sample,,sample,Sample,,sample
+CL,Chile,South America,60,110,250,65,1.0,4.5,30,40,,,Sample,,sample,Sample,,sample,Sample,,sample
+CO,Colombia,South America,70,130,150,70,2.0,1.0,45,60,Hydro,55,Sample,,sample,Sample,,sample,Sample,,sample
+AR,Argentina,South America,45,80,330,25,1.5,2.0,45,35,,,Sample,,sample,Sample,,sample,Sample,,sample
+ZA,South Africa,Africa,70,95,700,12,1.4,4.0,40,45,,,Sample,,sample,Sample,,sample,Sample,,sample
+NG,Nigeria,Africa,80,150,400,20,1.0,1.5,50,80,,,Sample,,sample,Sample,,sample,Sample,,sample
+KE,Kenya,Africa,90,150,90,90,1.5,3.0,50,55,Geothermal,75,Sample,,sample,Sample,,sample,Sample,,sample
+EG,Egypt,Africa,50,70,450,12,1.0,5.0,30,35,,,Sample,,sample,Sample,,sample,Sample,,sample
+GH,Ghana,Africa,90,150,400,40,1.5,1.5,55,80,,,Sample,,sample,Sample,,sample,Sample,,sample

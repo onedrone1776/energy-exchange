@@ -1,0 +1,108 @@
+"""Offline tests for the data pipeline: no network, no keys."""
+import pandas as pd
+import pytest
+
+from pipeline import build, run
+from pipeline.mix import entsoe_category, summarise
+from pipeline.providers import Update, eia, ember, entsoe_eu, fx
+
+ECB_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<gesmes:Envelope xmlns:gesmes="http://www.gesmes.org/xml/2002-08-01" xmlns="http://www.ecb.int/vocabulary/2002-08-01/eurofxref">
+  <Cube><Cube time="2026-12-09"><Cube currency="USD" rate="1.0832"/><Cube currency="GBP" rate="0.8461"/></Cube></Cube>
+</gesmes:Envelope>"""
+
+
+def test_summarise_mix():
+    renewable, carbon = summarise({"solar": 25, "wind": 25, "nuclear": 25, "gas": 25})
+    assert renewable == 50.0
+    assert carbon == round(25 * 450 / 100)
+
+
+def test_summarise_empty_mix():
+    assert summarise({"gas": 0, "coal": -5}) is None
+
+
+def test_entsoe_category_skips_pumped_storage():
+    assert entsoe_category("Hydro Pumped Storage") is None
+    assert entsoe_category("Fossil Brown coal/Lignite") == "lignite"
+    assert entsoe_category("Wind Offshore") == "wind"
+    assert entsoe_category("Fossil Gas") == "gas"
+
+
+def test_fx_parse():
+    date, rates = fx.parse(ECB_XML)
+    assert date == "2026-12-09"
+    assert rates["USD"] == pytest.approx(1.0832)
+
+
+def test_eia_mix_from_rows():
+    rows = [
+        {"period": "2026-12-10T01", "fueltype": "SUN", "value": "100"},
+        {"period": "2026-12-10T02", "fueltype": "NG", "value": "300"},
+        {"period": "2026-12-10T00", "fueltype": "XYZ", "value": "bad"},
+    ]
+    mix, latest = eia.mix_from_rows(rows)
+    assert mix == {"solar": 100.0, "gas": 300.0}
+    assert latest == "2026-12-10T02"
+
+
+def test_entsoe_mix_from_multiindex_frame():
+    cols = pd.MultiIndex.from_tuples([
+        ("Solar", "Actual Aggregated"), ("Solar", "Actual Consumption"),
+        ("Fossil Gas", "Actual Aggregated"), ("Hydro Pumped Storage", "Actual Aggregated"),
+    ])
+    df = pd.DataFrame([[10, 99, 30, 50], [20, 99, 30, 50]], columns=cols)
+    assert entsoe_eu.mix_from_frame(df) == {"solar": 30.0, "gas": 60.0}
+
+
+def test_entsoe_run_with_fake_client():
+    idx = pd.date_range("2026-12-01", periods=3, freq="h", tz="UTC")
+
+    class Fake:
+        def query_day_ahead_prices(self, area, start, end):
+            return pd.Series([80.0, 100.0, 120.0], index=idx)
+
+        def query_generation(self, area, start, end):
+            return pd.DataFrame({"Wind Onshore": [50, 50, 50], "Fossil Gas": [50, 50, 50]}, index=idx)
+
+    updates, errors = entsoe_eu.run("k", 1.1, client=Fake(), now=pd.Timestamp("2026-12-10T12:30", tz="UTC"))
+    assert not errors
+    prices = [u for u in updates if u.field == "wholesale_usd_mwh"]
+    assert prices and prices[0].value == pytest.approx(110.0)
+    assert {u.label for u in updates} == {"live", "estimated"}
+
+
+def test_ember_latest_by_country():
+    rows = [
+        {"entity_code": "BRA", "date": "2026-08-01", "emissions_intensity_gco2_per_kwh": 90},
+        {"entity_code": "BRA", "date": "2026-09-01", "emissions_intensity_gco2_per_kwh": 95},
+        {"entity_code": "ZAF", "date": "2026-09-01", "emissions_intensity_gco2_per_kwh": None},
+    ]
+    assert ember.latest_by_country(rows, ember.carbon_value) == {"BRA": ("2026-09-01", 95.0)}
+    gen = [{"entity_code": "BRA", "date": "2026-09-01", "series": "Renewables", "share_of_generation_pct": 88.4},
+           {"entity_code": "BRA", "date": "2026-09-01", "series": "Coal", "share_of_generation_pct": 2}]
+    assert ember.latest_by_country(gen, ember.renewable_value) == {"BRA": ("2026-09-01", 88.4)}
+
+
+BASE = "zone,zone_name,wholesale_usd_mwh,carbon_g_kwh,renewable_pct\nUS-VA,Virginia,55,330,12\nBR,Brazil,30,100,80\n"
+
+
+def test_merge_applies_updates_and_keeps_last_good():
+    base = build.read_rows(BASE)
+    rows, applied = build.merge(base, [], [
+        Update("US-VA", "carbon_g_kwh", 310, "EIA", "2026-12-10T02", "estimated"),
+        Update("NOWHERE", "carbon_g_kwh", 1, "x", "", "live"),
+    ])
+    assert applied == 1
+    va = rows[0]
+    assert va["carbon_g_kwh"] == "310" and va["carbon_g_kwh_label"] == "estimated"
+    assert va["renewable_pct_label"] == "sample"
+    # next run with no updates keeps the refreshed value, not the sample
+    again, _ = build.merge(base, build.read_rows(build.to_csv(rows, list(base[0]))), [])
+    assert again[0]["carbon_g_kwh"] == "310" and again[0]["carbon_g_kwh_source"] == "EIA"
+
+
+def test_redact_hides_keys(monkeypatch):
+    monkeypatch.setenv("EIA_API_KEY", "SECRET123")
+    msg = run.redact("404 for url https://api.eia.gov/v2/x?api_key=SECRET123&start=1 and token=abc")
+    assert "SECRET123" not in msg and "abc" not in msg

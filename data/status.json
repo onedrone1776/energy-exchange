@@ -1,0 +1,28 @@
+{
+  "run_at": "2026-12-10T23:29:53Z",
+  "providers": [
+    {
+      "name": "Ember",
+      "status": "skipped",
+      "reason": "EMBER_API_KEY not set"
+    },
+    {
+      "name": "EIA-930",
+      "status": "skipped",
+      "reason": "EIA_API_KEY not set"
+    },
+    {
+      "name": "ENTSO-E",
+      "status": "skipped",
+      "reason": "ENTSOE_API_KEY not set"
+    },
+    {
+      "name": "Electricity Maps",
+      "status": "skipped",
+      "reason": "ELECTRICITYMAPS_API_KEY not set"
+    }
+  ],
+  "values_applied": 0,
+  "zones_refreshed": 0,
+  "zones_total": 31
+}

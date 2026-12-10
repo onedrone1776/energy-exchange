@@ -1,0 +1,64 @@
+name: Refresh grid data
+
+# Runs the free-source data jobs every hour, commits the refreshed zone table,
+# then redeploys the site. Providers whose API key secret is missing are skipped,
+# so the site keeps working on sample or last-good values.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: Run data jobs
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
+          EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
+          # Optional paid upgrade: add this secret to switch carbon data to Electricity Maps.
+          ELECTRICITYMAPS_API_KEY: ${{ secrets.ELECTRICITYMAPS_API_KEY }}
+        run: python -m pipeline.run
+      - name: Commit refreshed data
+        id: commit
+        run: |
+          git config user.name "energy-exchange-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commit only when the zone table itself changed, so runs with no
+          # new values do not add a commit every hour.
+          if git diff --quiet -- data/zones.csv; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git add data/zones.csv data/status.json
+            git commit -m "data: hourly refresh"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: ingest
+    if: needs.ingest.outputs.changed == 'true'
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

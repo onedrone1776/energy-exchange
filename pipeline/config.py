@@ -1,0 +1,81 @@
+"""Which source covers which grid zone.
+
+Each zone in data/baseline/zones_sample.csv can be refreshed by several
+providers. A provider only runs if its API key is set (Electricity Maps is
+the optional paid upgrade). Values a provider cannot fetch keep their
+baseline sample value and are labelled "sample".
+"""
+
+# EIA-930 balancing authority codes (United States)
+EIA_RESPONDENT = {
+    "US-VA": "PJM",
+    "US-IL": "PJM",
+    "US-OH": "PJM",
+    "US-TX": "ERCO",
+    "US-OR": "BPAT",
+    "US-AZ": "AZPS",
+    "US-CA": "CISO",
+    "US-GA": "SOCO",
+}
+
+# ENTSO-E bidding zones (Europe), as named by entsoe-py
+ENTSOE_AREA = {
+    "IE": "IE_SEM",
+    "NL": "NL",
+    "DE": "DE_LU",
+    "FR": "FR",
+    "SE": "SE_1",      # Lulea sits in SE1
+    "NO": "NO_2",      # Stavanger sits in NO2
+    "ES": "ES",
+    "IT": "IT_NORD",   # Milan sits in the North zone
+}
+
+# Ember country codes (ISO 3166 alpha-3). Country level only, so zones that
+# are a small part of a large country (Quebec, Ontario) are left out.
+EMBER_COUNTRY = {
+    "MX-QRO": "MEX",
+    "GB": "GBR",
+    "IE": "IRL",
+    "NL": "NLD",
+    "DE": "DEU",
+    "FR": "FRA",
+    "SE": "SWE",
+    "NO": "NOR",
+    "ES": "ESP",
+    "IT": "ITA",
+    "AE": "ARE",
+    "SA": "SAU",
+    "BR": "BRA",
+    "CL": "CHL",
+    "CO": "COL",
+    "AR": "ARG",
+    "ZA": "ZAF",
+    "NG": "NGA",
+    "KE": "KEN",
+    "EG": "EGY",
+    "GH": "GHA",
+}
+
+# Electricity Maps zone ids (paid upgrade; used only when a key is set)
+ELECTRICITYMAPS_ZONE = {
+    "US-VA": "US-MIDA-PJM", "US-IL": "US-MIDA-PJM", "US-OH": "US-MIDA-PJM",
+    "US-TX": "US-TEX-ERCO", "US-OR": "US-NW-BPAT", "US-AZ": "US-SW-AZPS",
+    "US-CA": "US-CAL-CISO", "US-GA": "US-SE-SOCO",
+    "CA-QC": "CA-QC", "CA-ON": "CA-ON", "MX-QRO": "MX",
+    "IE": "IE", "GB": "GB", "NL": "NL", "DE": "DE", "FR": "FR", "SE": "SE-SE1",
+    "NO": "NO-NO2", "ES": "ES", "IT": "IT-NO", "AE": "AE", "SA": "SA",
+    "BR": "BR-CS", "CL": "CL-SEN", "CO": "CO", "AR": "AR",
+    "ZA": "ZA", "NG": "NG", "KE": "KE", "EG": "EG", "GH": "GH",
+}
+
+# Direct emission factors in gCO2 per kWh, used to estimate carbon
+# intensity from a generation mix. Renewables and nuclear count as zero.
+EMISSION_FACTORS = {
+    "coal": 1000,
+    "lignite": 1100,
+    "gas": 450,
+    "oil": 750,
+    "other_fossil": 700,
+    "biomass": 50,
+    "other": 400,
+}

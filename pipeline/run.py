@@ -1,0 +1,92 @@
+"""Run every provider whose key is set and rebuild data/zones.csv.
+
+    python -m pipeline.run
+
+Keys come from environment variables (GitHub Actions secrets):
+EIA_API_KEY, ENTSOE_API_KEY, EMBER_API_KEY (free) and
+ELECTRICITYMAPS_API_KEY (optional paid upgrade).
+"""
+import csv
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import build
+from .providers import eia, electricitymaps, ember, entsoe_eu, fx
+
+ROOT = Path(__file__).resolve().parent.parent
+BASELINE = ROOT / "data" / "baseline" / "zones_sample.csv"
+ZONES = ROOT / "data" / "zones.csv"
+STATUS = ROOT / "data" / "status.json"
+
+
+KEY_NAMES = ["EIA_API_KEY", "ENTSOE_API_KEY", "EMBER_API_KEY", "ELECTRICITYMAPS_API_KEY"]
+
+
+def redact(text):
+    for name in KEY_NAMES:
+        key = os.environ.get(name)
+        if key:
+            text = text.replace(key, "***")
+    return re.sub(r"(api_key|securityToken|token)=[^&\s]+", r"\1=***", text)
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    env = os.environ.get
+    status = {"run_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "providers": []}
+    updates = []
+
+    def record(name, key_name, fn):
+        if not env(key_name):
+            status["providers"].append({"name": name, "status": "skipped", "reason": f"{key_name} not set"})
+            return
+        try:
+            got, errors = fn(env(key_name))
+        except Exception as e:  # a provider must never stop the run
+            got, errors = [], [f"{type(e).__name__}: {e}"[:300]]
+        # Error text can quote a request URL that carries the key: never publish it.
+        errors = [redact(e) for e in errors]
+        updates.extend(got)
+        status["providers"].append({
+            "name": name,
+            "status": "ok" if got and not errors else ("partial" if got else "failed"),
+            "values": len(got),
+            "errors": errors[:20],
+        })
+
+    # Lowest priority first: later updates win for the same zone and field.
+    start = (now - timedelta(days=180)).strftime("%Y-%m")
+    record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start))
+    record("EIA-930", "EIA_API_KEY", lambda k: eia.run(k, now=now))
+
+    def run_entsoe(k):
+        fx_date, rate = fx.usd_per_eur()
+        status["usd_per_eur"] = {"rate": rate, "date": fx_date, "source": "European Central Bank"}
+        return entsoe_eu.run(k, rate)
+
+    record("ENTSO-E", "ENTSOE_API_KEY", run_entsoe)
+    record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)
+
+    baseline_text = BASELINE.read_text()
+    base_cols = next(csv.reader([baseline_text.splitlines()[0]]))
+    current_rows = build.read_rows(ZONES.read_text()) if ZONES.exists() else []
+    rows, applied = build.merge(build.read_rows(baseline_text), current_rows, updates)
+    ZONES.write_text(build.to_csv(rows, base_cols))
+
+    status["values_applied"] = applied
+    status["zones_refreshed"] = sum(
+        1 for r in rows if any(r.get(f"{f}_label") not in ("", "sample") for f in build.TRACKED))
+    status["zones_total"] = len(rows)
+    STATUS.write_text(json.dumps(status, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in status.items() if k != "providers"}))
+    for p in status["providers"]:
+        print(f"- {p['name']}: {p['status']}", p.get("reason") or f"{p.get('values', 0)} values", *p.get("errors", [])[:3], sep=" | ")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -130,7 +130,7 @@
     g.append('text').attr('x', (d) => x(d.tariff) + 9).attr('y', (d, i) => y(i) + 4).text((d) => '+' + d.premium_pct + '%');
     const tip = makeTip(el);
     g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
-      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [`Premium ${d.premium_pct}%`, '']]))
+      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [`Premium ${d.premium_pct}%`, '']]))
       .on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
   }
 
@@ -167,6 +167,20 @@
     document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort.`;
   }
 
+  function showFreshness(zones, status) {
+    const f = EE.freshness(zones);
+    const el = document.getElementById('freshness');
+    const when = status && status.run_at ? ` Last data run ${new Date(status.run_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.` : '';
+    el.textContent = f.refreshed
+      ? `${f.refreshed} of ${f.total} grid values come from public sources (${f.sources.join(', ')}); the rest are sample values.${when} `
+      : `All grid values are sample values until the hourly data job runs with its API keys.${when} `;
+    const a = document.createElement('a');
+    a.href = 'data.html#freshness';
+    a.textContent = 'See sources and dates';
+    el.append(a);
+    if (f.refreshed) document.querySelector('.banner .wrap').textContent = 'Grid prices, carbon and renewable share refresh hourly from free public sources where available; site figures are estimates. All costs in US dollars.';
+  }
+
   function render() {
     const all = EE.computeSites(data.sites, data.zones, state.region);
     const q = state.search;
@@ -191,6 +205,7 @@
   }
 
   render();
+  showFreshness(data.zones, await EE.loadStatus());
   let lastW = window.innerWidth;
   window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) > 20) { lastW = window.innerWidth; render(); } });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
