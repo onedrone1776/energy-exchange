@@ -1,0 +1,197 @@
+(async function () {
+  const { fmt, fmt1, color } = EE;
+  const state = { region: '', search: '', sort: { col: 'cost_musd', dir: 'descending' } };
+  const params = new URLSearchParams(location.search);
+  if (EE.REGIONS.includes(params.get('region'))) state.region = params.get('region');
+
+  let data, basemap;
+  try {
+    [data, basemap] = await Promise.all([EE.loadData(), EE.loadBasemap()]);
+  } catch (e) {
+    document.getElementById('takeaway').textContent = 'The data could not be loaded. If you opened this file directly, serve the folder over HTTP instead.';
+    document.getElementById('takeaway').className = 'lead error';
+    return;
+  }
+
+  // Legends
+  const regionLegend = document.getElementById('map-legend');
+  EE.REGIONS.forEach((r, i) => regionLegend.insertAdjacentHTML('beforeend', `<span><i class="sw" style="background:var(--c${i})"></i>${r}</span>`));
+  const altLegend = document.getElementById('alt-legend');
+  Object.values(EE.ALTERNATIVES).forEach((a) => altLegend.insertAdjacentHTML('beforeend', `<span><i class="sw" style="background:var(--c${a.color})"></i>${a.label}</span>`));
+
+  const regionSel = document.getElementById('region');
+  const search = document.getElementById('search');
+  regionSel.value = state.region;
+  regionSel.addEventListener('change', () => {
+    state.region = regionSel.value;
+    const u = new URL(location.href);
+    if (state.region) u.searchParams.set('region', state.region); else u.searchParams.delete('region');
+    history.replaceState(null, '', u);
+    render();
+  });
+  search.addEventListener('input', () => { state.search = search.value.trim().toLowerCase(); render(); });
+
+  document.querySelectorAll('#sites th').forEach((th) => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      state.sort = { col, dir: state.sort.col === col && state.sort.dir === 'descending' ? 'ascending' : 'descending' };
+      render();
+    });
+  });
+
+  let current = [];
+  document.getElementById('download').addEventListener('click', () => {
+    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'water_km3', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
+    const blob = new Blob([d3.csvFormat(current, cols)], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'energy-exchange-sites' + (state.region ? '-' + state.region.toLowerCase().replace(/\s+/g, '-') : '') + '.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  const regionColor = (r) => color(Math.max(0, EE.REGIONS.indexOf(r)));
+
+  function makeTip(container) {
+    const tip = document.createElement('div');
+    tip.className = 'tip'; tip.hidden = true;
+    container.appendChild(tip);
+    const place = (event) => {
+      const box = container.getBoundingClientRect();
+      let x = event.clientX - box.left + 12, y = event.clientY - box.top + 12;
+      if (x + tip.offsetWidth > box.width) x = Math.max(0, event.clientX - box.left - tip.offsetWidth - 12);
+      if (y + tip.offsetHeight > box.height) y = Math.max(0, event.clientY - box.top - tip.offsetHeight - 12);
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    };
+    return {
+      show(event, lines) {
+        tip.replaceChildren(...lines.map(([t, cls]) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; return d; }));
+        tip.hidden = false; place(event);
+      },
+      move: place,
+      hide() { tip.hidden = true; }
+    };
+  }
+
+  const siteLines = (d) => [
+    [`${d.operator}: ${d.site}`, ''],
+    [`${d.city} · ${d.zone_name}`, 'm'],
+    [`${fmt(d.it_mw)} MW IT · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
+    [`${fmt1(d.energy_gwh)} GWh/yr · $${fmt1(d.cost_musd)}M/yr`, ''],
+    [`Premium ${d.premium_pct}% · water ${fmt(d.water_km3)}k m³/yr`, ''],
+    [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
+  ];
+
+  function drawMap(el, rows) {
+    el.replaceChildren();
+    const width = el.clientWidth || 800, height = Math.round(width * 0.46);
+    const proj = d3.geoEquirectangular().fitExtent([[4, 4], [width - 4, height - 4]], { type: 'MultiPoint', coordinates: [[-170, 84], [180, -56]] });
+    const svg = d3.select(el).append('svg').attr('width', width).attr('height', height)
+      .attr('role', 'img').attr('aria-label', 'World map of tracked data center sites, sized by IT capacity and coloured by region');
+    const line = d3.line().x((p) => proj([+p.lon, +p.lat])[0]).y((p) => proj([+p.lon, +p.lat])[1]);
+    svg.append('g').selectAll('path').data(d3.groups(basemap, (r) => r.shape)).join('path')
+      .attr('d', ([, pts]) => line(pts.slice().sort((a, b) => a.i - b.i)) + 'Z')
+      .style('fill', 'var(--land)').style('stroke', 'var(--axis)').style('stroke-width', 0.5);
+    const r = d3.scaleSqrt().domain([0, 600]).range([0, Math.max(10, width / 40)]);
+    const tip = makeTip(el);
+    svg.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
+      .attr('cx', (d) => proj([d.lon, d.lat])[0]).attr('cy', (d) => proj([d.lon, d.lat])[1])
+      .attr('r', (d) => Math.max(3, r(d.it_mw)))
+      .style('fill', (d) => regionColor(d.region)).style('fill-opacity', 0.55)
+      .style('stroke', (d) => regionColor(d.region))
+      .on('pointerenter', (e, d) => tip.show(e, siteLines(d))).on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
+  }
+
+  function barFrame(el, rows, labelOf, maxVal, tickFmt, ariaLabel) {
+    el.replaceChildren();
+    const width = el.clientWidth || 400, rowH = 24, topPad = 22;
+    const svg = d3.select(el).append('svg').attr('width', width).attr('role', 'img').attr('aria-label', ariaLabel);
+    const names = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'strong').text(labelOf);
+    const left = Math.min(width * 0.48, (d3.max(names.nodes(), (n) => n.getComputedTextLength()) || 0) + 14);
+    const right = 56, height = topPad + rows.length * rowH + 8;
+    svg.attr('height', height);
+    const x = d3.scaleLinear().domain([0, Math.max(1, maxVal)]).nice().range([left, width - right]);
+    const ticks = x.ticks(Math.max(2, Math.floor((width - left - right) / 70)));
+    const ax = svg.insert('g', ':first-child');
+    ax.selectAll('line').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', topPad - 4).attr('y2', height - 8).style('stroke', 'var(--grid)');
+    ax.selectAll('text').data(ticks).join('text').attr('x', x).attr('y', topPad - 8).attr('text-anchor', 'middle').text(tickFmt);
+    const y = (i) => topPad + i * rowH + rowH / 2;
+    names.attr('x', left - 10).attr('y', (d, i) => y(i) + 4).attr('text-anchor', 'end');
+    return { svg, x, y, rowH, width };
+  }
+
+  function drawPremium(el, zrows) {
+    if (!zrows.length) { el.replaceChildren(); return; }
+    const { svg, x, y, rowH, width } = barFrame(el, zrows, (d) => d.zone_name, d3.max(zrows, (d) => d.tariff) * 1.05, (t) => '$' + t, 'Wholesale price and business tariff per grid zone, sorted by premium');
+    const g = svg.append('g').selectAll('g').data(zrows).join('g');
+    g.append('line').attr('x1', (d) => x(d.wholesale)).attr('x2', (d) => x(d.tariff)).attr('y1', (d, i) => y(i)).attr('y2', (d, i) => y(i)).style('stroke', 'var(--axis)').style('stroke-width', 2);
+    g.append('circle').attr('cx', (d) => x(d.wholesale)).attr('cy', (d, i) => y(i)).attr('r', 4.5).style('fill', 'var(--panel)').style('stroke', 'var(--muted)').style('stroke-width', 2);
+    g.append('circle').attr('cx', (d) => x(d.tariff)).attr('cy', (d, i) => y(i)).attr('r', 5).style('fill', 'var(--c0)');
+    g.append('text').attr('x', (d) => x(d.tariff) + 9).attr('y', (d, i) => y(i) + 4).text((d) => '+' + d.premium_pct + '%');
+    const tip = makeTip(el);
+    g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
+      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [`Premium ${d.premium_pct}%`, '']]))
+      .on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
+  }
+
+  function drawSavings(el, rows) {
+    const top = rows.slice().sort((a, b) => b.saving_musd - a.saving_musd).slice(0, 12);
+    if (!top.length) { el.replaceChildren(); return; }
+    const { svg, x, y, rowH } = barFrame(el, top, (d) => { const t = `${d.operator} ${d.site}`; return t.length > 34 ? t.slice(0, 33) + '…' : t; }, d3.max(top, (d) => d.saving_musd), (t) => '$' + t + 'M', 'Top 12 sites by estimated yearly saving from their best alternative');
+    const tip = makeTip(el);
+    svg.append('g').selectAll('rect').data(top).join('rect')
+      .attr('x', x(0)).attr('y', (d, i) => y(i) - (rowH - 10) / 2).attr('height', rowH - 10).attr('rx', 2)
+      .attr('width', (d) => Math.max(0, x(Math.max(0, d.saving_musd)) - x(0)))
+      .style('fill', (d) => color(EE.ALTERNATIVES[d.best_key].color))
+      .on('pointerenter', (e, d) => tip.show(e, siteLines(d))).on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
+    svg.append('g').selectAll('text').data(top).join('text')
+      .attr('x', (d) => x(Math.max(0, d.saving_musd)) + 6).attr('y', (d, i) => y(i) + 4).text((d) => '$' + fmt1(d.saving_musd) + 'M');
+  }
+
+  function drawTable(rows) {
+    const { col, dir } = state.sort;
+    const sorted = rows.slice().sort((a, b) => {
+      const v = typeof a[col] === 'number' ? a[col] - b[col] : String(a[col]).localeCompare(String(b[col]));
+      return dir === 'ascending' ? v : -v;
+    });
+    document.querySelectorAll('#sites th').forEach((th) => {
+      if (th.dataset.col === col) th.setAttribute('aria-sort', dir); else th.removeAttribute('aria-sort');
+    });
+    const tbody = document.querySelector('#sites tbody');
+    tbody.replaceChildren(...sorted.map((d) => {
+      const tr = document.createElement('tr');
+      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw)], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
+        .forEach(([v, left]) => { const td = document.createElement('td'); td.textContent = v; if (left) td.className = 't-left'; tr.appendChild(td); });
+      return tr;
+    }));
+    document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort.`;
+  }
+
+  function render() {
+    const all = EE.computeSites(data.sites, data.zones, state.region);
+    const q = state.search;
+    const rows = q ? all.filter((d) => [d.site, d.operator, d.city, d.zone_name].join(' ').toLowerCase().includes(q)) : all;
+    current = rows;
+    const t = EE.totals(rows);
+    const z = EE.zonePremium(rows, data.zones);
+    const f = { sites: fmt, it_mw: fmt, energy_twh: fmt1, cost_musd: fmt, premium_pct: fmt, water_mm3: fmt1, saving_musd: fmt };
+    document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = rows.length ? f[el.dataset.k](t[el.dataset.k]) : '—'; });
+
+    const take = document.getElementById('takeaway');
+    if (!rows.length) {
+      take.textContent = 'No sites match this filter.';
+    } else {
+      take.textContent = `Across ${fmt(t.sites)} sites, estimated energy use is ${fmt1(t.energy_twh)} TWh a year, costing about $${fmt(t.cost_musd)}M. ` +
+        `${z[0].zone_name} has the highest power premium at ${z[0].premium_pct}%, and moving every site to its best alternative could save about $${fmt(t.saving_musd)}M a year.`;
+    }
+    drawMap(document.getElementById('map'), rows);
+    drawPremium(document.getElementById('premium'), z);
+    drawSavings(document.getElementById('savings'), rows);
+    drawTable(rows);
+  }
+
+  render();
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) > 20) { lastW = window.innerWidth; render(); } });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+})();

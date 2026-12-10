@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy Exchange: data center energy, cost and water</title>
+  <meta name="description" content="Energy Exchange tracks how data centers use electricity and water, what they pay, and which cleaner, cheaper power could serve them.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Energy<span>Exchange</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="portal.html">Portal</a>
+        
+        
+      </nav>
+    </div>
+  </header>
+  <div class="banner"><div class="wrap">Prototype: figures use sample data and estimates, not measurements.</div></div>
+
+  <main class="wrap">
+    <h1>How the world's data centers use energy, and what it costs them</h1>
+    <p class="lead">Energy Exchange tracks data center electricity and water use, the premium operators pay above wholesale power, and the cleaner, cheaper supply that could serve each site. Coverage starts with North America, EMEA, South America and Africa.</p>
+    <div class="btn-row">
+      <a class="btn" href="portal.html">Open the portal</a>
+      <a class="btn secondary" href="https://github.com/onedrone1776/energy-exchange#methodology">How we estimate</a>
+    </div>
+
+    <section aria-label="Headline figures" class="grid kpis" id="home-kpis">
+      <div class="card"><div class="kpi-label">Sites tracked</div><div class="kpi-value"><span data-k="sites">—</span><span class="kpi-unit">in 4 regions</span></div></div>
+      <div class="card"><div class="kpi-label">Estimated energy use</div><div class="kpi-value"><span data-k="energy_twh">—</span><span class="kpi-unit">TWh / year</span></div></div>
+      <div class="card"><div class="kpi-label">Estimated energy cost</div><div class="kpi-value">$<span data-k="cost_musd">—</span><span class="kpi-unit">M / year</span></div></div>
+      <div class="card"><div class="kpi-label">Average premium over wholesale</div><div class="kpi-value"><span data-k="premium_pct">—</span><span class="kpi-unit">%</span></div></div>
+    </section>
+    <p class="sub">Totals across the sample sites. See the portal for every site and the method behind each number.</p>
+
+    <section class="section">
+      <h2>What Energy Exchange measures</h2>
+      <div class="grid four">
+        <div class="card"><h3>Energy use</h3><p class="sub">Each site's yearly electricity, estimated from its IT capacity, utilisation and power usage effectiveness (PUE).</p></div>
+        <div class="card"><h3>Cost and premium</h3><p class="sub">What a site pays on its local business tariff, and how far that sits above the wholesale power price.</p></div>
+        <div class="card"><h3>Water and carbon</h3><p class="sub">On-site cooling water plus the water and CO₂ behind the grid's electricity, with local water stress.</p></div>
+        <div class="card"><h3>Better alternatives</h3><p class="sub">Solar, wind, hydro and storage options ranked for each site on cost, carbon, water and hours of supply.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Where the data comes from</h2>
+      <p class="prose">The prototype uses a curated sample of 50 sites and approximate grid figures. The live version will draw on public grid operators and datasets such as the EIA Hourly Grid Monitor, ENTSO-E, Brazil's ONS, Eskom, Ember, Electricity Maps, IRENA and WRI Aqueduct. The project README lists the sources and method.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="https://github.com/onedrone1776/energy-exchange">Source and method</a></div></footer>
+
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/metrics.js"></script>
+  <script>
+    EE.loadData().then(({ sites, zones }) => {
+      const t = EE.totals(EE.computeSites(sites, zones, ''));
+      const f = { sites: EE.fmt, energy_twh: EE.fmt1, cost_musd: EE.fmt, premium_pct: EE.fmt };
+      document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = f[el.dataset.k](t[el.dataset.k]); });
+    }).catch(() => {
+      document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = '—'; });
+    });
+  </script>
+</body>
+</html>

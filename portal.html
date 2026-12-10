@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal · Energy Exchange</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Energy<span>Exchange</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portal.html" aria-current="page">Portal</a>
+        
+        
+      </nav>
+    </div>
+  </header>
+  <div class="banner"><div class="wrap">Prototype: figures use sample data and estimates, not measurements. All costs in US dollars.</div></div>
+
+  <main class="wrap">
+    <h1>Data center energy portal</h1>
+    <p class="lead" id="takeaway">Loading the data…</p>
+
+    <div class="toolbar">
+      <label>Region
+        <select id="region">
+          <option value="">All regions</option>
+          <option>North America</option>
+          <option>EMEA</option>
+          <option>South America</option>
+          <option>Africa</option>
+        </select>
+      </label>
+      <label>Search
+        <input type="search" id="search" placeholder="Site, operator or zone">
+      </label>
+      <button class="btn secondary" id="download" type="button">Download CSV</button>
+    </div>
+
+    <section class="grid kpis" aria-label="Totals">
+      <div class="card"><div class="kpi-label">Sites</div><div class="kpi-value"><span data-k="sites">—</span><span class="kpi-unit"><span data-k="it_mw">—</span> MW IT</span></div></div>
+      <div class="card"><div class="kpi-label">Estimated energy use</div><div class="kpi-value"><span data-k="energy_twh">—</span><span class="kpi-unit">TWh / yr</span></div></div>
+      <div class="card"><div class="kpi-label">Estimated energy cost</div><div class="kpi-value">$<span data-k="cost_musd">—</span><span class="kpi-unit">M / yr</span></div></div>
+      <div class="card"><div class="kpi-label">Average premium over wholesale</div><div class="kpi-value"><span data-k="premium_pct">—</span><span class="kpi-unit">%</span></div></div>
+      <div class="card"><div class="kpi-label">Estimated water use</div><div class="kpi-value"><span data-k="water_mm3">—</span><span class="kpi-unit">million m³ / yr</span></div></div>
+      <div class="card"><div class="kpi-label">Saving with best alternatives</div><div class="kpi-value">$<span data-k="saving_musd">—</span><span class="kpi-unit">M / yr</span></div></div>
+    </section>
+
+    <section class="card section" aria-labelledby="map-title">
+      <h2 id="map-title">Sites by region, sized by IT capacity</h2>
+      <div class="legend" id="map-legend"></div>
+      <div class="chart" id="map"></div>
+      <p class="sub">Simplified outline map. Point at or tap a site for its estimates and best alternative.</p>
+    </section>
+
+    <div class="grid two section">
+      <section class="card" aria-labelledby="premium-title">
+        <h2 id="premium-title">Power premium by grid zone</h2>
+        <div class="legend"><span><i class="sw ring"></i>Wholesale price</span><span><i class="sw" style="background:var(--c0)"></i>Business tariff</span></div>
+        <div class="chart" id="premium"></div>
+        <p class="sub">US$ per MWh. The label is the tariff's premium over the wholesale price.</p>
+      </section>
+      <section class="card" aria-labelledby="savings-title">
+        <h2 id="savings-title">Largest yearly savings from each site's best alternative</h2>
+        <div class="legend" id="alt-legend"></div>
+        <div class="chart" id="savings"></div>
+        <p class="sub">Top 12 sites, US$ million per year.</p>
+      </section>
+    </div>
+
+    <section class="card section" aria-labelledby="table-title">
+      <h2 id="table-title">All sites</h2>
+      <p class="sub" id="table-count"></p>
+      <div class="table-wrap">
+        <table id="sites">
+          <thead><tr>
+            <th class="t-left" data-col="site">Site</th>
+            <th class="t-left" data-col="operator">Operator</th>
+            <th class="t-left" data-col="zone_name">Grid zone</th>
+            <th data-col="it_mw">IT MW</th>
+            <th data-col="energy_gwh">Energy GWh/yr</th>
+            <th data-col="cost_musd">Cost $M/yr</th>
+            <th data-col="premium_pct">Premium %</th>
+            <th data-col="water_km3">Water 1,000 m³/yr</th>
+            <th data-col="co2_kt">CO₂ kt/yr</th>
+            <th class="t-left" data-col="best_alt">Best alternative</th>
+            <th data-col="saving_musd">Saving $M/yr</th>
+            <th data-col="score">Score</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="https://github.com/onedrone1776/energy-exchange">Source and method</a></div></footer>
+
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/metrics.js"></script>
+  <script src="assets/js/portal.js"></script>
+</body>
+</html>

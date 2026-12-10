@@ -1,0 +1,113 @@
+// Shared data loading and estimation logic for the Energy Exchange site.
+// The method is documented on methodology.html; keep the two in step.
+(function () {
+  const ASSUMPTIONS = {
+    utilisation: 0.6,          // share of IT capacity in use on average
+    pueDefault: 1.55,          // used when an operator publishes no PUE
+    wueOnsite: 1.9,            // litres of cooling water per kWh on site
+    weights: { cost: 0.60, carbon: 0.20, water: 0.15, hours: 0.05 },
+    storageAdder: 35           // US$/MWh added to solar for a battery
+  };
+
+  const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
+
+  const ALTERNATIVES = {
+    solar:   { label: 'Solar PPA',          ci: 40, water: 0.1,  hours: 0.25, color: 0 },
+    wind:    { label: 'Wind PPA',           ci: 15, water: 0.05, hours: 0.35, color: 1 },
+    firm:    { label: 'Hydro or geothermal', ci: 15, water: null, hours: 0.90, color: 2 },
+    storage: { label: 'Solar plus battery', ci: 50, water: 0.1,  hours: 0.60, color: 3 }
+  };
+
+  const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
+
+  async function loadData() {
+    const [sites, zones] = await Promise.all([
+      d3.csv(base + 'sites.csv'),
+      d3.csv(base + 'zones.csv')
+    ]);
+    return { sites, zones };
+  }
+
+  function loadBasemap() {
+    return d3.csv(base + 'basemap.csv');
+  }
+
+  function computeSites(sites, zones, region) {
+    const A = ASSUMPTIONS, W = A.weights;
+    const byZone = new Map(zones.map((z) => [z.zone, z]));
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const out = [];
+    for (const s of sites) {
+      const z = byZone.get(s.zone);
+      if (!z) continue;
+      if (region && z.region !== region) continue;
+      const mw = +s.it_mw;
+      const pue = s.reported_pue ? +s.reported_pue : A.pueDefault;
+      const wholesale = +z.wholesale_usd_mwh, tariff = +z.tariff_usd_mwh;
+      const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh, stress = +z.water_stress;
+      const mwh = mw * A.utilisation * pue * 8760;
+      const delivery = tariff - wholesale;
+      const opts = [
+        { key: 'solar', label: 'Solar PPA', price: +z.solar_ppa_usd_mwh + delivery },
+        { key: 'wind', label: 'Wind PPA', price: +z.wind_ppa_usd_mwh + delivery },
+        { key: 'storage', label: 'Solar plus battery', price: +z.solar_ppa_usd_mwh + A.storageAdder + delivery }
+      ];
+      if (z.firm_clean) opts.push({ key: 'firm', label: z.firm_clean, price: +z.firm_clean_usd_mwh + delivery });
+      for (const o of opts) {
+        const alt = ALTERNATIVES[o.key];
+        const altWater = alt.water == null ? wi : alt.water;
+        const cs = Math.max(0, (tariff - o.price) / tariff);
+        const cr = ci > 0 ? Math.max(0, (ci - alt.ci) / ci) : 0;
+        const wr = wi > 0 ? Math.max(0, (wi - altWater) / wi) * (0.5 + stress / 10) : 0;
+        o.score = 100 * (W.cost * cs + W.carbon * cr + W.water * wr + W.hours * alt.hours);
+      }
+      const best = opts.reduce((a, b) => (b.score > a.score ? b : a));
+      out.push({
+        site_id: s.site_id, site: s.site, operator: s.operator, city: s.city,
+        zone: s.zone, zone_name: z.zone_name, region: z.region,
+        lat: +s.lat, lon: +s.lon, it_mw: mw, pue,
+        pue_reported: Boolean(s.reported_pue),
+        energy_gwh: r1(mwh / 1000),
+        cost_musd: r1(mwh * tariff / 1e6),
+        premium_pct: Math.round((tariff - wholesale) / wholesale * 100),
+        water_km3: Math.round(mwh * (A.wueOnsite + wi) / 1000),
+        co2_kt: r1(mwh * ci / 1e6),
+        water_stress: stress,
+        best_alt: best.label, best_key: best.key,
+        alt_price: Math.round(best.price),
+        saving_musd: r1(mwh * (tariff - best.price) / 1e6),
+        score: Math.round(best.score)
+      });
+    }
+    return out;
+  }
+
+  function totals(rows) {
+    const sum = (k) => d3.sum(rows, (d) => d[k]);
+    const energy = sum('energy_gwh');
+    return {
+      sites: rows.length,
+      it_mw: Math.round(sum('it_mw')),
+      energy_twh: Math.round(energy / 100) / 10,
+      cost_musd: Math.round(sum('cost_musd')),
+      premium_pct: energy ? Math.round(d3.sum(rows, (d) => d.premium_pct * d.energy_gwh) / energy) : 0,
+      water_mm3: Math.round(sum('water_km3') / 100) / 10,
+      co2_mt: Math.round(sum('co2_kt') / 100) / 10,
+      saving_musd: Math.round(d3.sum(rows, (d) => Math.max(0, d.saving_musd)))
+    };
+  }
+
+  function zonePremium(rows, zones) {
+    const used = new Set(rows.map((d) => d.zone));
+    return zones.filter((z) => used.has(z.zone)).map((z) => {
+      const w = +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100) };
+    }).sort((a, b) => b.premium_pct - a.premium_pct);
+  }
+
+  const color = (i) => getComputedStyle(document.documentElement).getPropertyValue('--c' + i).trim();
+  const fmt = d3.format(',');
+  const fmt1 = d3.format(',.1f');
+
+  window.EE = { ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadBasemap, computeSites, totals, zonePremium, color, fmt, fmt1 };
+})();
