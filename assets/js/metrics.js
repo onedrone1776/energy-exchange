@@ -35,6 +35,7 @@
 
   const TRACKED = [
     ['wholesale_usd_mwh', 'Wholesale price'],
+    ['tariff_usd_mwh', 'Business tariff'],
     ['carbon_g_kwh', 'Carbon intensity'],
     ['renewable_pct', 'Renewable share']
   ];

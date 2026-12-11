@@ -4,9 +4,10 @@ import csv
 import io
 from datetime import datetime, timedelta, timezone
 
-TRACKED = ["wholesale_usd_mwh", "carbon_g_kwh", "renewable_pct"]
-# Worked out from tracked values each run, never fetched.
-DERIVED = ["tariff_usd_mwh"]
+TRACKED = ["wholesale_usd_mwh", "tariff_usd_mwh", "carbon_g_kwh", "renewable_pct"]
+# Source text of a tariff worked out from the wholesale price; such a tariff
+# is worked out afresh each run instead of being kept.
+DERIVED_PREFIX = "Wholesale price + sample margin"
 META = ["source", "as_of", "label"]
 
 # Values from hourly feeds that have not refreshed for this long are shown
@@ -17,7 +18,7 @@ AGEING_LABELS = {"live", "estimated"}
 
 def columns(base_cols):
     cols = list(base_cols)
-    for f in TRACKED + DERIVED:
+    for f in TRACKED:
         for m in META:
             c = f"{f}_{m}"
             if c not in cols:
@@ -50,7 +51,8 @@ def merge(baseline_rows, current_rows, updates, now=None):
         row = dict(base)
         prev = current.get(base["zone"], {})
         for f in TRACKED:
-            if prev.get(f"{f}_label") and prev.get(f"{f}_label") != "sample":
+            derived = str(prev.get(f"{f}_source", "")).startswith(DERIVED_PREFIX)
+            if prev.get(f"{f}_label") and prev.get(f"{f}_label") != "sample" and not derived:
                 # keep the last good refreshed value until a newer one arrives
                 row[f] = prev[f]
                 for m in META:
@@ -93,11 +95,11 @@ def derive_tariff(row, base):
     The sample tariff was set against the sample wholesale price. Once the
     wholesale price comes from a feed, the sample tariff can fall below it,
     giving a negative premium. So the tariff becomes the current wholesale
-    price plus the sample network, tax and supplier margin."""
+    price plus the sample network, tax and supplier margin. A tariff reported
+    by a source (EIA, Eurostat) is left as it is."""
+    if row.get("tariff_usd_mwh_label", "sample") != "sample":
+        return
     if row.get("wholesale_usd_mwh_label", "sample") == "sample":
-        row["tariff_usd_mwh_source"] = "Sample"
-        row["tariff_usd_mwh_as_of"] = ""
-        row["tariff_usd_mwh_label"] = "sample"
         return
     try:
         margin = max(0.0, float(base["tariff_usd_mwh"]) - float(base["wholesale_usd_mwh"]))
@@ -105,7 +107,7 @@ def derive_tariff(row, base):
     except (KeyError, TypeError, ValueError):
         return
     row["tariff_usd_mwh"] = _fmt(round(wholesale + margin, 1))
-    row["tariff_usd_mwh_source"] = f"Wholesale price + sample margin of ${_fmt(margin)}/MWh"
+    row["tariff_usd_mwh_source"] = f"{DERIVED_PREFIX} of ${_fmt(margin)}/MWh"
     row["tariff_usd_mwh_as_of"] = row.get("wholesale_usd_mwh_as_of", "")
     row["tariff_usd_mwh_label"] = "estimated"
 

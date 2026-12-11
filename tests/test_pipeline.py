@@ -224,3 +224,65 @@ def test_ember_falls_back_to_yearly(monkeypatch):
     assert got[("CL", "renewable_pct")] == (66.2, "Ember (yearly)", "2025")
     yearly = [p for u, p in s.calls if "yearly" in u]
     assert yearly and yearly[0]["entity_code"] == "CHL"
+
+
+from pipeline.providers import eia_retail, eurostat
+
+
+def test_eia_retail_twelve_month_average():
+    rows = [{"period": f"2026-{m:02d}", "stateid": "VA", "price": "8.0"} for m in range(1, 10)]
+    rows += [{"period": f"2025-{m:02d}", "stateid": "VA", "price": "12.0"} for m in range(1, 13)]
+    rows.append({"period": "2026-09", "stateid": "TX", "price": None})
+    got = eia_retail.average_by_state(rows)
+    # latest 12 months: 9 at 8.0 and 3 at 12.0 cents/kWh -> 9.0 cents = $90/MWh
+    assert got == {"VA": ("2026-09", pytest.approx(90.0))}
+
+
+# JSON-stat answer: geo x nrg_cons x time, with DE missing the top band
+EUROSTAT_BODY = {
+    "id": ["freq", "nrg_cons", "geo", "time"],
+    "size": [1, 2, 2, 2],
+    "dimension": {
+        "freq": {"category": {"index": {"S": 0}}},
+        "nrg_cons": {"category": {"index": {"MWH70000-149999": 0, "MWH_GE150000": 1}}},
+        "geo": {"category": {"index": {"DE": 0, "FR": 1}}},
+        "time": {"category": {"index": {"2025-S2": 0, "2026-S1": 1}}},
+    },
+    # flat index = ((nrg * 2) + geo) * 2 + time
+    "value": {"0": 0.20, "1": 0.21, "2": 0.10, "3": 0.11, "6": 0.09, "7": None},
+}
+
+
+def test_eurostat_decode_and_band_choice():
+    found = eurostat.latest_by_geo(eurostat.decode(EUROSTAT_BODY))
+    assert found["DE"] == ("2026-S1", 0.21, "70-150 GWh band")
+    assert found["FR"] == ("2025-S2", 0.09, "150 GWh+ band")
+
+
+def test_eurostat_run_converts_to_usd(monkeypatch):
+    monkeypatch.setattr(eurostat, "EUROSTAT_GEO", {"DE": "DE", "FR": "FR", "SE": "SE"})
+
+    class S:
+        def get(self, url, params=None, timeout=None):
+            class R:
+                def raise_for_status(self): pass
+                def json(self): return EUROSTAT_BODY
+            return R()
+    updates, errors = eurostat.run(1.1, "2024-S1", session=S())
+    got = {u.zone: u for u in updates}
+    assert got["DE"].value == 231.0 and got["DE"].label == "reported" and got["DE"].as_of == "2026-S1"
+    assert errors == ["SE: no price for SE"]
+
+
+def test_reported_tariff_wins_over_derived():
+    base = build.read_rows("zone,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct\nDE,85,170,400,40\n")
+    now = pd.Timestamp("2026-12-11T12:00Z").to_pydatetime()
+    live = Update("DE", "wholesale_usd_mwh", 263.4, "Energy-Charts", "2026-12-11", "live")
+    first, _ = build.merge(base, [], [live], now=now)
+    assert first[0]["tariff_usd_mwh_label"] == "estimated"
+    rows, _ = build.merge(base, build.read_rows(build.to_csv(first, list(base[0]))),
+                          [live, Update("DE", "tariff_usd_mwh", 231.0, "Eurostat", "2026-S1", "reported")], now=now)
+    assert rows[0]["tariff_usd_mwh"] == "231" and rows[0]["tariff_usd_mwh_label"] == "reported"
+    # a later run without the Eurostat value keeps the reported tariff
+    again, _ = build.merge(base, build.read_rows(build.to_csv(rows, list(base[0]))), [live], now=now)
+    assert again[0]["tariff_usd_mwh_label"] == "reported"

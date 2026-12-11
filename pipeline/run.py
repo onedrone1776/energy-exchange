@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import build
-from .providers import eia, electricitymaps, ember, energy_charts, entsoe_eu, fx
+from .providers import eia, eia_retail, electricitymaps, ember, energy_charts, entsoe_eu, eurostat, fx
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "data" / "baseline" / "zones_sample.csv"
@@ -85,6 +85,19 @@ def main():
     record("Energy-Charts", None, run_energy_charts)
 
     record("ENTSO-E", "ENTSOE_API_KEY", run_entsoe)
+
+    # Business tariffs: reported averages, slower than the grid feeds.
+    retail_start = (now - timedelta(days=550)).strftime("%Y-%m")
+    record("EIA retail prices", "EIA_API_KEY", lambda k: eia_retail.run(k, retail_start))
+
+    def run_eurostat(_):
+        try:
+            rate = eur_rate()
+        except Exception:
+            rate = None
+        return eurostat.run(rate, f"{now.year - 2}-S1")
+
+    record("Eurostat", None, run_eurostat)
     record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)
 
     baseline_text = BASELINE.read_text()

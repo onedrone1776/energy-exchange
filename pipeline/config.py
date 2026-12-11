@@ -18,6 +18,19 @@ EIA_RESPONDENT = {
     "US-GA": "SOCO",
 }
 
+# EIA retail sales: state used for each US zone's industrial tariff
+EIA_STATE = {
+    "US-VA": "VA", "US-IL": "IL", "US-OH": "OH", "US-TX": "TX",
+    "US-OR": "OR", "US-AZ": "AZ", "US-CA": "CA", "US-GA": "GA",
+}
+
+# Eurostat country codes for business electricity prices (nrg_pc_205).
+# Great Britain left the dataset after 2019.
+EUROSTAT_GEO = {
+    "IE": "IE", "NL": "NL", "DE": "DE", "FR": "FR",
+    "SE": "SE", "NO": "NO", "ES": "ES", "IT": "IT",
+}
+
 # Energy-Charts (Fraunhofer ISE, free, no key): zone -> (country, bidding zone).
 # A bidding zone of None means prices are not fetched there.
 ENERGY_CHARTS = {

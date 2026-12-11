@@ -34,7 +34,8 @@
     <ul>
       <li>Energy cost = energy use × the grid zone's business tariff for large consumers.</li>
       <li>Power premium = (business tariff − average wholesale price) ÷ average wholesale price. It reflects network charges, taxes and supplier margin.</li>
-      <li>Where the wholesale price comes from a live feed, the tariff is that price plus the zone's sample margin (network charges, taxes and supplier margin), labelled Estimated. This keeps the premium from going negative when market prices spike above an older sample tariff.</li>
+      <li>The business tariff is a reported average where one exists: EIA's industrial retail price by state over the latest 12 months (US), and Eurostat's half-yearly non-household price for the largest consumption band, excluding VAT (Europe). Both cover an earlier period than the 30-day wholesale price, so during a price spike the premium can turn negative, which means contracted buyers are paying less than the spot market.</li>
+      <li>Where no tariff is reported but the wholesale price is live, the tariff is that price plus the zone's sample margin (network charges, taxes and supplier margin), labelled Estimated.</li>
     </ul>
 
     <h2>Water and carbon</h2>
@@ -72,7 +73,7 @@
     <p class="sub">In this prototype, site capacities and zone prices are sample values, so every site figure is an estimate.</p>
   </main>
 
-  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0</div></footer>
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0 · Business prices: EIA and <a href="https://ec.europa.eu/eurostat">Eurostat</a></div></footer>
 
   <script src="assets/js/d3.v7.min.js"></script>
   <script src="assets/js/metrics.js"></script>
