@@ -1,14 +1,11 @@
 {
-  "run_at": "2026-12-11T05:45:41Z",
+  "run_at": "2026-12-11T05:58:03Z",
   "providers": [
     {
       "name": "Ember",
-      "status": "failed",
-      "values": 0,
-      "errors": [
-        "carbon intensity: HTTPError: 403 Client Error: Forbidden for url: https://api.ember-energy.org/v1/carbon-intensity/monthly?entity_code=ARE%2CARG%2CBRA%2CCHL%2CCOL%2CDEU%2CEGY%2CESP%2CFRA%2CGBR%2CGHA%2CIRL%2CITA%2CKEN%2CMEX%2CNGA%2CNLD%2CNOR%2CSAU%2CSWE%2CZAF&start_date=2026-06",
-        "generation: HTTPError: 403 Client Error: Forbidden for url: https://api.ember-energy.org/v1/electricity-generation/monthly?entity_code=ARE%2CARG%2CBRA%2CCHL%2CCOL%2CDEU%2CEGY%2CESP%2CFRA%2CGBR%2CGHA%2CIRL%2CITA%2CKEN%2CMEX%2CNGA%2CNLD%2CNOR%2CSAU%2CSWE%2CZAF&start_date=2026-06"
-      ]
+      "status": "ok",
+      "values": 34,
+      "errors": []
     },
     {
       "name": "EIA-930",
@@ -42,7 +39,7 @@
     "date": "2026-12-10",
     "source": "European Central Bank"
   },
-  "values_applied": 39,
-  "zones_refreshed": 17,
+  "values_applied": 73,
+  "zones_refreshed": 25,
   "zones_total": 31
 }
