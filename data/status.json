@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-11T15:20:27Z",
+  "run_at": "2026-12-11T21:27:30Z",
   "providers": [
     {
       "name": "Ember",
       "status": "ok",
-      "values": 34,
+      "values": 42,
       "errors": []
     },
     {
@@ -24,9 +24,35 @@
       ]
     },
     {
+      "name": "IESO and Hydro-Quebec",
+      "status": "ok",
+      "values": 4,
+      "errors": []
+    },
+    {
+      "name": "ICE hub prices (EIA)",
+      "status": "partial",
+      "values": 6,
+      "errors": [
+        "US-TX: no ERCOT North prices in the file"
+      ]
+    },
+    {
       "name": "ENTSO-E",
       "status": "skipped",
       "reason": "ENTSOE_API_KEY not set"
+    },
+    {
+      "name": "EIA retail prices",
+      "status": "ok",
+      "values": 8,
+      "errors": []
+    },
+    {
+      "name": "Eurostat",
+      "status": "ok",
+      "values": 8,
+      "errors": []
     },
     {
       "name": "Electricity Maps",
@@ -39,7 +65,7 @@
     "date": "2026-12-11",
     "source": "European Central Bank"
   },
-  "values_applied": 73,
-  "zones_refreshed": 25,
+  "values_applied": 107,
+  "zones_refreshed": 31,
   "zones_total": 31
 }
