@@ -287,3 +287,33 @@ def test_reported_tariff_wins_over_derived():
     # a later run without the Eurostat value keeps the reported tariff
     again, _ = build.merge(base, build.read_rows(build.to_csv(rows, list(base[0]))), [live], now=now)
     assert again[0]["tariff_usd_mwh_label"] == "reported"
+
+
+from pipeline.providers import canada
+
+IESO_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://www.ieso.ca/schema"><DocBody><DailyData><Day>2026-12-10</Day>
+<HourlyData><Hour>1</Hour>
+<FuelTotal><Fuel>NUCLEAR</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>8000</Output></EnergyValue></FuelTotal>
+<FuelTotal><Fuel>GAS</Fuel><EnergyValue><Output>1000</Output></EnergyValue></FuelTotal>
+<FuelTotal><Fuel>HYDRO</Fuel><EnergyValue><Output>1000</Output></EnergyValue></FuelTotal>
+</HourlyData>
+<HourlyData><Hour>2</Hour><FuelTotal><Fuel>WIND</Fuel><EnergyValue><Output></Output></EnergyValue></FuelTotal></HourlyData>
+</DailyData></DocBody></Document>"""
+
+
+def test_ieso_mix():
+    mix, latest = canada.ieso_mix(IESO_XML)
+    assert mix == {"nuclear": 8000.0, "gas": 1000.0, "hydro": 1000.0}
+    assert latest == "2026-12-10T00"
+    renewable, carbon = summarise(mix)
+    assert renewable == 10.0 and carbon == round((8000 * 12 + 1000 * 490 + 1000 * 24) / 10000)
+
+
+def test_hq_mix_skips_unpublished_hours():
+    body = {"details": [
+        {"date": "2026-12-11T00:30:00", "valeurs": {"total": 100, "hydraulique": 90, "eolien": 10, "solaire": 0}},
+        {"date": "2026-12-11T13:30:00", "valeurs": {"total": 0.0}},
+    ]}
+    mix, latest = canada.hq_mix(body)
+    assert mix == {"hydro": 90.0, "wind": 10.0} and latest == "2026-12-11T00:30"
