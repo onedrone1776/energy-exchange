@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T23:29:53Z",
+  "run_at": "2026-12-11T04:59:06Z",
   "providers": [
     {
       "name": "Ember",
@@ -12,6 +12,17 @@
       "reason": "EIA_API_KEY not set"
     },
     {
+      "name": "Energy-Charts",
+      "status": "partial",
+      "values": 21,
+      "errors": [
+        "IE price: licence does not allow public use, kept sample",
+        "GB generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "SE price: licence does not allow public use, kept sample",
+        "ES price: licence does not allow public use, kept sample"
+      ]
+    },
+    {
       "name": "ENTSO-E",
       "status": "skipped",
       "reason": "ENTSOE_API_KEY not set"
@@ -22,7 +33,12 @@
       "reason": "ELECTRICITYMAPS_API_KEY not set"
     }
   ],
-  "values_applied": 0,
-  "zones_refreshed": 0,
+  "usd_per_eur": {
+    "rate": 1.0855,
+    "date": "2026-12-10",
+    "source": "European Central Bank"
+  },
+  "values_applied": 21,
+  "zones_refreshed": 8,
   "zones_total": 31
 }
