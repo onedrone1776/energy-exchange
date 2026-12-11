@@ -93,7 +93,9 @@ def run(session=None, now=None):
                 frames.append(prev)
         if not frames:
             return [], ["no ICE price file found"]
-        found = averages(pd.concat(frames, ignore_index=True), now)
+        frame = pd.concat(frames, ignore_index=True)
+        print("EIA/ICE hub names in file: " + "; ".join(sorted(map(str, frame[_col(frame, "hub")].dropna().unique()))))
+        found = averages(frame, now)
     except Exception as e:
         return [], [f"ICE prices: {type(e).__name__}: {e}"[:300]]
     print("EIA/ICE hubs: " + ", ".join(f"{h} {p:.1f} to {d}" for h, (d, p) in sorted(found.items())))

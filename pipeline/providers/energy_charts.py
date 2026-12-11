@@ -113,3 +113,45 @@ def run(usd_per_eur, session=None, now=None, sleep=time.sleep):
         except Exception as e:
             errors.append(f"{zone} generation: {type(e).__name__}: {e}"[:300])
     return updates, errors
+
+
+def half_year_bounds(period):
+    """'2026-S1' -> ('2026-01-01T00:00Z', '2026-07-01T00:00Z'), or None."""
+    try:
+        year, half = period.split("-S")
+        year, half = int(year), int(half)
+    except (ValueError, AttributeError):
+        return None
+    if half == 1:
+        return f"{year}-01-01T00:00Z", f"{year}-07-01T00:00Z"
+    if half == 2:
+        return f"{year}-07-01T00:00Z", f"{year + 1}-01-01T00:00Z"
+    return None
+
+
+def same_period_prices(tariff_periods, usd_per_eur, session=None, sleep=time.sleep):
+    """Average day-ahead price over each zone's tariff period.
+
+    tariff_periods: {zone: '2026-S1'}. Returns Updates for
+    wholesale_same_period_usd_mwh, used to work out the premium."""
+    session = session or requests.Session()
+    updates, errors = [], []
+    if not usd_per_eur:
+        return updates, ["ECB rate unavailable, same-period prices skipped"]
+    for zone, period in sorted(tariff_periods.items()):
+        bzn = (ENERGY_CHARTS.get(zone) or (None, None))[1]
+        bounds = half_year_bounds(period)
+        if not bzn or not bounds:
+            continue
+        try:
+            body = _get(session, "price", {"bzn": bzn, "start": bounds[0], "end": bounds[1]}, sleep)
+            if not price_open_licence(body):
+                continue  # same licence rule as the 30-day price
+            avg = average_price(body)
+            if avg:
+                print(f"Energy-Charts {bzn} {period}: mean {avg[0]:.1f} EUR/MWh")
+                updates.append(Update(zone, "wholesale_same_period_usd_mwh", round(avg[0] * usd_per_eur, 1),
+                                      f"Energy-Charts day-ahead {bzn} ({period} average)", period, "reported"))
+        except Exception as e:
+            errors.append(f"{zone} {period} price: {type(e).__name__}: {e}"[:300])
+    return updates, errors

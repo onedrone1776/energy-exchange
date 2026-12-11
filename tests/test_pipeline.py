@@ -361,3 +361,30 @@ def test_aqueduct_write_sites_keeps_other_columns():
     out = write_sites(text, {"S02": (4.2, "Extremely High (>80%)")})
     assert out == ("site_id,site,lat,lon,water_stress,water_stress_label\r\n"
                    "S01,A,1,2,,\r\nS02,B,3,4,4.2,Extremely High (>80%)\r\n")
+
+
+def test_half_year_bounds():
+    assert energy_charts.half_year_bounds("2026-S1") == ("2026-01-01T00:00Z", "2026-07-01T00:00Z")
+    assert energy_charts.half_year_bounds("2025-S2") == ("2025-07-01T00:00Z", "2026-01-01T00:00Z")
+    assert energy_charts.half_year_bounds("2026") is None
+
+
+def test_same_period_prices_with_fake_session():
+    class S:
+        def __init__(self):
+            self.params = []
+
+        def get(self, url, params=None, timeout=None):
+            self.params.append(params)
+
+            class R:
+                status_code = 200
+                def raise_for_status(self): pass
+                def json(self): return {"unix_seconds": [1, 2], "price": [100.0, 140.0], "license_info": "CC BY 4.0"}
+            return R()
+    s = S()
+    updates, errors = energy_charts.same_period_prices({"DE": "2026-S1", "GB": "2026-S1"}, 1.1, session=s, sleep=lambda _: None)
+    assert not errors and len(updates) == 1  # GB has no price zone on Energy-Charts
+    u = updates[0]
+    assert u.field == "wholesale_same_period_usd_mwh" and u.value == 132.0 and u.as_of == "2026-S1"
+    assert s.params[0]["bzn"] == "DE-LU" and s.params[0]["start"] == "2026-01-01T00:00Z"
