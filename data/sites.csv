@@ -1,51 +1,51 @@
-site_id,site,operator,city,zone,lat,lon,it_mw,reported_pue
-S01,Ashburn campus,Equinix,"Ashburn, VA",US-VA,39.04,-77.49,120,
-S02,Ashburn campus,Digital Realty,"Ashburn, VA",US-VA,39.02,-77.46,150,
-S03,Northern Virginia cluster,Amazon Web Services,"Loudoun County, VA",US-VA,38.95,-77.45,600,1.15
-S04,Richmond campus,QTS,"Richmond, VA",US-VA,37.55,-77.38,100,
-S05,The Dalles,Google,"The Dalles, OR",US-OR,45.63,-121.2,300,1.09
-S06,Prineville,Meta,"Prineville, OR",US-OR,44.3,-120.83,250,1.08
-S07,San Antonio,Microsoft,"San Antonio, TX",US-TX,29.42,-98.49,200,1.18
-S08,Dallas Carrollton,CyrusOne,"Carrollton, TX",US-TX,32.95,-96.89,90,
-S09,Phoenix West,Microsoft,"Goodyear, AZ",US-AZ,33.43,-112.39,250,1.18
-S10,Santa Clara,Digital Realty,"Santa Clara, CA",US-CA,37.35,-121.95,60,
-S11,Chicago Elk Grove,Equinix,"Elk Grove Village, IL",US-IL,41.99,-87.97,70,
-S12,New Albany,Google,"New Albany, OH",US-OH,40.08,-82.8,250,1.09
-S13,Stanton Springs,Meta,"Stanton Springs, GA",US-GA,33.64,-83.8,200,1.08
-S14,Beauharnois,OVHcloud,"Beauharnois, QC",CA-QC,45.31,-73.87,60,
-S15,Toronto,Microsoft,"Toronto, ON",CA-ON,43.65,-79.38,60,1.18
-S16,Queretaro campus,KIO,Queretaro,MX-QRO,20.59,-100.39,40,
-S17,Dublin,Microsoft,Dublin,IE,53.3,-6.4,250,1.18
-S18,Dublin campus,Equinix,Dublin,IE,53.35,-6.37,60,
-S19,London Slough,Equinix,Slough,GB,51.51,-0.59,150,
-S20,London Stockley Park,Virtus,Hayes,GB,51.53,-0.45,80,
-S21,Amsterdam Schiphol,Digital Realty,Amsterdam,NL,52.3,4.75,100,
-S22,Eemshaven,Google,Eemshaven,NL,53.44,6.83,150,1.09
-S23,Frankfurt campus,Equinix,Frankfurt,DE,50.1,8.63,150,
-S24,Paris-Saclay,Data4,Nozay,FR,48.7,2.17,60,
-S25,Lulea,Meta,Lulea,SE,65.58,22.15,120,1.08
-S26,Stavanger,Green Mountain,Rennesoy,NO,59.1,5.7,50,
-S27,Madrid,Microsoft,Madrid,ES,40.42,-3.7,80,1.18
-S28,Milan Bergamo,Aruba,Ponte San Pietro,IT,45.7,9.59,60,
-S29,Abu Dhabi campus,Khazna,Abu Dhabi,AE,24.45,54.38,100,
-S30,Dubai,Equinix,Dubai,AE,25.06,55.2,30,
-S31,Riyadh,center3,Riyadh,SA,24.71,46.68,60,
-S32,Tambore campus,Scala Data Centers,Barueri,BR,-23.5,-46.85,100,
-S33,Campinas campus,Ascenty,Hortolandia,BR,-22.86,-47.21,80,
-S34,Sao Paulo,Equinix,Sao Paulo,BR,-23.55,-46.63,40,
-S35,Brazil South,Microsoft,Campinas,BR,-22.9,-47.06,60,1.18
-S36,Rio de Janeiro,Elea,Rio de Janeiro,BR,-22.9,-43.2,40,
-S37,Fortaleza,V.tal,Fortaleza,BR,-3.73,-38.52,20,
-S38,Quilicura,Google,Santiago,CL,-33.36,-70.73,50,1.09
-S39,Santiago campus,Ascenty,Santiago,CL,-33.44,-70.65,30,
-S40,Bogota,Equinix,Bogota,CO,4.71,-74.07,20,
-S41,Buenos Aires,Telecom Argentina,Buenos Aires,AR,-34.6,-58.38,20,
-S42,Isando campus,Teraco,Johannesburg,ZA,-26.14,28.2,70,
-S43,Cape Town campus,Teraco,Brackenfell,ZA,-33.87,18.69,30,
-S44,JHB1 Midrand,Africa Data Centres,Midrand,ZA,-25.99,28.13,20,
-S45,Johannesburg,Microsoft,Johannesburg,ZA,-26.2,28.04,40,1.18
-S46,Lagos LOS1,Rack Centre,Lagos,NG,6.43,3.42,12,
-S47,Ikeja campus,21st Century Technologies,Lagos,NG,6.6,3.35,36,
-S48,Nairobi,iXAfrica,Nairobi,KE,-1.29,36.82,18,
-S49,Ramses Exchange,Telecom Egypt,Cairo,EG,30.06,31.25,0.6,
-S50,Accra facility,PAIX Data Centres,Accra,GH,5.6,-0.19,1.2,
+site_id,site,operator,city,zone,lat,lon,it_mw,reported_pue,capacity_basis,capacity_source
+S01,Ashburn campus,Equinix,"Ashburn, VA",US-VA,39.04,-77.49,120,,estimate,
+S02,Ashburn campus,Digital Realty,"Ashburn, VA",US-VA,39.02,-77.46,150,,derived,https://baxtel.com/campus/digital-realty-loudoun-ashburn-campus
+S03,Northern Virginia cluster,Amazon Web Services,"Loudoun County, VA",US-VA,38.95,-77.45,600,1.15,estimate,
+S04,Richmond campus,QTS,"Richmond, VA",US-VA,37.55,-77.38,100,,estimate,
+S05,The Dalles,Google,"The Dalles, OR",US-OR,45.63,-121.2,300,1.09,estimate,
+S06,Prineville,Meta,"Prineville, OR",US-OR,44.3,-120.83,250,1.08,estimate,
+S07,San Antonio,Microsoft,"San Antonio, TX",US-TX,29.42,-98.49,200,1.18,estimate,
+S08,Dallas Carrollton,CyrusOne,"Carrollton, TX",US-TX,32.95,-96.89,90,,estimate,
+S09,Phoenix West,Microsoft,"Goodyear, AZ",US-AZ,33.43,-112.39,250,1.18,estimate,
+S10,Santa Clara,Digital Realty,"Santa Clara, CA",US-CA,37.35,-121.95,60,,estimate,
+S11,Chicago Elk Grove,Equinix,"Elk Grove Village, IL",US-IL,41.99,-87.97,70,,estimate,
+S12,New Albany,Google,"New Albany, OH",US-OH,40.08,-82.8,250,1.09,estimate,
+S13,Stanton Springs,Meta,"Stanton Springs, GA",US-GA,33.64,-83.8,200,1.08,estimate,
+S14,Beauharnois,OVHcloud,"Beauharnois, QC",CA-QC,45.31,-73.87,60,,estimate,
+S15,Toronto,Microsoft,"Toronto, ON",CA-ON,43.65,-79.38,60,1.18,estimate,
+S16,Queretaro campus,KIO,Queretaro,MX-QRO,20.59,-100.39,40,,estimate,
+S17,Dublin,Microsoft,Dublin,IE,53.3,-6.4,250,1.18,estimate,
+S18,Dublin campus,Equinix,Dublin,IE,53.35,-6.37,60,,estimate,
+S19,London Slough,Equinix,Slough,GB,51.51,-0.59,150,,estimate,
+S20,London Stockley Park,Virtus,Hayes,GB,51.53,-0.45,80,,estimate,
+S21,Amsterdam Schiphol,Digital Realty,Amsterdam,NL,52.3,4.75,100,,estimate,
+S22,Eemshaven,Google,Eemshaven,NL,53.44,6.83,150,1.09,estimate,
+S23,Frankfurt campus,Equinix,Frankfurt,DE,50.1,8.63,150,,estimate,
+S24,Paris-Saclay,Data4,Nozay,FR,48.7,2.17,60,,estimate,
+S25,Lulea,Meta,Lulea,SE,65.58,22.15,120,1.08,estimate,
+S26,Stavanger,Green Mountain,Rennesoy,NO,59.1,5.7,50,,estimate,
+S27,Madrid,Microsoft,Madrid,ES,40.42,-3.7,80,1.18,estimate,
+S28,Milan Bergamo,Aruba,Ponte San Pietro,IT,45.7,9.59,60,,estimate,
+S29,Abu Dhabi campus,Khazna,Abu Dhabi,AE,24.45,54.38,100,,estimate,
+S30,Dubai,Equinix,Dubai,AE,25.06,55.2,30,,estimate,
+S31,Riyadh,center3,Riyadh,SA,24.71,46.68,60,,estimate,
+S32,Tambore campus,Scala Data Centers,Barueri,BR,-23.5,-46.85,100,,estimate,
+S33,Campinas campus,Ascenty,Hortolandia,BR,-22.86,-47.21,80,,estimate,
+S34,Sao Paulo,Equinix,Sao Paulo,BR,-23.55,-46.63,40,,estimate,
+S35,Brazil South,Microsoft,Campinas,BR,-22.9,-47.06,60,1.18,estimate,
+S36,Rio de Janeiro,Elea,Rio de Janeiro,BR,-22.9,-43.2,40,,estimate,
+S37,Fortaleza,V.tal,Fortaleza,BR,-3.73,-38.52,20,,estimate,
+S38,Quilicura,Google,Santiago,CL,-33.36,-70.73,50,1.09,estimate,
+S39,Santiago campus,Ascenty,Santiago,CL,-33.44,-70.65,30,,estimate,
+S40,Bogota,Equinix,Bogota,CO,4.71,-74.07,20,,estimate,
+S41,Buenos Aires,Telecom Argentina,Buenos Aires,AR,-34.6,-58.38,20,,estimate,
+S42,Isando campus,Teraco,Johannesburg,ZA,-26.14,28.2,70,,estimate,
+S43,Cape Town campus,Teraco,Brackenfell,ZA,-33.87,18.69,30,,estimate,
+S44,JHB1 Midrand,Africa Data Centres,Midrand,ZA,-25.99,28.13,20,,estimate,
+S45,Johannesburg,Microsoft,Johannesburg,ZA,-26.2,28.04,40,1.18,estimate,
+S46,Lagos LOS1,Rack Centre,Lagos,NG,6.43,3.42,12,,estimate,
+S47,Ikeja campus,21st Century Technologies,Lagos,NG,6.6,3.35,36,,estimate,
+S48,Nairobi,iXAfrica,Nairobi,KE,-1.29,36.82,18,,estimate,
+S49,Ramses Exchange,Telecom Egypt,Cairo,EG,30.06,31.25,0.6,,reported,https://baxtel.com/data-center/cairo
+S50,Accra facility,PAIX Data Centres,Accra,GH,5.6,-0.19,1.2,,reported,https://www.graphic.com.gh/tech-news/paix-data-centres-expands-capacity-in-ghana-to-1-2-mw.html

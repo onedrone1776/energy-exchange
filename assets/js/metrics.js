@@ -113,6 +113,7 @@
         site_id: s.site_id, site: s.site, operator: s.operator, city: s.city,
         zone: s.zone, zone_name: z.zone_name, region: z.region,
         lat: +s.lat, lon: +s.lon, it_mw: mw, pue,
+        capacity_basis: s.capacity_basis || 'estimate', capacity_source: s.capacity_source || '',
         pue_reported: Boolean(s.reported_pue),
         energy_gwh: r1(mwh / 1000),
         cost_musd: r1(mwh * tariff / 1e6),

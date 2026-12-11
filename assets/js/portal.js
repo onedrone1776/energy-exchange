@@ -41,7 +41,7 @@
 
   let current = [];
   document.getElementById('download').addEventListener('click', () => {
-    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'water_km3', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
+    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'capacity_basis', 'capacity_source', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'water_km3', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
     const blob = new Blob([d3.csvFormat(current, cols)], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -76,7 +76,7 @@
   const siteLines = (d) => [
     [`${d.operator}: ${d.site}`, ''],
     [`${d.city} · ${d.zone_name}`, 'm'],
-    [`${fmt(d.it_mw)} MW IT · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
+    [`${fmt(d.it_mw)} MW IT (${d.capacity_basis === 'estimate' ? 'estimated' : d.capacity_basis}) · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
     [`${fmt1(d.energy_gwh)} GWh/yr · $${fmt1(d.cost_musd)}M/yr`, ''],
     [`Premium ${d.premium_pct}% · water ${fmt(d.water_km3)}k m³/yr`, ''],
     [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
@@ -189,11 +189,11 @@
     const tbody = document.querySelector('#sites tbody');
     tbody.replaceChildren(...sorted.map((d) => {
       const tr = document.createElement('tr');
-      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw)], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
+      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw) + (d.capacity_basis === 'estimate' ? '*' : '')], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
         .forEach(([v, left]) => { const td = document.createElement('td'); td.textContent = v; if (left) td.className = 't-left'; tr.appendChild(td); });
       return tr;
     }));
-    document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort.`;
+    document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort. * IT capacity is an estimate: most operators do not publish it per site.`;
   }
 
   function showFreshness(zones, status) {
