@@ -2,7 +2,6 @@
 from .config import EMISSION_FACTORS
 
 RENEWABLE = {"solar", "wind", "hydro", "geothermal", "biomass", "other_renewable", "marine"}
-ZERO_CARBON = RENEWABLE | {"nuclear"}
 
 
 def summarise(mix):
@@ -13,13 +12,7 @@ def summarise(mix):
     renewable = sum(v for k, v in mix.items() if k in RENEWABLE and v and v > 0)
     grams = 0.0
     for k, v in mix.items():
-        if not v or v <= 0:
-            continue
-        if k == "biomass":
-            grams += v * EMISSION_FACTORS["biomass"]
-        elif k in ZERO_CARBON:
-            continue
-        else:
+        if v and v > 0:
             grams += v * EMISSION_FACTORS.get(k, EMISSION_FACTORS["other"])
     return round(renewable / total * 100, 1), round(grams / total)
 

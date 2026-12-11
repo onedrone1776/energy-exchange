@@ -96,14 +96,23 @@ ELECTRICITYMAPS_ZONE = {
     "ZA": "ZA", "NG": "NG", "KE": "KE", "EG": "EG", "GH": "GH",
 }
 
-# Direct emission factors in gCO2 per kWh, used to estimate carbon
-# intensity from a generation mix. Renewables and nuclear count as zero.
+# Lifecycle emission factors in gCO2e per kWh, the same set Ember uses
+# (IPCC AR5, Annex III, 2014), so zones estimated from a live generation
+# mix compare fairly with zones that use Ember's reported intensity.
+# They include upstream methane, supply chains and manufacturing.
 EMISSION_FACTORS = {
-    "coal": 1000,
-    "lignite": 1100,
-    "gas": 450,
-    "oil": 750,
+    "coal": 820,
+    "lignite": 820,
+    "gas": 490,
+    "oil": 700,          # Ember: other fossil
     "other_fossil": 700,
-    "biomass": 50,
-    "other": 400,
+    "other": 700,        # unspecified, mostly fossil or waste
+    "biomass": 230,
+    "solar": 48,
+    "hydro": 24,
+    "geothermal": 38,    # Ember: other renewables
+    "other_renewable": 38,
+    "marine": 38,
+    "nuclear": 12,
+    "wind": 11,
 }

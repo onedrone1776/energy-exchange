@@ -12,10 +12,10 @@
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
 
   const ALTERNATIVES = {
-    solar:   { label: 'Solar PPA',          ci: 40, water: 0.1,  hours: 0.25, color: 0 },
-    wind:    { label: 'Wind PPA',           ci: 15, water: 0.05, hours: 0.35, color: 1 },
-    firm:    { label: 'Hydro or geothermal', ci: 15, water: null, hours: 0.90, color: 2 },
-    storage: { label: 'Solar plus battery', ci: 50, water: 0.1,  hours: 0.60, color: 3 }
+    solar:   { label: 'Solar PPA',          ci: 48, water: 0.1,  hours: 0.25, color: 0 },
+    wind:    { label: 'Wind PPA',           ci: 11, water: 0.05, hours: 0.35, color: 1 },
+    firm:    { label: 'Hydro or geothermal', ci: 24, water: null, hours: 0.90, color: 2 },
+    storage: { label: 'Solar plus battery', ci: 55, water: 0.1,  hours: 0.60, color: 3 }
   };
 
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';

@@ -15,7 +15,8 @@ ECB_XML = """<?xml version="1.0" encoding="UTF-8"?>
 def test_summarise_mix():
     renewable, carbon = summarise({"solar": 25, "wind": 25, "nuclear": 25, "gas": 25})
     assert renewable == 50.0
-    assert carbon == round(25 * 450 / 100)
+    # lifecycle factors: solar 48, wind 11, nuclear 12, gas 490
+    assert carbon == round((48 + 11 + 12 + 490) * 25 / 100)
 
 
 def test_summarise_empty_mix():

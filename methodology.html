@@ -44,7 +44,7 @@
       <li>On-site water use effectiveness (WUE) defaults to <b data-a="wueOnsite">1.9</b> litres per kWh, a commonly cited industry average (<a href="https://eesi.org/articles/view/data-centers-and-water-consumption">EESI</a>).</li>
       <li>Grid water intensity is the water used to generate the zone's electricity. The current values are sample estimates per zone, not yet worked out from the live generation mix.</li>
       <li>CO₂ = energy use × the zone's average carbon intensity.</li>
-      <li>Carbon intensity is worked out two ways for now. US and European zones apply direct combustion factors to the live generation mix (coal 1,000, lignite 1,100, oil 750, gas 450, biomass 50 gCO₂/kWh; storage discharge left out). Other zones use Ember's reported intensity, which also counts upstream emissions, so those figures run somewhat higher and are not strictly comparable.</li>
+      <li>Carbon intensity is on a lifecycle basis everywhere, in gCO₂e/kWh. US, Canadian and European zones apply the lifecycle factors Ember uses (IPCC AR5, 2014) to the live generation mix: coal 820, gas 490, oil and other fossil 700, biomass 230, solar 48, geothermal 38, hydro 24, nuclear 12, wind 11. Storage discharge is left out. Other zones use Ember's reported intensity, worked out the same way (<a href="https://files.ember-energy.org/public-downloads/ember_subnational_data_methodology.pdf">Ember methodology</a>). The alternatives use the same factors (solar plus battery 55 to allow for storage losses).</li>
       <li>Water stress (0 to 5) uses the <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a> baseline water stress scale. The current scores are sample estimates, not yet looked up from Aqueduct.</li>
     </ul>
 
