@@ -33,16 +33,20 @@
     <h2>Cost and premium</h2>
     <ul>
       <li>Energy cost = energy use × the grid zone's business tariff for large consumers.</li>
+      <li>The wholesale price is the 30-day average day-ahead price in Europe (Energy-Charts) and the 30-day average next-day on-peak hub price in the US (ICE, via EIA). US peak prices run above an all-hours average, so US premiums are understated.</li>
       <li>Power premium = (business tariff − average wholesale price) ÷ average wholesale price. It reflects network charges, taxes and supplier margin.</li>
+      <li>The business tariff is a reported average where one exists: EIA's industrial retail price by state over the latest 12 months (US), and Eurostat's half-yearly non-household price for the largest consumption band, excluding VAT (Europe). Both cover an earlier period than the 30-day wholesale price, so during a price spike the premium can turn negative, which means contracted buyers are paying less than the spot market.</li>
+      <li>Where no tariff is reported but the wholesale price is live, the tariff is that price plus the zone's sample margin (network charges, taxes and supplier margin), labelled Estimated.</li>
     </ul>
 
     <h2>Water and carbon</h2>
     <pre>Water (m³/yr) = Energy (MWh/yr) × (on-site WUE + grid water intensity), both in litres per kWh</pre>
     <ul>
       <li>On-site water use effectiveness (WUE) defaults to <b data-a="wueOnsite">1.9</b> litres per kWh, a commonly cited industry average (<a href="https://eesi.org/articles/view/data-centers-and-water-consumption">EESI</a>).</li>
-      <li>Grid water intensity is the water used to generate the zone's electricity, from its generation mix.</li>
+      <li>Grid water intensity is the water used to generate the zone's electricity. The current values are sample estimates per zone, not yet worked out from the live generation mix.</li>
       <li>CO₂ = energy use × the zone's average carbon intensity.</li>
-      <li>Water stress (0 to 5) follows <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a>.</li>
+      <li>Carbon intensity is on a lifecycle basis everywhere, in gCO₂e/kWh. US, Canadian and European zones apply the lifecycle factors Ember uses (IPCC AR5, 2014) to the live generation mix: coal 820, gas 490, oil and other fossil 700, biomass 230, solar 48, geothermal 38, hydro 24, nuclear 12, wind 11. Storage discharge is left out. Other zones use Ember's reported intensity, worked out the same way (<a href="https://files.ember-energy.org/public-downloads/ember_subnational_data_methodology.pdf">Ember methodology</a>). The alternatives use the same factors (solar plus battery 55 to allow for storage losses).</li>
+      <li>Water stress (0 to 5) uses the <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a> baseline water stress scale. Each site's score is looked up from Aqueduct's baseline annual data for the sub-basin it sits in; a site not yet looked up uses its zone's sample score.</li>
     </ul>
 
     <h2>Alternative energy score</h2>
@@ -70,7 +74,7 @@
     <p class="sub">In this prototype, site capacities and zone prices are sample values, so every site figure is an estimate.</p>
   </main>
 
-  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0</div></footer>
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0 · Business prices: EIA and <a href="https://ec.europa.eu/eurostat">Eurostat</a> · Canada: IESO and Hydro-Québec</div></footer>
 
   <script src="assets/js/d3.v7.min.js"></script>
   <script src="assets/js/metrics.js"></script>

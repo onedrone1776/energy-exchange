@@ -29,7 +29,7 @@
     box.append(card);
   });
 
-  const units = { wholesale_usd_mwh: (v) => `$${v}/MWh`, carbon_g_kwh: (v) => `${v} g/kWh`, renewable_pct: (v) => `${v}%` };
+  const units = { wholesale_usd_mwh: (v) => `$${v}/MWh`, tariff_usd_mwh: (v) => `$${v}/MWh`, carbon_g_kwh: (v) => `${v} g/kWh`, renewable_pct: (v) => `${v}%` };
   const cell = (text, sub) => {
     const td = document.createElement('td');
     td.className = 't-left';

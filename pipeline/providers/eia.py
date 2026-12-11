@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 from ..config import EIA_RESPONDENT
-from ..mix import EIA_FUEL, summarise
+from ..mix import eia_category, summarise
 from . import Update
 
 URL = "https://api.eia.gov/v2/electricity/rto/fuel-type-data/data/"
@@ -31,13 +31,21 @@ def fetch_respondent(api_key, respondent, start, session):
     return r.json()["response"]["data"]
 
 
-def mix_from_rows(rows):
+def mix_from_rows(rows, seen=None):
+    """{category: MWh} and the latest period. seen, if given, collects MWh by
+    raw fuel code so the job log shows which codes EIA sent."""
     mix, latest = defaultdict(float), None
     for row in rows:
-        fuel = EIA_FUEL.get(row.get("fueltype"), "other")
+        code = row.get("fueltype")
         try:
             value = float(row.get("value"))
         except (TypeError, ValueError):
+            continue
+        if seen is not None:
+            key = f"{code} ({row.get('type-name', '')})"
+            seen[key] = seen.get(key, 0.0) + value
+        fuel = eia_category(code, row.get("type-name", ""))
+        if fuel is None:
             continue
         mix[fuel] += value
         p = row.get("period")
@@ -54,7 +62,10 @@ def run(api_key, session=None, now=None):
     for zone, respondent in EIA_RESPONDENT.items():
         try:
             if respondent not in cache:
-                cache[respondent] = mix_from_rows(fetch_respondent(api_key, respondent, start, session))
+                seen = {}
+                cache[respondent] = mix_from_rows(fetch_respondent(api_key, respondent, start, session), seen)
+                # printed to the job log only, to check how fuel codes are mapped
+                print(f"EIA-930 {respondent}: " + ", ".join(f"{k} {v:,.0f}" for k, v in sorted(seen.items())))
             mix, latest = cache[respondent]
             summary = summarise(mix)
             if not summary:
@@ -62,8 +73,8 @@ def run(api_key, session=None, now=None):
                 continue
             renewable, carbon = summary
             as_of = latest or now.isoformat()
-            updates.append(Update(zone, "renewable_pct", renewable, "EIA-930 (7 days)", as_of, "live"))
-            updates.append(Update(zone, "carbon_g_kwh", carbon, "EIA-930 mix (7 days)", as_of, "estimated"))
+            updates.append(Update(zone, "renewable_pct", renewable, f"EIA-930 {respondent} (7 days)", as_of, "live"))
+            updates.append(Update(zone, "carbon_g_kwh", carbon, f"EIA-930 {respondent} mix (7 days)", as_of, "estimated"))
         except Exception as e:  # keep going for the other zones
             errors.append(f"{zone}: {type(e).__name__}: {e}"[:300])
     return updates, errors

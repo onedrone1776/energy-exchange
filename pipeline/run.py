@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import build
-from .providers import eia, electricitymaps, ember, energy_charts, entsoe_eu, fx
+from .providers import canada, eia, eia_retail, eia_wholesale, electricitymaps, ember, energy_charts, entsoe_eu, eurostat, fx
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "data" / "baseline" / "zones_sample.csv"
@@ -60,7 +60,8 @@ def main():
 
     # Lowest priority first: later updates win for the same zone and field.
     start = (now - timedelta(days=180)).strftime("%Y-%m")
-    record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start))
+    start_year = str(now.year - 4)
+    record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start, start_year))
     record("EIA-930", "EIA_API_KEY", lambda k: eia.run(k, now=now))
 
     def eur_rate():
@@ -82,19 +83,34 @@ def main():
 
     # Free and keyless: covers Europe without an ENTSO-E key.
     record("Energy-Charts", None, run_energy_charts)
+    record("IESO and Hydro-Quebec", None, lambda _: canada.run(now=now))
+    record("ICE hub prices (EIA)", None, lambda _: eia_wholesale.run(now=now))
 
     record("ENTSO-E", "ENTSOE_API_KEY", run_entsoe)
+
+    # Business tariffs: reported averages, slower than the grid feeds.
+    retail_start = (now - timedelta(days=550)).strftime("%Y-%m")
+    record("EIA retail prices", "EIA_API_KEY", lambda k: eia_retail.run(k, retail_start))
+
+    def run_eurostat(_):
+        try:
+            rate = eur_rate()
+        except Exception:
+            rate = None
+        return eurostat.run(rate, f"{now.year - 2}-S1")
+
+    record("Eurostat", None, run_eurostat)
     record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)
 
     baseline_text = BASELINE.read_text()
     base_cols = next(csv.reader([baseline_text.splitlines()[0]]))
     current_rows = build.read_rows(ZONES.read_text()) if ZONES.exists() else []
-    rows, applied = build.merge(build.read_rows(baseline_text), current_rows, updates)
+    rows, applied = build.merge(build.read_rows(baseline_text), current_rows, updates, now=now)
     ZONES.write_text(build.to_csv(rows, base_cols))
 
     status["values_applied"] = applied
     status["zones_refreshed"] = sum(
-        1 for r in rows if any(r.get(f"{f}_label") not in ("", "sample") for f in build.TRACKED))
+        1 for r in rows if any(r.get(f"{f}_label") not in ("", "sample", "stale") for f in build.TRACKED))
     status["zones_total"] = len(rows)
     STATUS.write_text(json.dumps(status, indent=2) + "\n")
     print(json.dumps({k: v for k, v in status.items() if k != "providers"}))

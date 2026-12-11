@@ -2,7 +2,6 @@
 from .config import EMISSION_FACTORS
 
 RENEWABLE = {"solar", "wind", "hydro", "geothermal", "biomass", "other_renewable", "marine"}
-ZERO_CARBON = RENEWABLE | {"nuclear"}
 
 
 def summarise(mix):
@@ -13,23 +12,40 @@ def summarise(mix):
     renewable = sum(v for k, v in mix.items() if k in RENEWABLE and v and v > 0)
     grams = 0.0
     for k, v in mix.items():
-        if not v or v <= 0:
-            continue
-        if k == "biomass":
-            grams += v * EMISSION_FACTORS["biomass"]
-        elif k in ZERO_CARBON:
-            continue
-        else:
+        if v and v > 0:
             grams += v * EMISSION_FACTORS.get(k, EMISSION_FACTORS["other"])
     return round(renewable / total * 100, 1), round(grams / total)
 
 
-# EIA-930 fuel type codes
+# EIA-930 fuel type codes. Since mid-2024 EIA-930 also reports storage and
+# storage-paired plants separately. Storage discharge is energy generated
+# earlier and moved in time, so it is left out of the mix (None), as pumped
+# storage is for Europe. Solar or wind paired with a battery counts as solar
+# or wind.
 EIA_FUEL = {
     "COL": "coal", "NG": "gas", "OIL": "oil", "NUC": "nuclear",
     "WAT": "hydro", "SUN": "solar", "WND": "wind", "GEO": "geothermal",
     "OTH": "other",
+    "BAT": None, "PS": None, "OES": None, "UES": None,
+    "SNB": "solar", "WNB": "wind",
 }
+
+
+def eia_category(code, name=""):
+    """Map an EIA-930 fuel code (or, for a code not listed, its type name) to
+    a mix category. None means skip: storage, not generation."""
+    if code in EIA_FUEL:
+        return EIA_FUEL[code]
+    n = (name or "").lower()
+    if "solar" in n:
+        return "solar"
+    if "wind" in n:
+        return "wind"
+    if "storage" in n or "battery" in n or "pumped" in n:
+        return None
+    if "unknown" in n:
+        return "other"
+    return entsoe_category(name) if n else "other"
 
 
 def entsoe_category(name):

@@ -12,10 +12,10 @@
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
 
   const ALTERNATIVES = {
-    solar:   { label: 'Solar PPA',          ci: 40, water: 0.1,  hours: 0.25, color: 0 },
-    wind:    { label: 'Wind PPA',           ci: 15, water: 0.05, hours: 0.35, color: 1 },
-    firm:    { label: 'Hydro or geothermal', ci: 15, water: null, hours: 0.90, color: 2 },
-    storage: { label: 'Solar plus battery', ci: 50, water: 0.1,  hours: 0.60, color: 3 }
+    solar:   { label: 'Solar PPA',          ci: 48, water: 0.1,  hours: 0.25, color: 0 },
+    wind:    { label: 'Wind PPA',           ci: 11, water: 0.05, hours: 0.35, color: 1 },
+    firm:    { label: 'Hydro or geothermal', ci: 24, water: null, hours: 0.90, color: 2 },
+    storage: { label: 'Solar plus battery', ci: 55, water: 0.1,  hours: 0.60, color: 3 }
   };
 
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
@@ -35,10 +35,11 @@
 
   const TRACKED = [
     ['wholesale_usd_mwh', 'Wholesale price'],
+    ['tariff_usd_mwh', 'Business tariff'],
     ['carbon_g_kwh', 'Carbon intensity'],
     ['renewable_pct', 'Renewable share']
   ];
-  const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', sample: 'Sample' };
+  const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', stale: 'Stale (not refreshed for 48 hours)', sample: 'Sample' };
 
   // How many zone values come from a refreshed source rather than the sample.
   function freshness(zones) {
@@ -47,9 +48,9 @@
     zones.forEach((z) => TRACKED.forEach(([f]) => {
       total++;
       const label = z[f + '_label'] || 'sample';
-      if (label !== 'sample') {
+      if (label !== 'sample' && label !== 'stale') {
         refreshed++;
-        if (z[f + '_source']) sources.add(z[f + '_source'].replace(/ \(.*\)$/, '').replace(/ mix$/, ''));
+        if (z[f + '_source']) sources.add(z[f + '_source'].split(' ')[0]);
       }
     }));
     return { refreshed, total, sources: [...sources].sort() };
@@ -89,9 +90,13 @@
       const mw = +s.it_mw;
       const pue = s.reported_pue ? +s.reported_pue : A.pueDefault;
       const wholesale = +z.wholesale_usd_mwh, tariff = +z.tariff_usd_mwh;
-      const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh, stress = +z.water_stress;
+      const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh;
+      // Site score from WRI Aqueduct where looked up, else the zone's sample score.
+      const stressFromSite = s.water_stress != null && s.water_stress !== '';
+      const stress = stressFromSite ? +s.water_stress : +z.water_stress;
       const mwh = mw * A.utilisation * pue * 8760;
-      const delivery = tariff - wholesale;
+      // Network, tax and supplier margin on top of energy; never below zero.
+      const delivery = Math.max(0, tariff - wholesale);
       const opts = [
         { key: 'solar', label: 'Solar PPA', price: +z.solar_ppa_usd_mwh + delivery },
         { key: 'wind', label: 'Wind PPA', price: +z.wind_ppa_usd_mwh + delivery },
@@ -111,13 +116,14 @@
         site_id: s.site_id, site: s.site, operator: s.operator, city: s.city,
         zone: s.zone, zone_name: z.zone_name, region: z.region,
         lat: +s.lat, lon: +s.lon, it_mw: mw, pue,
+        capacity_basis: s.capacity_basis || 'estimate', capacity_source: s.capacity_source || '',
         pue_reported: Boolean(s.reported_pue),
         energy_gwh: r1(mwh / 1000),
         cost_musd: r1(mwh * tariff / 1e6),
         premium_pct: Math.round((tariff - wholesale) / wholesale * 100),
         water_km3: Math.round(mwh * (A.wueOnsite + wi) / 1000),
         co2_kt: r1(mwh * ci / 1e6),
-        water_stress: stress,
+        water_stress: stress, water_stress_source: stressFromSite ? 'WRI Aqueduct 4.0' : 'Sample',
         best_alt: best.label, best_key: best.key,
         alt_price: Math.round(best.price),
         saving_musd: r1(mwh * (tariff - best.price) / 1e6),
@@ -146,7 +152,7 @@
     const used = new Set(rows.map((d) => d.zone));
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const w = +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, 'wholesale_usd_mwh') };
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
     }).sort((a, b) => b.premium_pct - a.premium_pct);
   }
 

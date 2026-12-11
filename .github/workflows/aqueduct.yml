@@ -1,0 +1,33 @@
+name: Look up site water stress (WRI Aqueduct)
+
+# Water stress scores change only when WRI publishes a new Aqueduct version,
+# so this runs on demand, or when the lookup itself changes.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - pipeline/aqueduct.py
+      - .github/workflows/aqueduct.yml
+
+permissions:
+  contents: write
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests geopandas pyogrio
+      - run: python -m pipeline.aqueduct
+      - name: Commit scores
+        run: |
+          git config user.name "energy-exchange-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/sites.csv; then exit 0; fi
+          git add data/sites.csv
+          git commit -m "data: site water stress from WRI Aqueduct 4.0"
+          git push

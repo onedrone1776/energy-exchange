@@ -15,7 +15,8 @@ ECB_XML = """<?xml version="1.0" encoding="UTF-8"?>
 def test_summarise_mix():
     renewable, carbon = summarise({"solar": 25, "wind": 25, "nuclear": 25, "gas": 25})
     assert renewable == 50.0
-    assert carbon == round(25 * 450 / 100)
+    # lifecycle factors: solar 48, wind 11, nuclear 12, gas 490
+    assert carbon == round((48 + 11 + 12 + 490) * 25 / 100)
 
 
 def test_summarise_empty_mix():
@@ -151,3 +152,212 @@ def test_energy_charts_run_with_fake_session():
     assert de["renewable_pct"].value == 50.0 and de["carbon_g_kwh"].label == "estimated"
     assert "wholesale_usd_mwh" not in {u.field for u in updates if u.zone == "GB"}
     assert not errors
+
+
+def test_tariff_follows_live_wholesale_price():
+    base = build.read_rows("zone,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct\n"
+                           "DE,85,170,400,40\nUS-VA,55,85,330,12\n")
+    rows, _ = build.merge(base, [], [Update("DE", "wholesale_usd_mwh", 263.4, "Energy-Charts day-ahead DE-LU (30 days)", "2026-12-11", "live")],
+                          now=pd.Timestamp("2026-12-11T12:00Z").to_pydatetime())
+    de, va = rows
+    assert de["tariff_usd_mwh"] == "348.4" and de["tariff_usd_mwh_label"] == "estimated"
+    assert float(de["tariff_usd_mwh"]) > float(de["wholesale_usd_mwh"])
+    assert va["tariff_usd_mwh"] == "85" and va["tariff_usd_mwh_label"] == "sample"
+
+
+def test_old_live_values_become_stale():
+    base = build.read_rows(BASE)
+    now = pd.Timestamp("2026-12-11T12:00Z").to_pydatetime()
+    rows, _ = build.merge(base, [], [
+        Update("US-VA", "carbon_g_kwh", 310, "EIA", "2026-12-09T02", "estimated"),
+        Update("US-VA", "renewable_pct", 9, "EIA", "2026-12-11T02", "live"),
+        Update("BR", "carbon_g_kwh", 100, "Ember (monthly)", "2026-09-01", "reported"),
+    ], now=now)
+    va, br = rows
+    assert va["carbon_g_kwh_label"] == "stale"
+    assert va["renewable_pct_label"] == "live"
+    assert br["carbon_g_kwh_label"] == "reported"
+
+
+def test_eia_storage_codes_left_out_of_mix():
+    from pipeline.mix import eia_category
+    assert eia_category("BAT") is None and eia_category("PS") is None
+    assert eia_category("SNB") == "solar"
+    assert eia_category("XYZ", "Battery storage") is None
+    assert eia_category("XYZ", "Wind with integrated battery storage") == "wind"
+    rows = [{"fueltype": "SUN", "value": 50, "period": "2026-12-10T01"},
+            {"fueltype": "BAT", "value": 30, "period": "2026-12-10T01"},
+            {"fueltype": "NG", "value": 50, "period": "2026-12-10T01"}]
+    mix, _ = eia.mix_from_rows(rows)
+    assert mix == {"solar": 50.0, "gas": 50.0}
+
+
+class FakeEmber:
+    def __init__(self):
+        self.calls = []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        self.calls.append((url, params))
+        monthly = "monthly" in url
+        if "carbon-intensity" in url:
+            data = [{"entity_code": "BRA", "date": "2026-09-01", "emissions_intensity_gco2_per_kwh": 95}] if monthly else \
+                   [{"entity_code": "CHL", "date": "2024", "emissions_intensity_gco2_per_kwh": 280},
+                    {"entity_code": "CHL", "date": "2025", "emissions_intensity_gco2_per_kwh": 250}]
+        else:
+            data = [{"entity_code": "BRA", "date": "2026-09-01", "series": "Renewables", "share_of_generation_pct": 88.4}] if monthly else \
+                   [{"entity_code": "CHL", "date": "2025", "series": "Renewables", "share_of_generation_pct": 66.2}]
+
+        class R:
+            status_code = 200
+            def raise_for_status(self): pass
+            def json(self): return {"data": data}
+        return R()
+
+
+def test_ember_falls_back_to_yearly(monkeypatch):
+    monkeypatch.setattr(ember, "EMBER_COUNTRY", {"BR": "BRA", "CL": "CHL"})
+    s = FakeEmber()
+    updates, errors = ember.run("k", "2026-06", "2022", session=s)
+    assert not errors
+    got = {(u.zone, u.field): (u.value, u.source, u.as_of) for u in updates}
+    assert got[("BR", "carbon_g_kwh")] == (95, "Ember (monthly)", "2026-09-01")
+    assert got[("CL", "carbon_g_kwh")] == (250, "Ember (yearly)", "2025")
+    assert got[("CL", "renewable_pct")] == (66.2, "Ember (yearly)", "2025")
+    yearly = [p for u, p in s.calls if "yearly" in u]
+    assert yearly and yearly[0]["entity_code"] == "CHL"
+
+
+from pipeline.providers import eia_retail, eurostat
+
+
+def test_eia_retail_twelve_month_average():
+    rows = [{"period": f"2026-{m:02d}", "stateid": "VA", "price": "8.0"} for m in range(1, 10)]
+    rows += [{"period": f"2025-{m:02d}", "stateid": "VA", "price": "12.0"} for m in range(1, 13)]
+    rows.append({"period": "2026-09", "stateid": "TX", "price": None})
+    got = eia_retail.average_by_state(rows)
+    # latest 12 months: 9 at 8.0 and 3 at 12.0 cents/kWh -> 9.0 cents = $90/MWh
+    assert got == {"VA": ("2026-09", pytest.approx(90.0))}
+
+
+# JSON-stat answer: geo x nrg_cons x time, with DE missing the top band
+EUROSTAT_BODY = {
+    "id": ["freq", "nrg_cons", "geo", "time"],
+    "size": [1, 2, 2, 2],
+    "dimension": {
+        "freq": {"category": {"index": {"S": 0}}},
+        "nrg_cons": {"category": {"index": {"MWH70000-149999": 0, "MWH_GE150000": 1}}},
+        "geo": {"category": {"index": {"DE": 0, "FR": 1}}},
+        "time": {"category": {"index": {"2025-S2": 0, "2026-S1": 1}}},
+    },
+    # flat index = ((nrg * 2) + geo) * 2 + time
+    "value": {"0": 0.20, "1": 0.21, "2": 0.10, "3": 0.11, "6": 0.09, "7": None},
+}
+
+
+def test_eurostat_decode_and_band_choice():
+    found = eurostat.latest_by_geo(eurostat.decode(EUROSTAT_BODY))
+    assert found["DE"] == ("2026-S1", 0.21, "70-150 GWh band")
+    assert found["FR"] == ("2025-S2", 0.09, "150 GWh+ band")
+
+
+def test_eurostat_run_converts_to_usd(monkeypatch):
+    monkeypatch.setattr(eurostat, "EUROSTAT_GEO", {"DE": "DE", "FR": "FR", "SE": "SE"})
+
+    class S:
+        def get(self, url, params=None, timeout=None):
+            class R:
+                def raise_for_status(self): pass
+                def json(self): return EUROSTAT_BODY
+            return R()
+    updates, errors = eurostat.run(1.1, "2024-S1", session=S())
+    got = {u.zone: u for u in updates}
+    assert got["DE"].value == 231.0 and got["DE"].label == "reported" and got["DE"].as_of == "2026-S1"
+    assert errors == ["SE: no price for SE"]
+
+
+def test_reported_tariff_wins_over_derived():
+    base = build.read_rows("zone,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct\nDE,85,170,400,40\n")
+    now = pd.Timestamp("2026-12-11T12:00Z").to_pydatetime()
+    live = Update("DE", "wholesale_usd_mwh", 263.4, "Energy-Charts", "2026-12-11", "live")
+    first, _ = build.merge(base, [], [live], now=now)
+    assert first[0]["tariff_usd_mwh_label"] == "estimated"
+    rows, _ = build.merge(base, build.read_rows(build.to_csv(first, list(base[0]))),
+                          [live, Update("DE", "tariff_usd_mwh", 231.0, "Eurostat", "2026-S1", "reported")], now=now)
+    assert rows[0]["tariff_usd_mwh"] == "231" and rows[0]["tariff_usd_mwh_label"] == "reported"
+    # a later run without the Eurostat value keeps the reported tariff
+    again, _ = build.merge(base, build.read_rows(build.to_csv(rows, list(base[0]))), [live], now=now)
+    assert again[0]["tariff_usd_mwh_label"] == "reported"
+
+
+from pipeline.providers import canada
+
+IESO_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://www.ieso.ca/schema"><DocBody><DailyData><Day>2026-12-10</Day>
+<HourlyData><Hour>1</Hour>
+<FuelTotal><Fuel>NUCLEAR</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>8000</Output></EnergyValue></FuelTotal>
+<FuelTotal><Fuel>GAS</Fuel><EnergyValue><Output>1000</Output></EnergyValue></FuelTotal>
+<FuelTotal><Fuel>HYDRO</Fuel><EnergyValue><Output>1000</Output></EnergyValue></FuelTotal>
+</HourlyData>
+<HourlyData><Hour>2</Hour><FuelTotal><Fuel>WIND</Fuel><EnergyValue><Output></Output></EnergyValue></FuelTotal></HourlyData>
+</DailyData></DocBody></Document>"""
+
+
+def test_ieso_mix():
+    mix, latest = canada.ieso_mix(IESO_XML)
+    assert mix == {"nuclear": 8000.0, "gas": 1000.0, "hydro": 1000.0}
+    assert latest == "2026-12-10T00"
+    renewable, carbon = summarise(mix)
+    assert renewable == 10.0 and carbon == round((8000 * 12 + 1000 * 490 + 1000 * 24) / 10000)
+
+
+def test_hq_mix_skips_unpublished_hours():
+    body = {"details": [
+        {"date": "2026-12-11T00:30:00", "valeurs": {"total": 100, "hydraulique": 90, "eolien": 10, "solaire": 0}},
+        {"date": "2026-12-11T13:30:00", "valeurs": {"total": 0.0}},
+    ]}
+    mix, latest = canada.hq_mix(body)
+    assert mix == {"hydro": 90.0, "wind": 10.0} and latest == "2026-12-11T00:30"
+
+
+from pipeline.providers import eia_wholesale
+
+
+def test_ice_hub_names():
+    assert eia_wholesale.hub_key("PJM WH Real Time Peak") == "PJM West"
+    assert eia_wholesale.hub_key("Mid C Peak") == "Mid-C"
+    assert eia_wholesale.hub_key("NP15 EZ Gen DA LMP Peak") == "NP-15"
+    assert eia_wholesale.hub_key("SP-15 Peak") == "SP-15"
+    assert eia_wholesale.hub_key("ERCOT North 345KV Peak") == "ERCOT North"
+    assert eia_wholesale.hub_key("Something else") is None
+
+
+def test_ice_run_with_fake_file():
+    import io
+    rows = []
+    for d in range(1, 41):
+        day = pd.Timestamp("2026-11-01") + pd.Timedelta(days=d)
+        rows.append({"Price hub": "PJM WH Real Time Peak", "Trade date": day, "Wtd avg price $/MWh": 100 if d > 10 else 1000})
+        rows.append({"Price hub": "Mid C Peak", "Trade date": day, "Wtd avg price $/MWh": 50})
+    buf = io.BytesIO()
+    pd.DataFrame(rows).to_excel(buf, index=False)
+
+    class S:
+        def get(self, url, timeout=None):
+            class R:
+                status_code = 200 if "2026" in url else 404
+                content = buf.getvalue()
+                def raise_for_status(self): pass
+            return R()
+    updates, errors = eia_wholesale.run(session=S(), now=pd.Timestamp("2026-12-11T12:00Z").to_pydatetime())
+    got = {u.zone: u for u in updates}
+    assert got["US-VA"].value == 100.0 and got["US-VA"].as_of == "2026-12-11"
+    assert got["US-OR"].value == 50.0 and "peak" in got["US-OR"].source
+    assert any("US-TX" in e for e in errors)
+
+
+def test_aqueduct_write_sites_keeps_other_columns():
+    from pipeline.aqueduct import write_sites
+    text = "site_id,site,lat,lon\r\nS01,A,1,2\r\nS02,B,3,4\r\n"
+    out = write_sites(text, {"S02": (4.2, "Extremely High (>80%)")})
+    assert out == ("site_id,site,lat,lon,water_stress,water_stress_label\r\n"
+                   "S01,A,1,2,,\r\nS02,B,3,4,4.2,Extremely High (>80%)\r\n")
