@@ -97,9 +97,23 @@ def main():
             rate = eur_rate()
         except Exception:
             rate = None
-        return eurostat.run(rate, f"{now.year - 2}-S1")
+        got, errors = eurostat.run(rate, f"{now.year - 2}-S1")
+        tariff_periods.update({u.zone: u.as_of for u in got})
+        return got, errors
 
+    tariff_periods = {}
     record("Eurostat", None, run_eurostat)
+
+    def run_same_period(_):
+        try:
+            rate = eur_rate()
+        except Exception:
+            rate = None
+        return energy_charts.same_period_prices(tariff_periods, rate)
+
+    # The wholesale price over the period each Eurostat tariff covers, so the
+    # premium is not distorted by a recent price spike or slump.
+    record("Energy-Charts (tariff period)", None, run_same_period)
     record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)
 
     baseline_text = BASELINE.read_text()
