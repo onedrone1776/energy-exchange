@@ -1,24 +1,24 @@
 zone,zone_name,region,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct,grid_water_l_kwh,water_stress,solar_ppa_usd_mwh,wind_ppa_usd_mwh,firm_clean,firm_clean_usd_mwh,wholesale_usd_mwh_source,wholesale_usd_mwh_as_of,wholesale_usd_mwh_label,carbon_g_kwh_source,carbon_g_kwh_as_of,carbon_g_kwh_label,renewable_pct_source,renewable_pct_as_of,renewable_pct_label
-US-VA,Virginia (PJM),North America,55,85,330,12,2.0,2.0,55,50,,,Sample,,sample,Sample,,sample,Sample,,sample
-US-TX,Texas (ERCOT),North America,40,75,370,32,1.6,3.0,40,35,,,Sample,,sample,Sample,,sample,Sample,,sample
-US-OR,Oregon (Northwest),North America,45,70,230,65,2.5,1.0,55,50,Hydro,50,Sample,,sample,Sample,,sample,Sample,,sample
-US-AZ,Arizona,North America,50,85,380,20,2.2,4.5,38,55,,,Sample,,sample,Sample,,sample,Sample,,sample
-US-CA,California (CAISO),North America,60,160,210,55,1.5,4.0,45,60,,,Sample,,sample,Sample,,sample,Sample,,sample
-US-IL,Illinois (PJM),North America,45,80,290,15,2.5,1.5,60,45,,,Sample,,sample,Sample,,sample,Sample,,sample
-US-OH,Ohio (PJM),North America,50,80,520,5,2.0,1.0,60,55,,,Sample,,sample,Sample,,sample,Sample,,sample
-US-GA,Georgia (Southeast),North America,45,80,380,10,2.3,1.5,50,70,,,Sample,,sample,Sample,,sample,Sample,,sample
+US-VA,Virginia (PJM),North America,55,85,343,8.7,2.0,2.0,55,50,,,Sample,,sample,EIA-930 mix (7 days),2026-12-10T04,estimated,EIA-930 (7 days),2026-12-10T04,live
+US-TX,Texas (ERCOT),North America,40,75,329,32.2,1.6,3.0,40,35,,,Sample,,sample,EIA-930 mix (7 days),2026-12-10T05,estimated,EIA-930 (7 days),2026-12-10T05,live
+US-OR,Oregon (Northwest),North America,45,70,52,76.3,2.5,1.0,55,50,Hydro,50,Sample,,sample,EIA-930 mix (7 days),2026-12-10T07,estimated,EIA-930 (7 days),2026-12-10T07,live
+US-AZ,Arizona,North America,50,85,546,27.4,2.2,4.5,38,55,,,Sample,,sample,EIA-930 mix (7 days),2026-12-10T06,estimated,EIA-930 (7 days),2026-12-10T06,live
+US-CA,California (CAISO),North America,60,160,178,48.9,1.5,4.0,45,60,,,Sample,,sample,EIA-930 mix (7 days),2026-12-10T07,estimated,EIA-930 (7 days),2026-12-10T07,live
+US-IL,Illinois (PJM),North America,45,80,343,8.7,2.5,1.5,60,45,,,Sample,,sample,EIA-930 mix (7 days),2026-12-10T04,estimated,EIA-930 (7 days),2026-12-10T04,live
+US-OH,Ohio (PJM),North America,50,80,343,8.7,2.0,1.0,60,55,,,Sample,,sample,EIA-930 mix (7 days),2026-12-10T04,estimated,EIA-930 (7 days),2026-12-10T04,live
+US-GA,Georgia (Southeast),North America,45,80,357,4.5,2.3,1.5,50,70,,,Sample,,sample,EIA-930 mix (7 days),2026-12-10T05,estimated,EIA-930 (7 days),2026-12-10T05,live
 CA-QC,Quebec,North America,30,50,2,99,1.0,0.5,70,60,Hydro,45,Sample,,sample,Sample,,sample,Sample,,sample
 CA-ON,Ontario,North America,35,95,60,35,2.0,1.0,75,60,,,Sample,,sample,Sample,,sample,Sample,,sample
 MX-QRO,Mexico (Queretaro),North America,55,110,400,25,1.5,4.5,40,45,,,Sample,,sample,Sample,,sample,Sample,,sample
-IE,Ireland,EMEA,120,190,300,42.9,0.8,0.5,80,70,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-10T06:30,estimated,Energy-Charts (7 days),2026-12-10T06:30,live
-GB,Great Britain,EMEA,95,200,140,50,0.6,2.0,70,65,,,Sample,,sample,Sample,,sample,Sample,,sample
-NL,Netherlands,EMEA,262.5,150,443,19.1,0.7,1.5,65,60,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T01:15,estimated,Energy-Charts (7 days),2026-12-11T01:15,live
-DE,Germany,EMEA,266.9,170,452,39.8,1.0,2.0,55,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T03:15,estimated,Energy-Charts (7 days),2026-12-11T03:15,live
-FR,France,EMEA,234.5,120,49,18,2.5,2.0,60,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T01:45,estimated,Energy-Charts (7 days),2026-12-11T01:45,live
-SE,Sweden,EMEA,40,80,33,70.8,1.0,0.5,70,40,Hydro,40,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T01:30,estimated,Energy-Charts (7 days),2026-12-11T01:30,live
-NO,Norway,EMEA,236,70,4,99.1,0.5,0.5,90,40,Hydro,35,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T00:45,estimated,Energy-Charts (7 days),2026-12-11T00:45,live
-ES,Spain,EMEA,65,120,181,41.7,0.8,4.0,40,50,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T01:30,estimated,Energy-Charts (7 days),2026-12-11T01:30,live
-IT,Italy,EMEA,270.2,190,333,25.4,0.8,3.5,50,70,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T01:15,estimated,Energy-Charts (7 days),2026-12-11T01:15,live
+IE,Ireland,EMEA,120,190,299,43,0.8,0.5,80,70,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-10T06:30,estimated,Energy-Charts (7 days),2026-12-10T06:30,live
+GB,Great Britain,EMEA,95,200,213,52.9,0.6,2.0,70,65,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T00:30,estimated,Energy-Charts (7 days),2026-12-11T00:30,live
+NL,Netherlands,EMEA,262.4,150,442,19.3,0.7,1.5,65,60,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T02:15,estimated,Energy-Charts (7 days),2026-12-11T02:15,live
+DE,Germany,EMEA,266.9,170,450,40.1,1.0,2.0,55,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T04:00,estimated,Energy-Charts (7 days),2026-12-11T04:00,live
+FR,France,EMEA,234.4,120,49,18,2.5,2.0,60,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T01:45,estimated,Energy-Charts (7 days),2026-12-11T01:45,live
+SE,Sweden,EMEA,40,80,33,70.8,1.0,0.5,70,40,Hydro,40,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T02:30,estimated,Energy-Charts (7 days),2026-12-11T02:30,live
+NO,Norway,EMEA,236,70,4,99.1,0.5,0.5,90,40,Hydro,35,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T01:45,estimated,Energy-Charts (7 days),2026-12-11T01:45,live
+ES,Spain,EMEA,65,120,180,41.8,0.8,4.0,40,50,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T02:30,estimated,Energy-Charts (7 days),2026-12-11T02:30,live
+IT,Italy,EMEA,270.2,190,333,25.5,0.8,3.5,50,70,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T02:15,estimated,Energy-Charts (7 days),2026-12-11T02:15,live
 AE,United Arab Emirates,EMEA,50,75,400,10,0.5,5.0,25,60,,,Sample,,sample,Sample,,sample,Sample,,sample
 SA,Saudi Arabia,EMEA,40,50,550,2,0.5,5.0,20,45,,,Sample,,sample,Sample,,sample,Sample,,sample
 BR,Brazil,South America,40,95,60,88,3.0,2.5,37,30,Hydro,35,Sample,,sample,Sample,,sample,Sample,,sample
