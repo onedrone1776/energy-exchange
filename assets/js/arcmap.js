@@ -1,0 +1,109 @@
+// Portal map on an Esri basemap, using the ArcGIS Maps SDK for JavaScript.
+// Runs only when assets/js/config.js holds an ArcGIS API key (added at deploy
+// time from the ARCGIS_API_KEY secret). Without a key, or if the SDK cannot
+// load, the portal keeps its built-in Natural Earth map.
+(function () {
+  const SDK = 'https://js.arcgis.com/4.31/';
+  const key = (window.EE_CONFIG && window.EE_CONFIG.arcgisApiKey) || '';
+  let ready = null;   // promise for the loaded modules
+  let state = null;   // { view, layer, container, rows, tip }
+
+  function addCss(href) {
+    if (document.querySelector(`link[href="${href}"]`)) return;
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = href;
+    document.head.appendChild(l);
+  }
+
+  function load() {
+    if (!key) return Promise.reject(new Error('No ArcGIS API key configured'));
+    if (ready) return ready;
+    ready = new Promise((resolve, reject) => {
+      const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      addCss(SDK + 'esri/themes/' + (dark ? 'dark' : 'light') + '/main.css');
+      const s = document.createElement('script');
+      s.src = SDK;
+      s.onerror = () => reject(new Error('ArcGIS SDK did not load'));
+      s.onload = () => window.require(
+        ['esri/config', 'esri/Map', 'esri/views/MapView', 'esri/layers/GraphicsLayer', 'esri/Graphic', 'esri/geometry/Extent'],
+        (esriConfig, Map, MapView, GraphicsLayer, Graphic, Extent) => {
+          esriConfig.apiKey = key;
+          resolve({ Map, MapView, GraphicsLayer, Graphic, Extent });
+        },
+        reject);
+      document.head.appendChild(s);
+    });
+    return ready;
+  }
+
+  function rgba(css, alpha) {
+    const c = d3.color(css) || d3.color('#888');
+    return [c.r, c.g, c.b, alpha];
+  }
+
+  // el: the map box; rows: sites to show; opts: { region, colorOf, linesOf, makeTip }
+  async function draw(el, rows, opts) {
+    const m = await load();
+    if (!state || !el.contains(state.container)) {
+      el.replaceChildren();
+      const container = document.createElement('div');
+      container.className = 'arcmap';
+      el.appendChild(container);
+      const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      const layer = new m.GraphicsLayer();
+      const map = new m.Map({ basemap: dark ? 'arcgis/dark-gray' : 'arcgis/light-gray', layers: [layer] });
+      const view = new m.MapView({
+        container, map, center: [10, 20], zoom: 1,
+        constraints: { minZoom: 1, snapToZoom: false },
+        popupEnabled: false,
+        ui: { components: ['zoom', 'attribution'] }
+      });
+      const tip = opts.makeTip(el);
+      state = { view, layer, container, rows: [], tip };
+      view.on('pointer-move', async (e) => {
+        const hit = await view.hitTest(e, { include: [layer] });
+        const g = hit.results.length && hit.results[0].graphic;
+        if (g && g.attributes) {
+          container.style.cursor = 'pointer';
+          tip.show(e.native, opts.linesOf(state.rows[g.attributes.i]));
+        } else {
+          container.style.cursor = '';
+          tip.hide();
+        }
+      });
+      view.on('pointer-leave', () => tip.hide());
+    }
+    state.rows = rows;
+    const r = d3.scaleSqrt().domain([0, 600]).range([0, 26]);
+    const order = rows.map((d, i) => i).sort((a, b) => rows[b].it_mw - rows[a].it_mw);
+    state.layer.removeAll();
+    state.layer.addMany(order.map((i) => {
+      const d = rows[i], col = opts.colorOf(d.region);
+      return new m.Graphic({
+        geometry: { type: 'point', longitude: +d.lon, latitude: +d.lat },
+        attributes: { i },
+        symbol: {
+          type: 'simple-marker', style: 'circle',
+          size: Math.max(6, r(d.it_mw)),
+          color: rgba(col, 0.55),
+          outline: { color: rgba(col, 1), width: 1 }
+        }
+      });
+    }));
+    await state.view.when();
+    if (opts.region && rows.length) {
+      const lon = d3.extent(rows, (d) => +d.lon), lat = d3.extent(rows, (d) => +d.lat);
+      const pad = Math.max(6, (lon[1] - lon[0]) * 0.12);
+      const ext = new m.Extent({
+        xmin: Math.max(-180, lon[0] - pad), xmax: Math.min(180, lon[1] + pad),
+        ymin: Math.max(-60, lat[0] - pad), ymax: Math.min(80, lat[1] + pad),
+        spatialReference: { wkid: 4326 }
+      });
+      state.view.goTo(ext).catch(() => {});
+    } else {
+      state.view.goTo({ center: [10, 20], zoom: 1 }).catch(() => {});
+    }
+  }
+
+  window.EEArcMap = { enabled: !!key, load, draw };
+})();

@@ -26,6 +26,13 @@ jobs:
         with:
           # When called after a data refresh, deploy the newest commit on main.
           ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+      - name: Add the ArcGIS map key, if set
+        env:
+          ARCGIS_API_KEY: ${{ secrets.ARCGIS_API_KEY }}
+        run: |
+          if [ -n "$ARCGIS_API_KEY" ]; then
+            printf 'window.EE_CONFIG = { arcgisApiKey: %s };\n' "$(jq -Rn --arg k "$ARCGIS_API_KEY" '$k')" > assets/js/config.js
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

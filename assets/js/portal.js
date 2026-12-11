@@ -82,7 +82,18 @@
     [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
   ];
 
+  // Esri basemap when an ArcGIS key is configured, else the built-in Natural Earth map.
+  let arcReady = false;
+  if (window.EEArcMap && EEArcMap.enabled) {
+    EEArcMap.load().then(() => { arcReady = true; render(); }).catch((e) => console.warn('ArcGIS map off:', e.message));
+  }
+
   function drawMap(el, rows) {
+    if (arcReady) {
+      EEArcMap.draw(el, rows, { region: state.region, colorOf: regionColor, linesOf: siteLines, makeTip })
+        .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, rows); });
+      return;
+    }
     el.replaceChildren();
     const width = el.clientWidth || 800;
     // Countries that hold at least one of the sites shown get a darker fill.

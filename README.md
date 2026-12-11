@@ -28,6 +28,18 @@ No build step or package install is needed. D3 v7 is included in `assets/js/`.
 
 `.github/workflows/pages.yml` deploys the site on every push to `main`. To turn it on, open **Settings → Pages** in this repository and set **Source** to **GitHub Actions**. The site is meant to be public: make the repository public under **Settings → General → Danger Zone → Change visibility** (Pages on a private repository needs a paid GitHub plan).
 
+## Map
+
+The portal map uses an Esri basemap through the [ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/javascript/latest/) when an ArcGIS API key is set, and otherwise draws its own map from Natural Earth country boundaries.
+
+To switch on the Esri map:
+
+1. Create a free [ArcGIS Location Platform](https://location.arcgis.com/sign-up/) account (the free tier includes 2 million basemap tiles a month).
+2. In the developer dashboard, create an API key with the **Basemap styles service** privilege only, and set its allowed referrer to `https://onedrone1776.github.io`.
+3. Add it here as the repository secret `ARCGIS_API_KEY`, then run the **Deploy site to GitHub Pages** workflow.
+
+The key ends up in the published page, as with any browser map key, which is why the referrer limit matters.
+
 ## Data
 
 | File | Contents |

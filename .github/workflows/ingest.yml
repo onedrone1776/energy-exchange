@@ -59,6 +59,7 @@ jobs:
     needs: ingest
     if: needs.ingest.outputs.changed == 'true'
     uses: ./.github/workflows/pages.yml
+    secrets: inherit
     permissions:
       contents: read
       pages: write

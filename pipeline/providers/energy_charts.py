@@ -84,6 +84,11 @@ def run(usd_per_eur, session=None, now=None, sleep=time.sleep):
             try:
                 body = _get(session, "price", {"bzn": bzn, "start": (now - timedelta(days=30)).strftime("%Y-%m-%dT%H:00Z"), "end": end}, sleep)
                 avg = average_price(body)
+                ts = [t for t, v in zip(body.get("unix_seconds") or [], body.get("price") or []) if v is not None]
+                pv = [v for v in body.get("price") or [] if v is not None]
+                if ts:  # printed to the job log only, to check the price range
+                    print(f"Energy-Charts {bzn}: {len(pv)} prices {_iso(min(ts))} to {_iso(max(ts))}, "
+                          f"min {min(pv):.1f} max {max(pv):.1f} mean {sum(pv) / len(pv):.1f} {body.get('unit', '')}")
                 unit = str(body.get("unit", "EUR / MWh"))
                 if "EUR" not in unit.upper() or "MWH" not in unit.upper():
                     errors.append(f"{zone} price: unexpected unit {unit!r}, kept sample"[:300])

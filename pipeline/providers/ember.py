@@ -13,7 +13,7 @@ BASE = "https://api.ember-energy.org/v1"
 
 
 def _get(session, api_key, path, params):
-    r = session.get(f"{BASE}/{path}", params=params,
+    r = session.get(f"{BASE}/{path}", params={**params, "api_key": api_key},  # key in the query; run.py redacts it from errors
                     headers={"X-API-Key": api_key}, timeout=60)
     r.raise_for_status()
     body = r.json()

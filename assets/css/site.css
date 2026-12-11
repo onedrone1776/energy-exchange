@@ -99,3 +99,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8p
 .error { color: var(--bad); font-size: 13px; }
 
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+
+/* ArcGIS map (used when an ArcGIS API key is configured) */
+.arcmap { height: clamp(320px, 48vw, 560px); width: 100%; border-radius: 8px; overflow: hidden; }
+.chart .tip { z-index: 10; }
