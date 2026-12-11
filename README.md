@@ -36,7 +36,7 @@ No build step or package install is needed. D3 v7 is included in `assets/js/`.
 | `data/zones.csv` | Refreshed by the hourly data job (see Live data). 31 grid zones: wholesale price, business tariff (US$/MWh), carbon intensity (gCO₂/kWh), renewable share, grid water intensity (L/kWh), water stress (0 to 5), new solar, wind and hydro or geothermal costs |
 | `data/status.json` | Report of the last data run: which providers worked and how many values they refreshed |
 | `data/baseline/zones_sample.csv` | The fixed sample zone values the data job starts from |
-| `data/basemap.csv` | Hand-simplified continent outlines for the map background |
+| `data/geo/countries-50m.json` | Country boundaries from Natural Earth 1:50m (public domain), as TopoJSON from the world-atlas package (ISC licence); drawn in the Natural Earth projection |
 
 ## Methodology
 

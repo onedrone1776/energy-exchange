@@ -7,6 +7,10 @@
   --grid: #ecebe6;
   --axis: #b9b8b1;
   --land: #e7e6e0;
+  --land-host: #d3d1c8;
+  --sea: #f1f4f7;
+  --border: #ffffff;
+  --graticule: #e3e8ee;
   --accent: #1f6feb;
   --bad: #c0392b;
   --c0: #2f6fde;
@@ -20,7 +24,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #141413; --panel: #1e1e1c; --fg: #f1f0ea; --muted: #a9a8a1; --line: #33332f;
-    --grid: #2a2a27; --axis: #55554f; --land: #2c2c29; --accent: #6ea2ff;
+    --grid: #2a2a27; --axis: #55554f; --land: #2c2c29; --land-host: #3a3a36; --sea: #171a1d; --border: #1e1e1c; --graticule: #22262a; --accent: #6ea2ff;
     --c0: #6ea2ff; --c1: #f0a066; --c2: #4cc7b0; --c3: #b693f0;
   }
 }

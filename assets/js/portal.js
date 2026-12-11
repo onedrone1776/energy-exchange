@@ -4,9 +4,9 @@
   const params = new URLSearchParams(location.search);
   if (EE.REGIONS.includes(params.get('region'))) state.region = params.get('region');
 
-  let data, basemap;
+  let data, world;
   try {
-    [data, basemap] = await Promise.all([EE.loadData(), EE.loadBasemap()]);
+    [data, world] = await Promise.all([EE.loadData(), EE.loadWorld()]);
   } catch (e) {
     document.getElementById('takeaway').textContent = 'The data could not be loaded. If you opened this file directly, serve the folder over HTTP instead.';
     document.getElementById('takeaway').className = 'lead error';
@@ -84,17 +84,35 @@
 
   function drawMap(el, rows) {
     el.replaceChildren();
-    const width = el.clientWidth || 800, height = Math.round(width * 0.46);
-    const proj = d3.geoEquirectangular().fitExtent([[4, 4], [width - 4, height - 4]], { type: 'MultiPoint', coordinates: [[-170, 84], [180, -56]] });
+    const width = el.clientWidth || 800;
+    // Countries that hold at least one of the sites shown get a darker fill.
+    const hosts = world.countries.filter((f) => rows.some((d) => d3.geoContains(f, [+d.lon, +d.lat])));
+    // Whole world by default; with a region filter, zoom to that region's sites plus a margin.
+    let focus = { type: 'FeatureCollection', features: world.countries };
+    if (state.region && rows.length) {
+      const lon = d3.extent(rows, (d) => +d.lon), lat = d3.extent(rows, (d) => +d.lat);
+      const pad = Math.max(6, (lon[1] - lon[0]) * 0.12);
+      focus = { type: 'MultiPoint', coordinates: [
+        [Math.max(-180, lon[0] - pad), Math.min(85, lat[1] + pad)],
+        [Math.min(180, lon[1] + pad), Math.max(-60, lat[0] - pad)]] };
+    }
+    const height = Math.round(width * (state.region ? 0.56 : 0.5));
+    const proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [width - 8, height - 8]], focus);
+    const path = d3.geoPath(proj);
     const svg = d3.select(el).append('svg').attr('width', width).attr('height', height)
       .attr('role', 'img').attr('aria-label', 'World map of tracked data center sites, sized by IT capacity and coloured by region');
-    const line = d3.line().x((p) => proj([+p.lon, +p.lat])[0]).y((p) => proj([+p.lon, +p.lat])[1]);
-    svg.append('g').selectAll('path').data(d3.groups(basemap, (r) => r.shape)).join('path')
-      .attr('d', ([, pts]) => line(pts.slice().sort((a, b) => a.i - b.i)) + 'Z')
-      .style('fill', 'var(--land)').style('stroke', 'var(--axis)').style('stroke-width', 0.5);
+    const clip = 'map-clip';
+    svg.append('clipPath').attr('id', clip).append('rect').attr('width', width).attr('height', height);
+    const g = svg.append('g').attr('clip-path', `url(#${clip})`);
+    g.append('rect').attr('width', width).attr('height', height).style('fill', 'var(--sea)');
+    g.append('path').datum(d3.geoGraticule10()).attr('d', path).style('fill', 'none').style('stroke', 'var(--graticule)').style('stroke-width', 0.5);
+    const hostSet = new Set(hosts);
+    g.append('g').selectAll('path').data(world.countries).join('path').attr('d', path)
+      .style('fill', (f) => hostSet.has(f) ? 'var(--land-host)' : 'var(--land)');
+    g.append('path').datum(world.borders).attr('d', path).style('fill', 'none').style('stroke', 'var(--border)').style('stroke-width', 0.5);
     const r = d3.scaleSqrt().domain([0, 600]).range([0, Math.max(10, width / 40)]);
     const tip = makeTip(el);
-    svg.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
+    g.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
       .attr('cx', (d) => proj([d.lon, d.lat])[0]).attr('cy', (d) => proj([d.lon, d.lat])[1])
       .attr('r', (d) => Math.max(3, r(d.it_mw)))
       .style('fill', (d) => regionColor(d.region)).style('fill-opacity', 0.55)

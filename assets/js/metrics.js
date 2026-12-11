@@ -68,8 +68,13 @@
     return [z[field + '_source'], LABELS[label] || label, asOf(z[field + '_as_of'])].filter(Boolean).join(', ');
   }
 
-  function loadBasemap() {
-    return d3.csv(base + 'basemap.csv');
+  // Natural Earth 1:50m country boundaries (public domain), as TopoJSON.
+  async function loadWorld() {
+    const topo = await d3.json(base + 'geo/countries-50m.json');
+    const countries = topojson.feature(topo, topo.objects.countries).features
+      .filter((f) => f.id !== '010'); // leave out Antarctica
+    const borders = topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
+    return { countries, borders };
   }
 
   function computeSites(sites, zones, region) {
@@ -149,5 +154,5 @@
   const fmt = d3.format(',');
   const fmt1 = d3.format(',.1f');
 
-  window.EE = { TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadBasemap, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  window.EE = { TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();
