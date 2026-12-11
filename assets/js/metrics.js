@@ -90,7 +90,10 @@
       const mw = +s.it_mw;
       const pue = s.reported_pue ? +s.reported_pue : A.pueDefault;
       const wholesale = +z.wholesale_usd_mwh, tariff = +z.tariff_usd_mwh;
-      const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh, stress = +z.water_stress;
+      const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh;
+      // Site score from WRI Aqueduct where looked up, else the zone's sample score.
+      const stressFromSite = s.water_stress != null && s.water_stress !== '';
+      const stress = stressFromSite ? +s.water_stress : +z.water_stress;
       const mwh = mw * A.utilisation * pue * 8760;
       // Network, tax and supplier margin on top of energy; never below zero.
       const delivery = Math.max(0, tariff - wholesale);
@@ -120,7 +123,7 @@
         premium_pct: Math.round((tariff - wholesale) / wholesale * 100),
         water_km3: Math.round(mwh * (A.wueOnsite + wi) / 1000),
         co2_kt: r1(mwh * ci / 1e6),
-        water_stress: stress,
+        water_stress: stress, water_stress_source: stressFromSite ? 'WRI Aqueduct 4.0' : 'Sample',
         best_alt: best.label, best_key: best.key,
         alt_price: Math.round(best.price),
         saving_musd: r1(mwh * (tariff - best.price) / 1e6),

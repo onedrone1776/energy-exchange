@@ -353,3 +353,11 @@ def test_ice_run_with_fake_file():
     assert got["US-VA"].value == 100.0 and got["US-VA"].as_of == "2026-12-11"
     assert got["US-OR"].value == 50.0 and "peak" in got["US-OR"].source
     assert any("US-TX" in e for e in errors)
+
+
+def test_aqueduct_write_sites_keeps_other_columns():
+    from pipeline.aqueduct import write_sites
+    text = "site_id,site,lat,lon\r\nS01,A,1,2\r\nS02,B,3,4\r\n"
+    out = write_sites(text, {"S02": (4.2, "Extremely High (>80%)")})
+    assert out == ("site_id,site,lat,lon,water_stress,water_stress_label\r\n"
+                   "S01,A,1,2,,\r\nS02,B,3,4,4.2,Extremely High (>80%)\r\n")
