@@ -18,7 +18,22 @@ EIA_RESPONDENT = {
     "US-GA": "SOCO",
 }
 
-# ENTSO-E bidding zones (Europe), as named by entsoe-py
+# Energy-Charts (Fraunhofer ISE, free, no key): zone -> (country, bidding zone).
+# A bidding zone of None means prices are not fetched there.
+ENERGY_CHARTS = {
+    "IE": ("ie", "IE(SEM)"),
+    "GB": ("uk", None),        # no GB day-ahead price on Energy-Charts
+    "NL": ("nl", "NL"),
+    "DE": ("de", "DE-LU"),
+    "FR": ("fr", "FR"),
+    "SE": ("se", "SE1"),
+    "NO": ("no", "NO2"),
+    "ES": ("es", "ES"),
+    "IT": ("it", "IT-North"),
+}
+
+# ENTSO-E bidding zones (Europe), as named by entsoe-py. Optional: runs only
+# when ENTSOE_API_KEY is set, and then wins over Energy-Charts.
 ENTSOE_AREA = {
     "IE": "IE_SEM",
     "NL": "NL",

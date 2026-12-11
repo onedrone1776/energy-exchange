@@ -74,7 +74,8 @@ A value that could not be refreshed keeps its last good value. The portal and th
 | --- | --- | --- | --- | --- |
 | [Ember](https://ember-energy.org/data/api/) | Countries outside the live feeds (Latin America, Africa, Middle East, GB, Mexico) | Carbon intensity, renewable share (monthly) | `EMBER_API_KEY` | Free |
 | [EIA-930](https://www.eia.gov/opendata/register.php) | US balancing authorities | Renewable share (live), carbon intensity (estimated from the mix) | `EIA_API_KEY` | Free |
-| [ENTSO-E](https://transparency.entsoe.eu) | EU and Nordic bidding zones | Day-ahead price in US$ (ECB rate), renewable share, carbon (estimated) | `ENTSOE_API_KEY` | Free (request API access by email after registering) |
+| [Energy-Charts](https://api.energy-charts.info) (Fraunhofer ISE) | Ireland, GB, Netherlands, Germany, France, Sweden, Norway, Spain, Italy | Day-ahead price in US$ (ECB rate) where its licence allows public use, renewable share, carbon (estimated) | None needed | Free, CC BY 4.0: credit energy-charts.info |
+| [ENTSO-E](https://transparency.entsoe.eu) | EU and Nordic bidding zones | Day-ahead price in US$ (ECB rate), renewable share, carbon (estimated) | `ENTSOE_API_KEY` | Free, optional: overrides Energy-Charts when set (request API access by email after registering) |
 | [Electricity Maps](https://www.electricitymaps.com/data-portal) | Any zone in `pipeline/config.py` | Live carbon intensity, overrides the free values | `ELECTRICITYMAPS_API_KEY` | Paid, optional upgrade |
 
 Add keys under **Settings → Secrets and variables → Actions → New repository secret**. To upgrade to a paid service later, add its key; no code change is needed for Electricity Maps. Other paid providers go in `pipeline/providers/` and return `Update` records.

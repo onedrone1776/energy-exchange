@@ -106,3 +106,48 @@ def test_redact_hides_keys(monkeypatch):
     monkeypatch.setenv("EIA_API_KEY", "SECRET123")
     msg = run.redact("404 for url https://api.eia.gov/v2/x?api_key=SECRET123&start=1 and token=abc")
     assert "SECRET123" not in msg and "abc" not in msg
+
+
+from pipeline.providers import energy_charts
+
+
+def test_energy_charts_mix_skips_load_and_shares():
+    body = {"unix_seconds": [100, 200], "production_types": [
+        {"name": "Wind onshore", "data": [50, 50]},
+        {"name": "Fossil gas", "data": [50, None]},
+        {"name": "Load", "data": [999, 999]},
+        {"name": "Renewable share of generation", "data": [60, 60]},
+        {"name": "Hydro pumped storage consumption", "data": [-20, -20]},
+        {"name": "Cross border electricity trading", "data": [10, 10]},
+    ]}
+    mix, latest = energy_charts.mix_from_power(body)
+    assert mix == {"wind": 100.0, "gas": 50.0}
+    assert latest == 200
+
+
+def test_energy_charts_price_licence_and_average():
+    open_body = {"license_info": "CC BY 4.0 from Bundesnetzagentur | SMARD.de", "unix_seconds": [1, 2, 3], "price": [80, None, 100]}
+    closed = {"license_info": "Restricted to private and internal use", "unix_seconds": [1], "price": [50]}
+    assert energy_charts.price_open_licence(open_body)
+    assert not energy_charts.price_open_licence(closed)
+    assert energy_charts.average_price(open_body) == (90.0, 3)
+
+
+def test_energy_charts_run_with_fake_session():
+    class Resp:
+        def __init__(self, body): self.body, self.status_code, self.headers = body, 200, {}
+        def raise_for_status(self): pass
+        def json(self): return self.body
+
+    class Session:
+        def get(self, url, params, timeout):
+            if url.endswith("/price"):
+                return Resp({"license_info": "CC BY 4.0", "unix_seconds": [1765400000], "price": [100.0]})
+            return Resp({"unix_seconds": [1765400000], "production_types": [{"name": "Solar", "data": [10]}, {"name": "Fossil gas", "data": [10]}]})
+
+    updates, errors = energy_charts.run(1.1, session=Session(), sleep=lambda s: None)
+    de = {u.field: u for u in updates if u.zone == "DE"}
+    assert de["wholesale_usd_mwh"].value == pytest.approx(110.0)
+    assert de["renewable_pct"].value == 50.0 and de["carbon_g_kwh"].label == "estimated"
+    assert "wholesale_usd_mwh" not in {u.field for u in updates if u.zone == "GB"}
+    assert not errors

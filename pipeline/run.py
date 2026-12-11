@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import build
-from .providers import eia, electricitymaps, ember, entsoe_eu, fx
+from .providers import eia, electricitymaps, ember, energy_charts, entsoe_eu, fx
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "data" / "baseline" / "zones_sample.csv"
@@ -41,11 +41,11 @@ def main():
     updates = []
 
     def record(name, key_name, fn):
-        if not env(key_name):
+        if key_name and not env(key_name):
             status["providers"].append({"name": name, "status": "skipped", "reason": f"{key_name} not set"})
             return
         try:
-            got, errors = fn(env(key_name))
+            got, errors = fn(env(key_name) if key_name else None)
         except Exception as e:  # a provider must never stop the run
             got, errors = [], [f"{type(e).__name__}: {e}"[:300]]
         # Error text can quote a request URL that carries the key: never publish it.
@@ -63,10 +63,25 @@ def main():
     record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start))
     record("EIA-930", "EIA_API_KEY", lambda k: eia.run(k, now=now))
 
+    def eur_rate():
+        if "usd_per_eur" not in status:
+            fx_date, rate = fx.usd_per_eur()
+            status["usd_per_eur"] = {"rate": rate, "date": fx_date, "source": "European Central Bank"}
+        return status["usd_per_eur"]["rate"]
+
+    def run_energy_charts(_):
+        try:
+            rate = eur_rate()
+        except Exception:
+            rate = None  # prices need the rate; the generation mix does not
+        got, errors = energy_charts.run(rate, now=now)
+        return got, errors + ([] if rate else ["ECB rate unavailable, prices skipped"])
+
     def run_entsoe(k):
-        fx_date, rate = fx.usd_per_eur()
-        status["usd_per_eur"] = {"rate": rate, "date": fx_date, "source": "European Central Bank"}
-        return entsoe_eu.run(k, rate)
+        return entsoe_eu.run(k, eur_rate())
+
+    # Free and keyless: covers Europe without an ENTSO-E key.
+    record("Energy-Charts", None, run_energy_charts)
 
     record("ENTSO-E", "ENTSOE_API_KEY", run_entsoe)
     record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)

@@ -1,0 +1,107 @@
+"""Energy-Charts API by Fraunhofer ISE for European zones (free, no key).
+
+https://api.energy-charts.info
+Gives the 30-day average day-ahead price (in US dollars, at the ECB rate) and
+the 7-day public generation mix, from which the renewable share and an
+estimated carbon intensity are worked out.
+
+Licence: CC BY 4.0, credited to energy-charts.info on the site. Day-ahead
+prices carry their own licence per bidding zone: a price is used only when
+its licence is CC BY, because some zones are for private and internal use only.
+
+The API allows about 2 requests a minute, so calls are spaced out and a 429
+answer is retried after its Retry-After time.
+"""
+import time
+from datetime import datetime, timedelta, timezone
+
+import requests
+
+from ..config import ENERGY_CHARTS
+from ..mix import entsoe_category, summarise
+from . import Update
+
+BASE = "https://api.energy-charts.info"
+SPACING = 31  # seconds between calls, to stay under 2 a minute
+SKIP_WORDS = ("load", "share", "trading", "consumption", "import", "export")
+
+
+def _get(session, path, params, sleep):
+    for attempt in range(3):
+        r = session.get(f"{BASE}/{path}", params=params, timeout=60)
+        if r.status_code == 429 and attempt < 2:
+            sleep(int(r.headers.get("Retry-After", "60")) + 1)
+            continue
+        r.raise_for_status()
+        sleep(SPACING)
+        return r.json()
+
+
+def price_open_licence(body):
+    lic = str(body.get("license_info") or body.get("license") or "")
+    return "CC BY" in lic.upper().replace("-", " ") and "PRIVATE" not in lic.upper()
+
+
+def average_price(body):
+    """(average EUR/MWh, last unix second) or None."""
+    vals = [(t, p) for t, p in zip(body.get("unix_seconds") or [], body.get("price") or []) if p is not None]
+    if not vals:
+        return None
+    return sum(p for _, p in vals) / len(vals), max(t for t, _ in vals)
+
+
+def mix_from_power(body):
+    """Sum public_power production types (MW per interval) into {category: total}."""
+    mix, latest = {}, None
+    times = body.get("unix_seconds") or []
+    for pt in body.get("production_types") or []:
+        name = str(pt.get("name", ""))
+        if any(w in name.lower() for w in SKIP_WORDS):
+            continue
+        cat = entsoe_category(name)
+        if not cat:
+            continue
+        data = pt.get("data") or []
+        total = sum(v for v in data if v is not None and v > 0)
+        mix[cat] = mix.get(cat, 0.0) + total
+        for t, v in zip(times, data):
+            if v is not None and (latest is None or t > latest):
+                latest = t
+    return mix, latest
+
+
+def _iso(unix):
+    return datetime.fromtimestamp(unix, timezone.utc).strftime("%Y-%m-%dT%H:%M")
+
+
+def run(usd_per_eur, session=None, now=None, sleep=time.sleep):
+    session = session or requests.Session()
+    now = now or datetime.now(timezone.utc)
+    end = now.strftime("%Y-%m-%dT%H:00Z")
+    updates, errors = [], []
+    for zone, (country, bzn) in ENERGY_CHARTS.items():
+        if bzn and usd_per_eur:
+            try:
+                body = _get(session, "price", {"bzn": bzn, "start": (now - timedelta(days=30)).strftime("%Y-%m-%dT%H:00Z"), "end": end}, sleep)
+                avg = average_price(body)
+                if not price_open_licence(body):
+                    errors.append(f"{zone} price: licence does not allow public use, kept sample")
+                elif avg:
+                    updates.append(Update(zone, "wholesale_usd_mwh", round(avg[0] * usd_per_eur, 1),
+                                          "Energy-Charts day-ahead (30 days)", _iso(avg[1])[:10], "live"))
+            except Exception as e:
+                errors.append(f"{zone} price: {type(e).__name__}: {e}"[:300])
+        try:
+            body = _get(session, "public_power", {"country": country, "start": (now - timedelta(days=7)).strftime("%Y-%m-%dT%H:00Z"), "end": end}, sleep)
+            mix, latest = mix_from_power(body)
+            summary = summarise(mix)
+            if summary:
+                renewable, carbon = summary
+                as_of = _iso(latest) if latest else now.strftime("%Y-%m-%dT%H:%M")
+                updates.append(Update(zone, "renewable_pct", renewable, "Energy-Charts (7 days)", as_of, "live"))
+                updates.append(Update(zone, "carbon_g_kwh", carbon, "Energy-Charts mix (7 days)", as_of, "estimated"))
+            else:
+                errors.append(f"{zone}: no generation data")
+        except Exception as e:
+            errors.append(f"{zone} generation: {type(e).__name__}: {e}"[:300])
+    return updates, errors
