@@ -60,7 +60,8 @@ def main():
 
     # Lowest priority first: later updates win for the same zone and field.
     start = (now - timedelta(days=180)).strftime("%Y-%m")
-    record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start))
+    start_year = str(now.year - 4)
+    record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start, start_year))
     record("EIA-930", "EIA_API_KEY", lambda k: eia.run(k, now=now))
 
     def eur_rate():
@@ -89,12 +90,12 @@ def main():
     baseline_text = BASELINE.read_text()
     base_cols = next(csv.reader([baseline_text.splitlines()[0]]))
     current_rows = build.read_rows(ZONES.read_text()) if ZONES.exists() else []
-    rows, applied = build.merge(build.read_rows(baseline_text), current_rows, updates)
+    rows, applied = build.merge(build.read_rows(baseline_text), current_rows, updates, now=now)
     ZONES.write_text(build.to_csv(rows, base_cols))
 
     status["values_applied"] = applied
     status["zones_refreshed"] = sum(
-        1 for r in rows if any(r.get(f"{f}_label") not in ("", "sample") for f in build.TRACKED))
+        1 for r in rows if any(r.get(f"{f}_label") not in ("", "sample", "stale") for f in build.TRACKED))
     status["zones_total"] = len(rows)
     STATUS.write_text(json.dumps(status, indent=2) + "\n")
     print(json.dumps({k: v for k, v in status.items() if k != "providers"}))

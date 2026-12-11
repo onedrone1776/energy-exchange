@@ -2,14 +2,22 @@
 quality label of every refreshed value."""
 import csv
 import io
+from datetime import datetime, timedelta, timezone
 
 TRACKED = ["wholesale_usd_mwh", "carbon_g_kwh", "renewable_pct"]
+# Worked out from tracked values each run, never fetched.
+DERIVED = ["tariff_usd_mwh"]
 META = ["source", "as_of", "label"]
+
+# Values from hourly feeds that have not refreshed for this long are shown
+# as stale instead of live. Monthly and yearly reported values are exempt.
+STALE_AFTER = timedelta(hours=48)
+AGEING_LABELS = {"live", "estimated"}
 
 
 def columns(base_cols):
     cols = list(base_cols)
-    for f in TRACKED:
+    for f in TRACKED + DERIVED:
         for m in META:
             c = f"{f}_{m}"
             if c not in cols:
@@ -21,9 +29,21 @@ def read_rows(text):
     return list(csv.DictReader(io.StringIO(text)))
 
 
-def merge(baseline_rows, current_rows, updates):
+def parse_as_of(text):
+    """'2026-12-10', '2026-12-10T21' or '2026-12-10T21:30' as a UTC time, or None."""
+    text = (text or "").strip()
+    for fmt, n in (("%Y-%m-%dT%H:%M", 16), ("%Y-%m-%dT%H", 13), ("%Y-%m-%d", 10)):
+        try:
+            return datetime.strptime(text[:n], fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+def merge(baseline_rows, current_rows, updates, now=None):
     """baseline_rows: sample zones. current_rows: last published zones (may be
     empty). updates: list of Update in priority order, later wins."""
+    now = now or datetime.now(timezone.utc)
     current = {r["zone"]: r for r in current_rows}
     out = []
     for base in baseline_rows:
@@ -51,7 +71,43 @@ def merge(baseline_rows, current_rows, updates):
         row[f"{u.field}_as_of"] = u.as_of
         row[f"{u.field}_label"] = u.label
         applied += 1
+    base_by_zone = {b["zone"]: b for b in baseline_rows}
+    for row in out:
+        mark_stale(row, now)
+        derive_tariff(row, base_by_zone[row["zone"]])
     return out, applied
+
+
+def mark_stale(row, now):
+    """Relabel hourly-feed values that stopped refreshing as stale."""
+    for f in TRACKED:
+        if row.get(f"{f}_label") in AGEING_LABELS:
+            when = parse_as_of(row.get(f"{f}_as_of"))
+            if when and now - when > STALE_AFTER:
+                row[f"{f}_label"] = "stale"
+
+
+def derive_tariff(row, base):
+    """Keep the tariff consistent with the wholesale price.
+
+    The sample tariff was set against the sample wholesale price. Once the
+    wholesale price comes from a feed, the sample tariff can fall below it,
+    giving a negative premium. So the tariff becomes the current wholesale
+    price plus the sample network, tax and supplier margin."""
+    if row.get("wholesale_usd_mwh_label", "sample") == "sample":
+        row["tariff_usd_mwh_source"] = "Sample"
+        row["tariff_usd_mwh_as_of"] = ""
+        row["tariff_usd_mwh_label"] = "sample"
+        return
+    try:
+        margin = max(0.0, float(base["tariff_usd_mwh"]) - float(base["wholesale_usd_mwh"]))
+        wholesale = float(row["wholesale_usd_mwh"])
+    except (KeyError, TypeError, ValueError):
+        return
+    row["tariff_usd_mwh"] = _fmt(round(wholesale + margin, 1))
+    row["tariff_usd_mwh_source"] = f"Wholesale price + sample margin of ${_fmt(margin)}/MWh"
+    row["tariff_usd_mwh_as_of"] = row.get("wholesale_usd_mwh_as_of", "")
+    row["tariff_usd_mwh_label"] = "estimated"
 
 
 def _fmt(v):

@@ -34,15 +34,17 @@
     <ul>
       <li>Energy cost = energy use × the grid zone's business tariff for large consumers.</li>
       <li>Power premium = (business tariff − average wholesale price) ÷ average wholesale price. It reflects network charges, taxes and supplier margin.</li>
+      <li>Where the wholesale price comes from a live feed, the tariff is that price plus the zone's sample margin (network charges, taxes and supplier margin), labelled Estimated. This keeps the premium from going negative when market prices spike above an older sample tariff.</li>
     </ul>
 
     <h2>Water and carbon</h2>
     <pre>Water (m³/yr) = Energy (MWh/yr) × (on-site WUE + grid water intensity), both in litres per kWh</pre>
     <ul>
       <li>On-site water use effectiveness (WUE) defaults to <b data-a="wueOnsite">1.9</b> litres per kWh, a commonly cited industry average (<a href="https://eesi.org/articles/view/data-centers-and-water-consumption">EESI</a>).</li>
-      <li>Grid water intensity is the water used to generate the zone's electricity, from its generation mix.</li>
+      <li>Grid water intensity is the water used to generate the zone's electricity. The current values are sample estimates per zone, not yet worked out from the live generation mix.</li>
       <li>CO₂ = energy use × the zone's average carbon intensity.</li>
-      <li>Water stress (0 to 5) follows <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a>.</li>
+      <li>Carbon intensity is worked out two ways for now. US and European zones apply direct combustion factors to the live generation mix (coal 1,000, lignite 1,100, oil 750, gas 450, biomass 50 gCO₂/kWh; storage discharge left out). Other zones use Ember's reported intensity, which also counts upstream emissions, so those figures run somewhat higher and are not strictly comparable.</li>
+      <li>Water stress (0 to 5) uses the <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a> baseline water stress scale. The current scores are sample estimates, not yet looked up from Aqueduct.</li>
     </ul>
 
     <h2>Alternative energy score</h2>

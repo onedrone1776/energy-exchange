@@ -1,32 +1,32 @@
-zone,zone_name,region,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct,grid_water_l_kwh,water_stress,solar_ppa_usd_mwh,wind_ppa_usd_mwh,firm_clean,firm_clean_usd_mwh,wholesale_usd_mwh_source,wholesale_usd_mwh_as_of,wholesale_usd_mwh_label,carbon_g_kwh_source,carbon_g_kwh_as_of,carbon_g_kwh_label,renewable_pct_source,renewable_pct_as_of,renewable_pct_label
-US-VA,Virginia (PJM),North America,55,85,346,8.6,2.0,2.0,55,50,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T04,estimated,EIA-930 (7 days),2026-12-11T04,live
-US-TX,Texas (ERCOT),North America,40,75,321,33.3,1.6,3.0,40,35,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T05,estimated,EIA-930 (7 days),2026-12-11T05,live
-US-OR,Oregon (Northwest),North America,45,70,51,77,2.5,1.0,55,50,Hydro,50,Sample,,sample,EIA-930 mix (7 days),2026-12-11T07,estimated,EIA-930 (7 days),2026-12-11T07,live
-US-AZ,Arizona,North America,50,85,531,28.2,2.2,4.5,38,55,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T06,estimated,EIA-930 (7 days),2026-12-11T06,live
-US-CA,California (CAISO),North America,60,160,178,48.8,1.5,4.0,45,60,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T07,estimated,EIA-930 (7 days),2026-12-11T07,live
-US-IL,Illinois (PJM),North America,45,80,346,8.6,2.5,1.5,60,45,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T04,estimated,EIA-930 (7 days),2026-12-11T04,live
-US-OH,Ohio (PJM),North America,50,80,346,8.6,2.0,1.0,60,55,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T04,estimated,EIA-930 (7 days),2026-12-11T04,live
-US-GA,Georgia (Southeast),North America,45,80,356,4.7,2.3,1.5,50,70,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T05,estimated,EIA-930 (7 days),2026-12-11T05,live
-CA-QC,Quebec,North America,30,50,2,99,1.0,0.5,70,60,Hydro,45,Sample,,sample,Sample,,sample,Sample,,sample
-CA-ON,Ontario,North America,35,95,60,35,2.0,1.0,75,60,,,Sample,,sample,Sample,,sample,Sample,,sample
-MX-QRO,Mexico (Queretaro),North America,55,110,508,19.2,1.5,4.5,40,45,,,Sample,,sample,Ember (monthly),2026-10-01,reported,Ember (monthly),2026-10-01,reported
-IE,Ireland,EMEA,120,190,294,43.9,0.8,0.5,80,70,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-10T06:30,estimated,Energy-Charts (7 days),2026-12-10T06:30,live
-GB,Great Britain,EMEA,95,200,214,52.7,0.6,2.0,70,65,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T09:30,estimated,Energy-Charts (7 days),2026-12-11T09:30,live
-NL,Netherlands,EMEA,259,150,431,21.7,0.7,1.5,65,60,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T11:30,estimated,Energy-Charts (7 days),2026-12-11T11:30,live
-DE,Germany,EMEA,263.4,170,431,42.7,1.0,2.0,55,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T13:15,estimated,Energy-Charts (7 days),2026-12-11T13:15,live
-FR,France,EMEA,232.6,120,48,18,2.5,2.0,60,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T10:45,estimated,Energy-Charts (7 days),2026-12-11T10:45,live
-SE,Sweden,EMEA,40,80,33,70.9,1.0,0.5,70,40,Hydro,40,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T10:30,estimated,Energy-Charts (7 days),2026-12-11T10:30,live
-NO,Norway,EMEA,233.3,70,4,99.1,0.5,0.5,90,40,Hydro,35,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T10:45,estimated,Energy-Charts (7 days),2026-12-11T10:45,live
-ES,Spain,EMEA,65,120,175,43,0.8,4.0,40,50,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T11:45,estimated,Energy-Charts (7 days),2026-12-11T11:45,live
-IT,Italy,EMEA,268.1,190,334,25.3,0.8,3.5,50,70,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T11:30,estimated,Energy-Charts (7 days),2026-12-11T11:30,live
-AE,United Arab Emirates,EMEA,50,75,400,10,0.5,5.0,25,60,,,Sample,,sample,Sample,,sample,Sample,,sample
-SA,Saudi Arabia,EMEA,40,50,550,2,0.5,5.0,20,45,,,Sample,,sample,Sample,,sample,Sample,,sample
-BR,Brazil,South America,40,95,104,88.7,3.0,2.5,37,30,Hydro,35,Sample,,sample,Ember (monthly),2026-10-01,reported,Ember (monthly),2026-10-01,reported
-CL,Chile,South America,60,110,250,65,1.0,4.5,30,40,,,Sample,,sample,Sample,,sample,Sample,,sample
-CO,Colombia,South America,70,130,265,68.1,2.0,1.0,45,60,Hydro,55,Sample,,sample,Ember (monthly),2026-09-01,reported,Ember (monthly),2026-09-01,reported
-AR,Argentina,South America,45,80,236,59.7,1.5,2.0,45,35,,,Sample,,sample,Ember (monthly),2026-10-01,reported,Ember (monthly),2026-10-01,reported
-ZA,South Africa,Africa,70,95,726,12.5,1.4,4.0,40,45,,,Sample,,sample,Ember (monthly),2026-08-01,reported,Ember (monthly),2026-08-01,reported
-NG,Nigeria,Africa,80,150,387,46.3,1.0,1.5,50,80,,,Sample,,sample,Ember (monthly),2026-08-01,reported,Ember (monthly),2026-08-01,reported
-KE,Kenya,Africa,90,150,50,95.1,1.5,3.0,50,55,Geothermal,75,Sample,,sample,Ember (monthly),2026-09-01,reported,Ember (monthly),2026-09-01,reported
-EG,Egypt,Africa,50,70,548,15.5,1.0,5.0,30,35,,,Sample,,sample,Ember (monthly),2026-06-01,reported,Ember (monthly),2026-06-01,reported
-GH,Ghana,Africa,90,150,400,40,1.5,1.5,55,80,,,Sample,,sample,Sample,,sample,Sample,,sample
+zone,zone_name,region,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct,grid_water_l_kwh,water_stress,solar_ppa_usd_mwh,wind_ppa_usd_mwh,firm_clean,firm_clean_usd_mwh,wholesale_usd_mwh_source,wholesale_usd_mwh_as_of,wholesale_usd_mwh_label,carbon_g_kwh_source,carbon_g_kwh_as_of,carbon_g_kwh_label,renewable_pct_source,renewable_pct_as_of,renewable_pct_label,tariff_usd_mwh_source,tariff_usd_mwh_as_of,tariff_usd_mwh_label
+US-VA,Virginia (PJM),North America,55,85,346,8.6,2.0,2.0,55,50,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T04,estimated,EIA-930 (7 days),2026-12-11T04,live,Sample,,sample
+US-TX,Texas (ERCOT),North America,40,75,321,33.3,1.6,3.0,40,35,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T05,estimated,EIA-930 (7 days),2026-12-11T05,live,Sample,,sample
+US-OR,Oregon (Northwest),North America,45,70,51,77,2.5,1.0,55,50,Hydro,50,Sample,,sample,EIA-930 mix (7 days),2026-12-11T07,estimated,EIA-930 (7 days),2026-12-11T07,live,Sample,,sample
+US-AZ,Arizona,North America,50,85,531,28.2,2.2,4.5,38,55,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T06,estimated,EIA-930 (7 days),2026-12-11T06,live,Sample,,sample
+US-CA,California (CAISO),North America,60,160,178,48.8,1.5,4.0,45,60,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T07,estimated,EIA-930 (7 days),2026-12-11T07,live,Sample,,sample
+US-IL,Illinois (PJM),North America,45,80,346,8.6,2.5,1.5,60,45,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T04,estimated,EIA-930 (7 days),2026-12-11T04,live,Sample,,sample
+US-OH,Ohio (PJM),North America,50,80,346,8.6,2.0,1.0,60,55,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T04,estimated,EIA-930 (7 days),2026-12-11T04,live,Sample,,sample
+US-GA,Georgia (Southeast),North America,45,80,356,4.7,2.3,1.5,50,70,,,Sample,,sample,EIA-930 mix (7 days),2026-12-11T05,estimated,EIA-930 (7 days),2026-12-11T05,live,Sample,,sample
+CA-QC,Quebec,North America,30,50,2,99,1.0,0.5,70,60,Hydro,45,Sample,,sample,Sample,,sample,Sample,,sample,Sample,,sample
+CA-ON,Ontario,North America,35,95,60,35,2.0,1.0,75,60,,,Sample,,sample,Sample,,sample,Sample,,sample,Sample,,sample
+MX-QRO,Mexico (Queretaro),North America,55,110,508,19.2,1.5,4.5,40,45,,,Sample,,sample,Ember (monthly),2026-10-01,reported,Ember (monthly),2026-10-01,reported,Sample,,sample
+IE,Ireland,EMEA,120,190,294,43.9,0.8,0.5,80,70,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-10T06:30,estimated,Energy-Charts (7 days),2026-12-10T06:30,live,Sample,,sample
+GB,Great Britain,EMEA,95,200,214,52.7,0.6,2.0,70,65,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T09:30,estimated,Energy-Charts (7 days),2026-12-11T09:30,live,Sample,,sample
+NL,Netherlands,EMEA,259,324,431,21.7,0.7,1.5,65,60,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T11:30,estimated,Energy-Charts (7 days),2026-12-11T11:30,live,Wholesale price + sample margin of $65/MWh,2026-12-11,estimated
+DE,Germany,EMEA,263.4,348.4,431,42.7,1.0,2.0,55,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T13:15,estimated,Energy-Charts (7 days),2026-12-11T13:15,live,Wholesale price + sample margin of $85/MWh,2026-12-11,estimated
+FR,France,EMEA,232.6,292.6,48,18,2.5,2.0,60,65,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T10:45,estimated,Energy-Charts (7 days),2026-12-11T10:45,live,Wholesale price + sample margin of $60/MWh,2026-12-11,estimated
+SE,Sweden,EMEA,40,80,33,70.9,1.0,0.5,70,40,Hydro,40,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T10:30,estimated,Energy-Charts (7 days),2026-12-11T10:30,live,Sample,,sample
+NO,Norway,EMEA,233.3,263.3,4,99.1,0.5,0.5,90,40,Hydro,35,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T10:45,estimated,Energy-Charts (7 days),2026-12-11T10:45,live,Wholesale price + sample margin of $30/MWh,2026-12-11,estimated
+ES,Spain,EMEA,65,120,175,43,0.8,4.0,40,50,,,Sample,,sample,Energy-Charts mix (7 days),2026-12-11T11:45,estimated,Energy-Charts (7 days),2026-12-11T11:45,live,Sample,,sample
+IT,Italy,EMEA,268.1,348.1,334,25.3,0.8,3.5,50,70,,,Energy-Charts day-ahead (30 days),2026-12-11,live,Energy-Charts mix (7 days),2026-12-11T11:30,estimated,Energy-Charts (7 days),2026-12-11T11:30,live,Wholesale price + sample margin of $80/MWh,2026-12-11,estimated
+AE,United Arab Emirates,EMEA,50,75,400,10,0.5,5.0,25,60,,,Sample,,sample,Sample,,sample,Sample,,sample,Sample,,sample
+SA,Saudi Arabia,EMEA,40,50,550,2,0.5,5.0,20,45,,,Sample,,sample,Sample,,sample,Sample,,sample,Sample,,sample
+BR,Brazil,South America,40,95,104,88.7,3.0,2.5,37,30,Hydro,35,Sample,,sample,Ember (monthly),2026-10-01,reported,Ember (monthly),2026-10-01,reported,Sample,,sample
+CL,Chile,South America,60,110,250,65,1.0,4.5,30,40,,,Sample,,sample,Sample,,sample,Sample,,sample,Sample,,sample
+CO,Colombia,South America,70,130,265,68.1,2.0,1.0,45,60,Hydro,55,Sample,,sample,Ember (monthly),2026-09-01,reported,Ember (monthly),2026-09-01,reported,Sample,,sample
+AR,Argentina,South America,45,80,236,59.7,1.5,2.0,45,35,,,Sample,,sample,Ember (monthly),2026-10-01,reported,Ember (monthly),2026-10-01,reported,Sample,,sample
+ZA,South Africa,Africa,70,95,726,12.5,1.4,4.0,40,45,,,Sample,,sample,Ember (monthly),2026-08-01,reported,Ember (monthly),2026-08-01,reported,Sample,,sample
+NG,Nigeria,Africa,80,150,387,46.3,1.0,1.5,50,80,,,Sample,,sample,Ember (monthly),2026-08-01,reported,Ember (monthly),2026-08-01,reported,Sample,,sample
+KE,Kenya,Africa,90,150,50,95.1,1.5,3.0,50,55,Geothermal,75,Sample,,sample,Ember (monthly),2026-09-01,reported,Ember (monthly),2026-09-01,reported,Sample,,sample
+EG,Egypt,Africa,50,70,548,15.5,1.0,5.0,30,35,,,Sample,,sample,Ember (monthly),2026-06-01,reported,Ember (monthly),2026-06-01,reported,Sample,,sample
+GH,Ghana,Africa,90,150,400,40,1.5,1.5,55,80,,,Sample,,sample,Sample,,sample,Sample,,sample,Sample,,sample

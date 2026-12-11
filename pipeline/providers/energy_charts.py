@@ -96,7 +96,7 @@ def run(usd_per_eur, session=None, now=None, sleep=time.sleep):
                     errors.append(f"{zone} price: licence does not allow public use, kept sample")
                 elif avg:
                     updates.append(Update(zone, "wholesale_usd_mwh", round(avg[0] * usd_per_eur, 1),
-                                          "Energy-Charts day-ahead (30 days)", _iso(avg[1])[:10], "live"))
+                                          f"Energy-Charts day-ahead {bzn} (30 days)", _iso(avg[1])[:10], "live"))
             except Exception as e:
                 errors.append(f"{zone} price: {type(e).__name__}: {e}"[:300])
         try:

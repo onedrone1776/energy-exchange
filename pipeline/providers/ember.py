@@ -2,6 +2,8 @@
 
 Free key: https://api.ember-energy.org/signup (secret EMBER_API_KEY).
 Gives the latest monthly carbon intensity and renewable share per country.
+Countries with no monthly value in the window (Ember covers fewer countries
+monthly) fall back to Ember's latest yearly value.
 Ember's licence is CC-BY-4.0: the site credits Ember wherever it shows these.
 """
 import requests
@@ -10,6 +12,7 @@ from ..config import EMBER_COUNTRY
 from . import Update
 
 BASE = "https://api.ember-energy.org/v1"
+FIELDS = ("carbon_g_kwh", "renewable_pct")
 
 
 def _get(session, api_key, path, params):
@@ -53,26 +56,38 @@ def renewable_value(row):
     return None
 
 
-def run(api_key, start_date, session=None):
+def fetch_latest(session, api_key, period, params):
+    """{field: {entity_code: (date, value)}} for 'monthly' or 'yearly' data, and errors."""
+    by_field, errors = {}, []
+    try:
+        rows = _get(session, api_key, f"carbon-intensity/{period}", params)
+        by_field["carbon_g_kwh"] = latest_by_country(rows, carbon_value)
+    except Exception as e:
+        errors.append(f"{period} carbon intensity: {type(e).__name__}: {e}"[:300])
+    try:
+        rows = _get(session, api_key, f"electricity-generation/{period}", params)
+        by_field["renewable_pct"] = latest_by_country(rows, renewable_value)
+    except Exception as e:
+        errors.append(f"{period} generation: {type(e).__name__}: {e}"[:300])
+    return by_field, errors
+
+
+def run(api_key, start_date, start_year=None, session=None):
     session = session or requests.Session()
-    codes = ",".join(sorted(set(EMBER_COUNTRY.values())))
-    params = {"entity_code": codes, "start_date": start_date}
-    updates, errors = [], []
-    by_code = {}
-    try:
-        rows = _get(session, api_key, "carbon-intensity/monthly", params)
-        by_code["carbon_g_kwh"] = latest_by_country(rows, carbon_value)
-    except Exception as e:
-        errors.append(f"carbon intensity: {type(e).__name__}: {e}"[:300])
-    try:
-        rows = _get(session, api_key, "electricity-generation/monthly", params)
-        by_code["renewable_pct"] = latest_by_country(rows, renewable_value)
-    except Exception as e:
-        errors.append(f"generation: {type(e).__name__}: {e}"[:300])
+    codes = sorted(set(EMBER_COUNTRY.values()))
+    monthly, errors = fetch_latest(session, api_key, "monthly", {"entity_code": ",".join(codes), "start_date": start_date})
+    yearly = {}
+    missing = [c for c in codes if any(c not in monthly.get(f, {}) for f in FIELDS)]
+    if missing and start_year:
+        yearly, more = fetch_latest(session, api_key, "yearly", {"entity_code": ",".join(missing), "start_date": start_year})
+        errors += more
+    updates = []
     for zone, code in EMBER_COUNTRY.items():
-        for field, found in by_code.items():
-            if code in found:
-                date, value = found[code]
-                updates.append(Update(zone, field, round(value, 1 if field == "renewable_pct" else 0),
-                                      "Ember (monthly)", date, "reported"))
+        for field in FIELDS:
+            for found, source in ((monthly.get(field, {}), "Ember (monthly)"), (yearly.get(field, {}), "Ember (yearly)")):
+                if code in found:
+                    date, value = found[code]
+                    updates.append(Update(zone, field, round(value, 1 if field == "renewable_pct" else 0),
+                                          source, date, "reported"))
+                    break
     return updates, errors

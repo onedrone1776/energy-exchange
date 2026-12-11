@@ -43,7 +43,7 @@
           <tbody id="fresh-rows"></tbody>
         </table>
       </div>
-      <p class="sub">Live: read from a grid operator feed. Reported: published by a data provider, usually monthly. Estimated: worked out from the generation mix with standard emission factors. Sample: a fixed prototype value. Tariffs, water and alternative prices are sample values in this phase.</p>
+      <p class="sub">Live: read from a grid operator feed. Reported: published by a data provider, usually monthly. Estimated: worked out from the generation mix with standard emission factors. Stale: a live or estimated value whose feed has not refreshed it for 48 hours. Sample: a fixed prototype value. Where a wholesale price is live, the tariff is that price plus a sample margin; otherwise tariffs are sample values. Water, water stress, alternative prices and site capacities are sample values in this phase. Prices for Norway, Sweden and Italy are for the bidding zone named in the source (NO2, SE1, IT-North), while their generation mix is national.</p>
     </section>
 
     <section class="section">
@@ -73,7 +73,7 @@
         <table>
           <thead><tr><th class="t-left">Source</th><th class="t-left">Region</th><th class="t-left">What it gives</th><th class="t-left">Update speed</th></tr></thead>
           <tbody>
-            <tr><td class="t-left"><a href="https://www.eia.gov/electricity/930-content/about.html">EIA-930 Hourly Grid Monitor</a> <span class="sub">(in use, free)</span></td><td class="t-left">North America</td><td class="t-left">US demand, generation by fuel, CO₂</td><td class="t-left">Hourly</td></tr>
+            <tr><td class="t-left"><a href="https://www.eia.gov/electricity/930-content/about.html">EIA-930 Hourly Grid Monitor</a> <span class="sub">(in use, free)</span></td><td class="t-left">North America</td><td class="t-left">US generation by fuel (this site estimates CO₂ from it)</td><td class="t-left">Hourly</td></tr>
             <tr><td class="t-left"><a href="https://api.energy-charts.info">Energy-Charts, Fraunhofer ISE</a> <span class="sub">(in use, free, no key, CC BY 4.0, credit energy-charts.info)</span></td><td class="t-left">EMEA (Europe)</td><td class="t-left">Day-ahead prices where the licence allows public use, generation mix</td><td class="t-left">15 to 60 minutes</td></tr>
             <tr><td class="t-left"><a href="https://ember-energy.org/data/api/">Ember electricity data</a> <span class="sub">(in use, free, CC BY 4.0)</span></td><td class="t-left">All</td><td class="t-left">Monthly carbon intensity and renewable share by country</td><td class="t-left">Monthly</td></tr>
             <tr><td class="t-left"><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB euro reference rates</a> <span class="sub">(in use, free)</span></td><td class="t-left">All</td><td class="t-left">Euro to US dollar conversion</td><td class="t-left">Daily</td></tr>

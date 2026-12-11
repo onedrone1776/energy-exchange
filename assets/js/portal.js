@@ -159,7 +159,7 @@
     g.append('text').attr('x', (d) => x(d.tariff) + 9).attr('y', (d, i) => y(i) + 4).text((d) => '+' + d.premium_pct + '%');
     const tip = makeTip(el);
     g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
-      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [`Premium ${d.premium_pct}%`, '']]))
+      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${d.premium_pct}%`, '']]))
       .on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
   }
 

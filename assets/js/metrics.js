@@ -38,7 +38,7 @@
     ['carbon_g_kwh', 'Carbon intensity'],
     ['renewable_pct', 'Renewable share']
   ];
-  const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', sample: 'Sample' };
+  const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', stale: 'Stale (not refreshed for 48 hours)', sample: 'Sample' };
 
   // How many zone values come from a refreshed source rather than the sample.
   function freshness(zones) {
@@ -47,9 +47,9 @@
     zones.forEach((z) => TRACKED.forEach(([f]) => {
       total++;
       const label = z[f + '_label'] || 'sample';
-      if (label !== 'sample') {
+      if (label !== 'sample' && label !== 'stale') {
         refreshed++;
-        if (z[f + '_source']) sources.add(z[f + '_source'].replace(/ \(.*\)$/, '').replace(/ mix$/, ''));
+        if (z[f + '_source']) sources.add(z[f + '_source'].split(' ')[0]);
       }
     }));
     return { refreshed, total, sources: [...sources].sort() };
@@ -91,7 +91,8 @@
       const wholesale = +z.wholesale_usd_mwh, tariff = +z.tariff_usd_mwh;
       const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh, stress = +z.water_stress;
       const mwh = mw * A.utilisation * pue * 8760;
-      const delivery = tariff - wholesale;
+      // Network, tax and supplier margin on top of energy; never below zero.
+      const delivery = Math.max(0, tariff - wholesale);
       const opts = [
         { key: 'solar', label: 'Solar PPA', price: +z.solar_ppa_usd_mwh + delivery },
         { key: 'wind', label: 'Wind PPA', price: +z.wind_ppa_usd_mwh + delivery },
@@ -146,7 +147,7 @@
     const used = new Set(rows.map((d) => d.zone));
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const w = +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, 'wholesale_usd_mwh') };
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
     }).sort((a, b) => b.premium_pct - a.premium_pct);
   }
 

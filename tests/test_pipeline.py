@@ -151,3 +151,76 @@ def test_energy_charts_run_with_fake_session():
     assert de["renewable_pct"].value == 50.0 and de["carbon_g_kwh"].label == "estimated"
     assert "wholesale_usd_mwh" not in {u.field for u in updates if u.zone == "GB"}
     assert not errors
+
+
+def test_tariff_follows_live_wholesale_price():
+    base = build.read_rows("zone,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct\n"
+                           "DE,85,170,400,40\nUS-VA,55,85,330,12\n")
+    rows, _ = build.merge(base, [], [Update("DE", "wholesale_usd_mwh", 263.4, "Energy-Charts day-ahead DE-LU (30 days)", "2026-12-11", "live")],
+                          now=pd.Timestamp("2026-12-11T12:00Z").to_pydatetime())
+    de, va = rows
+    assert de["tariff_usd_mwh"] == "348.4" and de["tariff_usd_mwh_label"] == "estimated"
+    assert float(de["tariff_usd_mwh"]) > float(de["wholesale_usd_mwh"])
+    assert va["tariff_usd_mwh"] == "85" and va["tariff_usd_mwh_label"] == "sample"
+
+
+def test_old_live_values_become_stale():
+    base = build.read_rows(BASE)
+    now = pd.Timestamp("2026-12-11T12:00Z").to_pydatetime()
+    rows, _ = build.merge(base, [], [
+        Update("US-VA", "carbon_g_kwh", 310, "EIA", "2026-12-09T02", "estimated"),
+        Update("US-VA", "renewable_pct", 9, "EIA", "2026-12-11T02", "live"),
+        Update("BR", "carbon_g_kwh", 100, "Ember (monthly)", "2026-09-01", "reported"),
+    ], now=now)
+    va, br = rows
+    assert va["carbon_g_kwh_label"] == "stale"
+    assert va["renewable_pct_label"] == "live"
+    assert br["carbon_g_kwh_label"] == "reported"
+
+
+def test_eia_storage_codes_left_out_of_mix():
+    from pipeline.mix import eia_category
+    assert eia_category("BAT") is None and eia_category("PS") is None
+    assert eia_category("SNB") == "solar"
+    assert eia_category("XYZ", "Battery storage") is None
+    assert eia_category("XYZ", "Wind with integrated battery storage") == "wind"
+    rows = [{"fueltype": "SUN", "value": 50, "period": "2026-12-10T01"},
+            {"fueltype": "BAT", "value": 30, "period": "2026-12-10T01"},
+            {"fueltype": "NG", "value": 50, "period": "2026-12-10T01"}]
+    mix, _ = eia.mix_from_rows(rows)
+    assert mix == {"solar": 50.0, "gas": 50.0}
+
+
+class FakeEmber:
+    def __init__(self):
+        self.calls = []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        self.calls.append((url, params))
+        monthly = "monthly" in url
+        if "carbon-intensity" in url:
+            data = [{"entity_code": "BRA", "date": "2026-09-01", "emissions_intensity_gco2_per_kwh": 95}] if monthly else \
+                   [{"entity_code": "CHL", "date": "2024", "emissions_intensity_gco2_per_kwh": 280},
+                    {"entity_code": "CHL", "date": "2025", "emissions_intensity_gco2_per_kwh": 250}]
+        else:
+            data = [{"entity_code": "BRA", "date": "2026-09-01", "series": "Renewables", "share_of_generation_pct": 88.4}] if monthly else \
+                   [{"entity_code": "CHL", "date": "2025", "series": "Renewables", "share_of_generation_pct": 66.2}]
+
+        class R:
+            status_code = 200
+            def raise_for_status(self): pass
+            def json(self): return {"data": data}
+        return R()
+
+
+def test_ember_falls_back_to_yearly(monkeypatch):
+    monkeypatch.setattr(ember, "EMBER_COUNTRY", {"BR": "BRA", "CL": "CHL"})
+    s = FakeEmber()
+    updates, errors = ember.run("k", "2026-06", "2022", session=s)
+    assert not errors
+    got = {(u.zone, u.field): (u.value, u.source, u.as_of) for u in updates}
+    assert got[("BR", "carbon_g_kwh")] == (95, "Ember (monthly)", "2026-09-01")
+    assert got[("CL", "carbon_g_kwh")] == (250, "Ember (yearly)", "2025")
+    assert got[("CL", "renewable_pct")] == (66.2, "Ember (yearly)", "2025")
+    yearly = [p for u, p in s.calls if "yearly" in u]
+    assert yearly and yearly[0]["entity_code"] == "CHL"
