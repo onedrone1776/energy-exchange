@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import build
-from .providers import canada, eia, eia_retail, electricitymaps, ember, energy_charts, entsoe_eu, eurostat, fx
+from .providers import canada, eia, eia_retail, eia_wholesale, electricitymaps, ember, energy_charts, entsoe_eu, eurostat, fx
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "data" / "baseline" / "zones_sample.csv"
@@ -84,6 +84,7 @@ def main():
     # Free and keyless: covers Europe without an ENTSO-E key.
     record("Energy-Charts", None, run_energy_charts)
     record("IESO and Hydro-Quebec", None, lambda _: canada.run(now=now))
+    record("ICE hub prices (EIA)", None, lambda _: eia_wholesale.run(now=now))
 
     record("ENTSO-E", "ENTSOE_API_KEY", run_entsoe)
 

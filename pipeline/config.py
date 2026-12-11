@@ -18,6 +18,14 @@ EIA_RESPONDENT = {
     "US-GA": "SOCO",
 }
 
+# ICE trading hub (EIA wholesale data) used for each US zone's wholesale
+# price. Georgia has no traded hub, so it keeps its sample price.
+ICE_HUB = {
+    "US-VA": "PJM West", "US-OH": "PJM West", "US-IL": "PJM West",
+    "US-TX": "ERCOT North", "US-OR": "Mid-C", "US-AZ": "Palo Verde",
+    "US-CA": "NP-15",   # Santa Clara is in northern California
+}
+
 # EIA retail sales: state used for each US zone's industrial tariff
 EIA_STATE = {
     "US-VA": "VA", "US-IL": "IL", "US-OH": "OH", "US-TX": "TX",

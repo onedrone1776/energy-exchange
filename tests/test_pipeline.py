@@ -317,3 +317,39 @@ def test_hq_mix_skips_unpublished_hours():
     ]}
     mix, latest = canada.hq_mix(body)
     assert mix == {"hydro": 90.0, "wind": 10.0} and latest == "2026-12-11T00:30"
+
+
+from pipeline.providers import eia_wholesale
+
+
+def test_ice_hub_names():
+    assert eia_wholesale.hub_key("PJM WH Real Time Peak") == "PJM West"
+    assert eia_wholesale.hub_key("Mid C Peak") == "Mid-C"
+    assert eia_wholesale.hub_key("NP15 EZ Gen DA LMP Peak") == "NP-15"
+    assert eia_wholesale.hub_key("SP-15 Peak") == "SP-15"
+    assert eia_wholesale.hub_key("ERCOT North 345KV Peak") == "ERCOT North"
+    assert eia_wholesale.hub_key("Something else") is None
+
+
+def test_ice_run_with_fake_file():
+    import io
+    rows = []
+    for d in range(1, 41):
+        day = pd.Timestamp("2026-11-01") + pd.Timedelta(days=d)
+        rows.append({"Price hub": "PJM WH Real Time Peak", "Trade date": day, "Wtd avg price $/MWh": 100 if d > 10 else 1000})
+        rows.append({"Price hub": "Mid C Peak", "Trade date": day, "Wtd avg price $/MWh": 50})
+    buf = io.BytesIO()
+    pd.DataFrame(rows).to_excel(buf, index=False)
+
+    class S:
+        def get(self, url, timeout=None):
+            class R:
+                status_code = 200 if "2026" in url else 404
+                content = buf.getvalue()
+                def raise_for_status(self): pass
+            return R()
+    updates, errors = eia_wholesale.run(session=S(), now=pd.Timestamp("2026-12-11T12:00Z").to_pydatetime())
+    got = {u.zone: u for u in updates}
+    assert got["US-VA"].value == 100.0 and got["US-VA"].as_of == "2026-12-11"
+    assert got["US-OR"].value == 50.0 and "peak" in got["US-OR"].source
+    assert any("US-TX" in e for e in errors)
