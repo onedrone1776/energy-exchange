@@ -84,7 +84,10 @@ def run(usd_per_eur, session=None, now=None, sleep=time.sleep):
             try:
                 body = _get(session, "price", {"bzn": bzn, "start": (now - timedelta(days=30)).strftime("%Y-%m-%dT%H:00Z"), "end": end}, sleep)
                 avg = average_price(body)
-                if not price_open_licence(body):
+                unit = str(body.get("unit", "EUR / MWh"))
+                if "EUR" not in unit.upper() or "MWH" not in unit.upper():
+                    errors.append(f"{zone} price: unexpected unit {unit!r}, kept sample"[:300])
+                elif not price_open_licence(body):
                     errors.append(f"{zone} price: licence does not allow public use, kept sample")
                 elif avg:
                     updates.append(Update(zone, "wholesale_usd_mwh", round(avg[0] * usd_per_eur, 1),
