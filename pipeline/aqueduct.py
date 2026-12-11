@@ -68,7 +68,8 @@ def write_sites(text, found):
 
 
 def main():
-    text = SITES.read_text(newline="")
+    with open(SITES, newline="") as f:
+        text = f.read()
     reader = csv.DictReader(io.StringIO(text))
     points = [(r["site_id"], float(r["lon"]), float(r["lat"])) for r in reader]
     with tempfile.TemporaryDirectory() as tmp:
@@ -88,7 +89,8 @@ def main():
     print(f"Aqueduct: {len(found)} of {len(points)} sites matched")
     for sid, (score, label) in sorted(found.items()):
         print(f"  {sid}: {score} {label}")
-    SITES.write_text(write_sites(text, found), newline="")
+    with open(SITES, "w", newline="") as f:
+        f.write(write_sites(text, found))
     return 0
 
 
