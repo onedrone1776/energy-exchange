@@ -90,6 +90,8 @@ def test_region_of():
     assert reg.region_of("Asia", "Western Asia") == "EMEA"
     assert reg.region_of("Asia", "Eastern Asia") == "Asia-Pacific"
     assert reg.region_of("Africa", "Northern Africa") == "Africa"
+    assert reg.region_of("Seven seas (open ocean)", "Eastern Africa") == "Africa"
+    assert reg.region_of("Seven seas (open ocean)", "Southern Asia") == "Asia-Pacific"
 
 
 def test_address_queries_drop_plus_codes_and_repeated_country():

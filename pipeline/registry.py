@@ -554,6 +554,8 @@ REGION_BY_CONTINENT = {
 def region_of(continent, subregion):
     if subregion == "Western Asia":
         return "EMEA"
+    if continent.startswith("Seven seas"):  # island states such as Mauritius and the Maldives
+        return "Africa" if "Africa" in subregion else "Asia-Pacific"
     return REGION_BY_CONTINENT.get(continent, "Other")
 
 
