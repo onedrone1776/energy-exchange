@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-12T06:35:39Z",
+ "built_at": "2026-12-12T06:40:39Z",
  "records": 5069,
  "by_status": {
   "operating": 4863,
@@ -16,11 +16,11 @@
   "osm": 4889
  },
  "by_region": {
-  "Africa": 82,
+  "Africa": 83,
   "Asia-Pacific": 928,
   "EMEA": 1890,
   "North America": 1987,
-  "Other": 2,
+  "Other": 1,
   "South America": 180
  },
  "with_capacity": 169,
