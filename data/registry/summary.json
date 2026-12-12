@@ -1,0 +1,54 @@
+{
+ "built_at": "2026-12-12T06:40:39Z",
+ "records": 5069,
+ "by_status": {
+  "operating": 4863,
+  "under_construction": 149,
+  "planned": 13,
+  "proposed": 33,
+  "cancelled": 3,
+  "decommissioned": 8
+ },
+ "by_source": {
+  "curated": 3,
+  "epoch": 86,
+  "wikidata": 91,
+  "osm": 4889
+ },
+ "by_region": {
+  "Africa": 83,
+  "Asia-Pacific": 928,
+  "EMEA": 1890,
+  "North America": 1987,
+  "Other": 1,
+  "South America": 180
+ },
+ "with_capacity": 169,
+ "with_operator": 2968,
+ "sources": {
+  "osm": {
+   "ok": true,
+   "records": 4945
+  },
+  "wikidata": {
+   "ok": true,
+   "records": 92
+  },
+  "epoch": {
+   "ok": true,
+   "records": 86
+  },
+  "curated": {
+   "ok": true,
+   "records": 3
+  }
+ },
+ "status_labels": {
+  "operating": "Operating",
+  "under_construction": "Under construction",
+  "planned": "Planned",
+  "proposed": "Proposed or feasibility",
+  "cancelled": "Cancelled",
+  "decommissioned": "Past (closed or demolished)"
+ }
+}

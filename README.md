@@ -12,6 +12,7 @@ A prototype website and portal that shows how data centers use electricity and w
 | `portal.html` | Portal: region filter, search, totals, site map, power premium by grid zone, top savings, sortable site table, CSV download |
 | `methodology.html` | How every estimate and the alternative score are calculated |
 | `data.html` | Data downloads, field guide and the sources for the live version |
+| `registry.html` | World data center registry: every data center and project found in open sources, filterable by status (operating, under construction, planned, proposed or feasibility, cancelled, past), region and source |
 
 ## Run it locally
 
@@ -48,6 +49,8 @@ The key ends up in the published page, as with any browser map key, which is why
 | `data/zones.csv` | Refreshed by the hourly data job (see Live data). 31 grid zones: wholesale price, business tariff (US$/MWh), carbon intensity (gCO₂/kWh), renewable share, grid water intensity (L/kWh), water stress (0 to 5), new solar, wind and hydro or geothermal costs |
 | `data/status.json` | Report of the last data run: which providers worked and how many values they refreshed |
 | `data/baseline/zones_sample.csv` | The fixed sample zone values the data job starts from |
+| `data/registry/datacenters.csv` | World registry, rebuilt weekly by `registry.yml` (`python -m pipeline.registry`): one row per facility or project with status, location, operator and capacity where the source gives them, source URL and licence |
+| `data/registry/curated.csv` | Hand-added cancelled or proposed projects; every row needs a public `source_url` |
 | `data/geo/countries-50m.json` | Country boundaries from Natural Earth 1:50m (public domain), as TopoJSON from the world-atlas package (ISC licence); drawn in the Natural Earth projection |
 
 ## Methodology
@@ -107,3 +110,7 @@ Business tariffs, water and alternative energy prices stay sample values in this
 1. Replace the sample site list with a maintained site database.
 2. Add free tariff sources (Eurostat, EIA retail prices) and water stress from WRI Aqueduct.
 3. Phase 2: move the data into a database with an API when hourly history is needed.
+
+## World registry licences
+
+The registry combines OpenStreetMap (ODbL 1.0), Wikidata (CC0), Epoch AI's Frontier Data Centers (Creative Commons Attribution) and hand-cited reports. All allow commercial use. Two conditions matter if the site is monetised: credit OpenStreetMap and Epoch AI wherever the data is shown, and because of the ODbL, anyone you give the registry database to (for example through a paid API or download) must be able to get it under the ODbL too. Selling services or analysis on top of it is fine; locking the OSM-derived database itself behind a proprietary licence is not.

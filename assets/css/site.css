@@ -103,3 +103,27 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8p
 /* ArcGIS map (used when an ArcGIS API key is configured) */
 .arcmap { height: clamp(320px, 48vw, 560px); width: 100%; border-radius: 8px; overflow: hidden; }
 .chart .tip { z-index: 10; }
+
+/* World registry: status colours */
+:root {
+  --st-operating: #1f9e8a; --st-under_construction: #e0782f; --st-planned: #2f6fde;
+  --st-proposed: #8d5bd6; --st-cancelled: #c0392b; --st-decommissioned: #8a8a84;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --st-operating: #4cc7b0; --st-under_construction: #f0a066; --st-planned: #6ea2ff;
+    --st-proposed: #b693f0; --st-cancelled: #ec6f62; --st-decommissioned: #9d9c95;
+  }
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+.chip[aria-pressed="false"] { color: var(--muted); background: transparent; opacity: .6; }
+.chip[aria-pressed="false"] .sw { background: transparent !important; border: 1.5px solid var(--muted); width: 8px; height: 8px; }
+.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.regmap { position: relative; height: clamp(320px, 50vw, 600px); border-radius: 8px; overflow: hidden; background: var(--sea); touch-action: none; }
+.regmap canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.regmap .tip { pointer-events: auto; }
+.regmap .tip a { color: var(--accent); }
+.map-ctl { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 6; }
+.map-ctl button { width: 30px; height: 30px; font-size: 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+.status-tag { display: inline-flex; align-items: center; gap: 6px; }
