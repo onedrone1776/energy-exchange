@@ -294,7 +294,10 @@
     function fitTo(focus) {
       if (!focus) { sel.call(zoom.transform, d3.zoomIdentity); return; }
       const xy = focus.map((d) => proj([d.lon, d.lat])).filter(Boolean);
-      const xs = d3.extent(xy, (p) => p[0]), ys = d3.extent(xy, (p) => p[1]);
+      // Ignore the outer 2% on each side so remote outliers (overseas territories,
+      // the far east of Russia) do not zoom the region back out to the whole world.
+      const q = (vals) => { vals.sort(d3.ascending); return [d3.quantileSorted(vals, 0.02), d3.quantileSorted(vals, 0.98)]; };
+      const xs = q(xy.map((p) => p[0])), ys = q(xy.map((p) => p[1]));
       const w = Math.max(40, xs[1] - xs[0]), h = Math.max(40, ys[1] - ys[0]);
       const k = Math.max(1, Math.min(40, 0.85 / Math.max(w / width, h / height)));
       const cx = (xs[0] + xs[1]) / 2, cy = (ys[0] + ys[1]) / 2;
