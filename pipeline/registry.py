@@ -357,6 +357,11 @@ def epoch_status(timeline_rows, today=None):
     return "planned", "listed by Epoch AI, no timeline", ""
 
 
+def untag(v):
+    """Epoch marks some values with a confidence tag, e.g. 'Meta #confident'."""
+    return re.sub(r"\s*#\w+", "", clean(v)).strip()
+
+
 def epoch_records(sites, timelines, geocode, today=None):
     by_dc = {}
     for t in timelines:
@@ -367,8 +372,8 @@ def epoch_records(sites, timelines, geocode, today=None):
         if not name:
             continue
         status, detail, sdate = epoch_status(by_dc.get(name, []), today)
-        addr = clean(s.get("Address"))
-        country = clean(s.get("Country"))
+        addr = untag(s.get("Address"))
+        country = untag(s.get("Country"))
         lat = num(s.get("Latitude")) if "Latitude" in s else None
         lon = num(s.get("Longitude")) if "Longitude" in s else None
         precision = "point"
@@ -380,7 +385,7 @@ def epoch_records(sites, timelines, geocode, today=None):
             lat, lon, precision = hit
         power = num(s.get("Current power (MW)"))
         out.append({
-            "name": name, "operator": clean(s.get("Owner")),
+            "name": name, "operator": untag(s.get("Owner")),
             "status": status, "status_detail": detail, "status_date": clean(sdate),
             "lat": lat, "lon": lon, "location_precision": precision,
             "it_mw": None, "power_mw": round(power, 1) if power else None,
@@ -398,45 +403,69 @@ def read_csv_url(url):
     return list(csv.DictReader(io.StringIO(r.content.decode("utf-8-sig"))))
 
 
-class Geocoder:
-    """OSM Nominatim, at most one request a second, cached between runs."""
+ALIASES = {"united states": "US", "usa": "US", "uk": "GB", "south korea": "KR", "russia": "RU",
+           "taiwan": "TW", "vietnam": "VN", "czech republic": "CZ", "uae": "AE", "hong kong": "HK"}
 
-    def __init__(self, path=GEOCODE_CACHE):
+
+def address_queries(address, country):
+    """Nominatim queries to try for one address, most precise first. Plus codes
+    and a repeated country name make Nominatim return nothing, so drop them."""
+    parts = [p.strip() for p in re.split(r",", address) if p.strip()]
+    parts = [p for p in parts if not re.fullmatch(r"[A-Z0-9]{4}\+[A-Z0-9]{2,3}", p.split(" ")[0])
+             or len(p.split(" ")) > 1]
+    parts = [re.sub(r"^[A-Z0-9]{4}\+[A-Z0-9]{2,3}\s+", "", p) for p in parts]
+    c = clean(country).lower()
+    parts = [p for p in parts if p.lower() not in (c, "usa", "us", "united states")]
+    out = []
+    for i in range(len(parts)):
+        q = ", ".join(parts[i:])
+        if q and q not in out and not re.fullmatch(r"[\d\s-]+", q):
+            out.append(q)
+    return out
+
+
+class Geocoder:
+    """OSM Nominatim, at most one request a second, cached between runs. Each
+    search is limited to the record's stated country, so a vague address cannot
+    land in another country."""
+
+    def __init__(self, iso2_by_name, path=GEOCODE_CACHE):
         self.path = path
+        self.iso2 = iso2_by_name
         self.cache = json.loads(path.read_text()) if path.exists() else {}
         self.last = 0.0
 
-    def _query(self, q):
-        if q in self.cache:
-            return self.cache[q]
+    def _query(self, q, cc):
+        key = f"{q}|{cc}"
+        if key in self.cache:
+            return self.cache[key]
         wait = 1.1 - (time.time() - self.last)
         if wait > 0:
             time.sleep(wait)
         self.last = time.time()
+        params = {"q": q, "format": "jsonv2", "limit": 1}
+        if cc:
+            params["countrycodes"] = cc.lower()
         try:
-            r = requests.get(NOMINATIM, params={"q": q, "format": "jsonv2", "limit": 1}, headers=UA, timeout=60)
+            r = requests.get(NOMINATIM, params=params, headers=UA, timeout=60)
             r.raise_for_status()
             js = r.json()
         except Exception as e:  # noqa: BLE001
             print(f"Nominatim failed for {q!r}: {e}", file=sys.stderr)
             return None
         hit = [float(js[0]["lat"]), float(js[0]["lon"])] if js else None
-        self.cache[q] = hit
+        self.cache[key] = hit
         return hit
 
     def __call__(self, address, country):
-        if not address and not country:
+        cc = self.iso2.get(clean(country).lower()) or ALIASES.get(clean(country).lower(), "")
+        if not cc:
+            print(f"Geocoder: no country code for {country!r}, skipping", file=sys.stderr)
             return None
-        full = ", ".join(x for x in [address, country] if x)
-        hit = self._query(full)
-        if hit:
-            return hit[0], hit[1], "address"
-        # Drop the street part and try the town.
-        parts = [p.strip() for p in address.split(",") if p.strip()]
-        if len(parts) > 1:
-            hit = self._query(", ".join(parts[1:] + ([country] if country else [])))
+        for i, q in enumerate(address_queries(address, country)):
+            hit = self._query(q, cc)
             if hit:
-                return hit[0], hit[1], "town"
+                return hit[0], hit[1], "address" if i == 0 else "town"
         return None
 
     def save(self):
@@ -528,11 +557,27 @@ def region_of(continent, subregion):
     return REGION_BY_CONTINENT.get(continent, "Other")
 
 
-def place(recs):
+def load_countries():
+    import geopandas as gpd
+
+    return gpd.read_file(NATURAL_EARTH)[["ADMIN", "NAME", "NAME_LONG", "ISO_A2_EH", "CONTINENT", "SUBREGION", "geometry"]]
+
+
+def iso2_by_name(countries):
+    out = {}
+    for _, c in countries.iterrows():
+        code = clean(c["ISO_A2_EH"])
+        if code and code != "-99":
+            for k in ("ADMIN", "NAME", "NAME_LONG"):
+                out[clean(c[k]).lower()] = code
+    return out
+
+
+def place(recs, countries):
     """Add country, ISO code and region from Natural Earth admin-0 polygons."""
     import geopandas as gpd
 
-    countries = gpd.read_file(NATURAL_EARTH)[["ADMIN", "ISO_A2_EH", "CONTINENT", "SUBREGION", "geometry"]]
+    countries = countries[["ADMIN", "ISO_A2_EH", "CONTINENT", "SUBREGION", "geometry"]]
     pts = gpd.GeoDataFrame({"i": range(len(recs))},
                            geometry=gpd.points_from_xy([r["lon"] for r in recs], [r["lat"] for r in recs]),
                            crs="EPSG:4326").to_crs(countries.crs)
@@ -541,7 +586,7 @@ def place(recs):
     if len(missing):
         # Points on the coast or just offshore: take the nearest country.
         near = gpd.sjoin_nearest(pts.loc[missing.index].to_crs(3857), countries.to_crs(3857), how="left",
-                                 max_distance=20000).drop_duplicates("i")
+                                 max_distance=100000).drop_duplicates("i")
         joined.loc[near.index, ["ADMIN", "ISO_A2_EH", "CONTINENT", "SUBREGION"]] = near[["ADMIN", "ISO_A2_EH", "CONTINENT", "SUBREGION"]]
     for _, row in joined.iterrows():
         r = recs[row["i"]]
@@ -610,7 +655,8 @@ def main():
         ("osm", lambda: dedupe_osm(osm_records(fetch_osm()))),
         ("wikidata", lambda: wikidata_records(fetch_wikidata())),
     ]
-    geocoder = Geocoder()
+    countries = load_countries()
+    geocoder = Geocoder(iso2_by_name(countries))
 
     def epoch():
         try:
@@ -633,7 +679,7 @@ def main():
         print("no records from any source", file=sys.stderr)
         return 1
     recs = merge_sources(recs)
-    recs = place(recs)
+    recs = place(recs, countries)
     summary = write(finalise(recs), report)
     print(json.dumps({k: summary[k] for k in ("records", "by_status", "by_source", "by_region")}, indent=1))
     return 0

@@ -90,3 +90,20 @@ def test_region_of():
     assert reg.region_of("Asia", "Western Asia") == "EMEA"
     assert reg.region_of("Asia", "Eastern Asia") == "Asia-Pacific"
     assert reg.region_of("Africa", "Northern Africa") == "Africa"
+
+
+def test_address_queries_drop_plus_codes_and_repeated_country():
+    q = reg.address_queries("PM7P+P3, St. Francisville, LA 70775, United States", "United States")
+    assert q == ["St. Francisville, LA 70775", "LA 70775"]
+    assert reg.address_queries("Sines, Portugal", "Portugal") == ["Sines"]
+    assert reg.address_queries("HP79+MP 81300 Johor Bahru, Johor", "Malaysia")[0] == "81300 Johor Bahru, Johor"
+
+
+def test_untag():
+    assert reg.untag("Meta #confident") == "Meta"
+    assert reg.untag("Mistral AI #likely") == "Mistral AI"
+
+
+def test_geocoder_needs_country():
+    g = reg.Geocoder({"france": "FR"}, path=reg.Path("/nonexistent/cache.json"))
+    assert g("1 Rue X, Paris", "Atlantis") is None
