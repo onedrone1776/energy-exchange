@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-16T19:57:17Z",
+  "run_at": "2026-12-17T01:27:01Z",
   "providers": [
     {
       "name": "Ember",
@@ -25,11 +25,9 @@
     },
     {
       "name": "IESO and Hydro-Quebec",
-      "status": "partial",
-      "values": 2,
-      "errors": [
-        "CA-ON: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
-      ]
+      "status": "ok",
+      "values": 4,
+      "errors": []
     },
     {
       "name": "ICE hub prices (EIA)",
@@ -67,7 +65,7 @@
     "date": "2026-12-16",
     "source": "European Central Bank"
   },
-  "values_applied": 105,
+  "values_applied": 107,
   "zones_refreshed": 31,
   "zones_total": 31
 }
