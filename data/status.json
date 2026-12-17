@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-17T01:27:01Z",
+  "run_at": "2026-12-17T08:33:17Z",
   "providers": [
     {
       "name": "Ember",
@@ -9,9 +9,12 @@
     },
     {
       "name": "EIA-930",
-      "status": "ok",
-      "values": 16,
-      "errors": []
+      "status": "partial",
+      "values": 12,
+      "errors": [
+        "US-VA: ReadTimeout: HTTPSConnectionPool(host='api.eia.gov', port=443): Read timed out. (read timeout=60)",
+        "US-GA: ReadTimeout: HTTPSConnectionPool(host='api.eia.gov', port=443): Read timed out. (read timeout=60)"
+      ]
     },
     {
       "name": "Energy-Charts",
@@ -65,7 +68,7 @@
     "date": "2026-12-16",
     "source": "European Central Bank"
   },
-  "values_applied": 107,
+  "values_applied": 103,
   "zones_refreshed": 31,
   "zones_total": 31
 }
