@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-18T13:59:20Z",
+  "run_at": "2026-12-18T18:59:32Z",
   "providers": [
     {
       "name": "Ember",
@@ -61,8 +61,8 @@
     }
   ],
   "usd_per_eur": {
-    "rate": 1.0711,
-    "date": "2026-12-17",
+    "rate": 1.0704,
+    "date": "2026-12-18",
     "source": "European Central Bank"
   },
   "values_applied": 107,
