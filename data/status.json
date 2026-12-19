@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-19T15:29:51Z",
+  "run_at": "2026-12-19T19:52:36Z",
   "providers": [
     {
       "name": "Ember",
@@ -9,9 +9,14 @@
     },
     {
       "name": "EIA-930",
-      "status": "ok",
-      "values": 16,
-      "errors": []
+      "status": "partial",
+      "values": 8,
+      "errors": [
+        "US-VA: ReadTimeout: HTTPSConnectionPool(host='api.eia.gov', port=443): Read timed out. (read timeout=60)",
+        "US-TX: ReadTimeout: HTTPSConnectionPool(host='api.eia.gov', port=443): Read timed out. (read timeout=60)",
+        "US-AZ: HTTPError: 500 Server Error: Internal Server Error for url: https://api.eia.gov/v2/electricity/rto/fuel-type-data/data/?api_key=***&frequency=hourly&data%5B0%5D=value&facets%5Brespondent%5D%5B%5D=AZPS&start=2026-12-12T19&sort%5B0%5D%5Bcolumn%5D=period&sort",
+        "US-CA: ReadTimeout: HTTPSConnectionPool(host='api.eia.gov', port=443): Read timed out. (read timeout=60)"
+      ]
     },
     {
       "name": "Energy-Charts",
@@ -65,7 +70,7 @@
     "date": "2026-12-18",
     "source": "European Central Bank"
   },
-  "values_applied": 107,
+  "values_applied": 99,
   "zones_refreshed": 31,
   "zones_total": 31
 }
