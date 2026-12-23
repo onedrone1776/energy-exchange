@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Energy Exchange: power price spikes</title>
+    <link>https://onedrone1776.github.io/energy-exchange/trends.html</link>
+    <description>Wholesale power prices at least 50% above their usual level (the median of the 30 days before), in the grid zones Energy Exchange tracks.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 23 Dec 2026 01:11:08 +0000</lastBuildDate>
+    <item>
+      <title>Severe price spike: Brazil (Southeast) at $46/MWh</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=BR</link>
+      <description>Highest daily price $45.8/MWh on 2026-12-16, against a usual $2.1/MWh. The spike began on 2026-12-15 and its last day in the data is 2026-12-16.</description>
+      <guid isPermaLink="false">Brazil SE|2026-12-15|severe</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Netherlands at $576/MWh, 141% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $576.2/MWh on 2026-12-03, against a usual $238.9/MWh. The spike began on 2026-12-03 and its last day in the data is 2026-12-07.</description>
+      <guid isPermaLink="false">NL|2026-12-03|severe</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Germany at $604/MWh, 132% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $604.2/MWh on 2026-12-03, against a usual $260.6/MWh. The spike began on 2026-12-03 and its last day in the data is 2026-12-04.</description>
+      <guid isPermaLink="false">DE-LU|2026-12-03|severe</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $428/MWh, 63% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=FR</link>
+      <description>Highest daily price $428.3/MWh on 2026-12-04, against a usual $262.5/MWh. The spike began on 2026-12-03 and its last day in the data is 2026-12-04.</description>
+      <guid isPermaLink="false">FR|2026-12-03|spike</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Norway (NO2, south-west) at $410/MWh, 78% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NO</link>
+      <description>Highest daily price $410.5/MWh on 2026-12-04, against a usual $230.3/MWh. The spike began on 2026-12-04 and its last day in the data is 2026-12-04.</description>
+      <guid isPermaLink="false">NO2|2026-12-04|spike</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Brazil (Southeast) at $66/MWh</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=BR</link>
+      <description>Highest daily price $66.4/MWh on 2026-11-17, against a usual $2.8/MWh. The spike began on 2026-11-14 and its last day in the data is 2026-11-19.</description>
+      <guid isPermaLink="false">Brazil SE|2026-11-14|severe</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: PJM West hub (Virginia, Illinois, Ohio) at $114/MWh, 66% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $114.0/MWh on 2026-11-18, against a usual $68.5/MWh. The spike began on 2026-11-17 and its last day in the data is 2026-11-18.</description>
+      <guid isPermaLink="false">PJM West|2026-11-17|spike</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $54/MWh, 73% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-TX</link>
+      <description>Highest daily price $53.5/MWh on 2026-11-16, against a usual $30.9/MWh. The spike began on 2026-11-16 and its last day in the data is 2026-11-16.</description>
+      <guid isPermaLink="false">ERCOT North|2026-11-16|spike</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $154/MWh, 125% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $153.5/MWh on 2026-11-13, against a usual $68.3/MWh. The spike began on 2026-11-13 and its last day in the data is 2026-11-13.</description>
+      <guid isPermaLink="false">PJM West|2026-11-13|severe</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Norway (NO2, south-west) at $299/MWh, 58% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NO</link>
+      <description>Highest daily price $298.7/MWh on 2026-11-10, against a usual $189.5/MWh. The spike began on 2026-11-10 and its last day in the data is 2026-11-11.</description>
+      <guid isPermaLink="false">NO2|2026-11-10|spike</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $394/MWh, 67% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $394.2/MWh on 2026-11-10, against a usual $235.5/MWh. The spike began on 2026-11-09 and its last day in the data is 2026-11-10.</description>
+      <guid isPermaLink="false">DE-LU|2026-11-09|spike</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $383/MWh, 71% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $383.3/MWh on 2026-11-09, against a usual $223.8/MWh. The spike began on 2026-11-09 and its last day in the data is 2026-11-10.</description>
+      <guid isPermaLink="false">NL|2026-11-09|spike</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $374/MWh, 64% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=FR</link>
+      <description>Highest daily price $374.0/MWh on 2026-11-09, against a usual $228.6/MWh. The spike began on 2026-11-09 and its last day in the data is 2026-11-09.</description>
+      <guid isPermaLink="false">FR|2026-11-09|spike</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $45/MWh, 52% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-TX</link>
+      <description>Highest daily price $44.9/MWh on 2026-11-07, against a usual $29.5/MWh. The spike began on 2026-11-07 and its last day in the data is 2026-11-07.</description>
+      <guid isPermaLink="false">ERCOT North|2026-11-07|spike</guid>
+      <pubDate>Sat, 07 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Brazil (Southeast) at $23/MWh</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=BR</link>
+      <description>Highest daily price $22.6/MWh on 2026-11-05, against a usual $2.6/MWh. The spike began on 2026-11-05 and its last day in the data is 2026-11-05.</description>
+      <guid isPermaLink="false">Brazil SE|2026-11-05|severe</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $51/MWh, 68% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-TX</link>
+      <description>Highest daily price $50.8/MWh on 2026-11-03, against a usual $30.3/MWh. The spike began on 2026-11-03 and its last day in the data is 2026-11-03.</description>
+      <guid isPermaLink="false">ERCOT North|2026-11-03|spike</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $350/MWh, 85% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $350.4/MWh on 2026-10-29, against a usual $189.1/MWh. The spike began on 2026-10-29 and its last day in the data is 2026-11-02.</description>
+      <guid isPermaLink="false">DE-LU|2026-10-29|spike</guid>
+      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $347/MWh, 84% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $346.7/MWh on 2026-10-29, against a usual $188.8/MWh. The spike began on 2026-10-29 and its last day in the data is 2026-10-30.</description>
+      <guid isPermaLink="false">NL|2026-10-29|spike</guid>
+      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $297/MWh, 57% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=FR</link>
+      <description>Highest daily price $296.9/MWh on 2026-10-29, against a usual $189.5/MWh. The spike began on 2026-10-29 and its last day in the data is 2026-10-29.</description>
+      <guid isPermaLink="false">FR|2026-10-29|spike</guid>
+      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Mid-Columbia hub (Oregon) at $103/MWh, 76% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-OR</link>
+      <description>Highest daily price $103.4/MWh on 2026-10-26, against a usual $58.9/MWh. The spike began on 2026-10-26 and its last day in the data is 2026-10-26.</description>
+      <guid isPermaLink="false">Mid-C|2026-10-26|spike</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Brazil (Southeast) at $66/MWh, 658% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=BR</link>
+      <description>Highest daily price $65.8/MWh on 2026-10-15, against a usual $8.7/MWh. The spike began on 2026-10-15 and its last day in the data is 2026-10-16.</description>
+      <guid isPermaLink="false">Brazil SE|2026-10-15|severe</guid>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $265/MWh, 254% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $265.4/MWh on 2026-10-14, against a usual $75.0/MWh. The spike began on 2026-10-12 and its last day in the data is 2026-10-14.</description>
+      <guid isPermaLink="false">PJM West|2026-10-12|severe</guid>
+      <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $79/MWh, 100% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $78.8/MWh on 2026-10-06, against a usual $39.4/MWh. The spike began on 2026-10-05 and its last day in the data is 2026-10-08.</description>
+      <guid isPermaLink="false">Palo Verde|2026-10-05|spike</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $152/MWh, 120% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $152.3/MWh on 2026-10-02, against a usual $69.4/MWh. The spike began on 2026-09-30 and its last day in the data is 2026-10-02.</description>
+      <guid isPermaLink="false">PJM West|2026-09-30|severe</guid>
+      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Brazil (Southeast) at $38/MWh, 171% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=BR</link>
+      <description>Highest daily price $37.5/MWh on 2026-09-30, against a usual $13.8/MWh. The spike began on 2026-09-30 and its last day in the data is 2026-09-30.</description>
+      <guid isPermaLink="false">Brazil SE|2026-09-30|severe</guid>
+      <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $259/MWh, 58% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $259.3/MWh on 2026-09-22, against a usual $164.5/MWh. The spike began on 2026-09-22 and its last day in the data is 2026-09-22.</description>
+      <guid isPermaLink="false">DE-LU|2026-09-22|spike</guid>
+      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $257/MWh, 54% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $256.7/MWh on 2026-09-22, against a usual $166.6/MWh. The spike began on 2026-09-22 and its last day in the data is 2026-09-22.</description>
+      <guid isPermaLink="false">NL|2026-09-22|spike</guid>
+      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $55/MWh, 51% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-TX</link>
+      <description>Highest daily price $55.2/MWh on 2026-09-21, against a usual $36.5/MWh. The spike began on 2026-09-21 and its last day in the data is 2026-09-21.</description>
+      <guid isPermaLink="false">ERCOT North|2026-09-21|spike</guid>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $174/MWh, 171% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $174.0/MWh on 2026-09-18, against a usual $64.2/MWh. The spike began on 2026-09-16 and its last day in the data is 2026-09-18.</description>
+      <guid isPermaLink="false">PJM West|2026-09-16|severe</guid>
+      <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $296/MWh, 78% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $296.3/MWh on 2026-09-14, against a usual $166.7/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
+      <guid isPermaLink="false">DE-LU|2026-09-14|spike</guid>
+      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $265/MWh, 59% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $265.0/MWh on 2026-09-14, against a usual $166.6/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
+      <guid isPermaLink="false">NL|2026-09-14|spike</guid>
+      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $250/MWh, 52% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=FR</link>
+      <description>Highest daily price $249.9/MWh on 2026-09-14, against a usual $163.9/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
+      <guid isPermaLink="false">FR|2026-09-14|spike</guid>
+      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Mid-Columbia hub (Oregon) at $100/MWh, 67% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-OR</link>
+      <description>Highest daily price $100.3/MWh on 2026-09-09, against a usual $59.9/MWh. The spike began on 2026-09-09 and its last day in the data is 2026-09-09.</description>
+      <guid isPermaLink="false">Mid-C|2026-09-09|spike</guid>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $140/MWh, 114% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $140.2/MWh on 2026-09-01, against a usual $65.5/MWh. The spike began on 2026-08-31 and its last day in the data is 2026-09-04.</description>
+      <guid isPermaLink="false">PJM West|2026-08-31|severe</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Brazil (Southeast) at $109/MWh, 373% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=BR</link>
+      <description>Highest daily price $108.6/MWh on 2026-08-31, against a usual $22.9/MWh. The spike began on 2026-08-31 and its last day in the data is 2026-09-02.</description>
+      <guid isPermaLink="false">Brazil SE|2026-08-31|severe</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $100/MWh, 52% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $100.2/MWh on 2026-08-27, against a usual $66.0/MWh. The spike began on 2026-08-27 and its last day in the data is 2026-08-27.</description>
+      <guid isPermaLink="false">Palo Verde|2026-08-27|spike</guid>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $56/MWh, 85% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-TX</link>
+      <description>Highest daily price $55.9/MWh on 2026-08-26, against a usual $30.2/MWh. The spike began on 2026-08-26 and its last day in the data is 2026-08-27.</description>
+      <guid isPermaLink="false">ERCOT North|2026-08-26|spike</guid>
+      <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $48/MWh, 68% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-TX</link>
+      <description>Highest daily price $48.1/MWh on 2026-08-20, against a usual $28.6/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-21.</description>
+      <guid isPermaLink="false">ERCOT North|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $206/MWh, 70% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=FR</link>
+      <description>Highest daily price $205.6/MWh on 2026-08-17, against a usual $120.9/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-19.</description>
+      <guid isPermaLink="false">FR|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $205/MWh, 53% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $204.9/MWh on 2026-08-17, against a usual $134.1/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-17.</description>
+      <guid isPermaLink="false">NL|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $205/MWh, 54% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $204.9/MWh on 2026-08-17, against a usual $133.4/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-17.</description>
+      <guid isPermaLink="false">DE-LU|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: PJM West hub (Virginia, Illinois, Ohio) at $134/MWh, 91% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $133.9/MWh on 2026-08-07, against a usual $70.0/MWh. The spike began on 2026-08-07 and its last day in the data is 2026-08-10.</description>
+      <guid isPermaLink="false">PJM West|2026-08-07|spike</guid>
+      <pubDate>Fri, 07 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Mid-Columbia hub (Oregon) at $131/MWh, 123% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-OR</link>
+      <description>Highest daily price $130.9/MWh on 2026-08-04, against a usual $58.7/MWh. The spike began on 2026-08-04 and its last day in the data is 2026-08-05.</description>
+      <guid isPermaLink="false">Mid-C|2026-08-04|severe</guid>
+      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Mid-Columbia hub (Oregon) at $98/MWh, 210% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-OR</link>
+      <description>Highest daily price $97.8/MWh on 2026-07-21, against a usual $31.5/MWh. The spike began on 2026-07-20 and its last day in the data is 2026-07-29.</description>
+      <guid isPermaLink="false">Mid-C|2026-07-20|severe</guid>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $76/MWh, 91% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $76.2/MWh on 2026-07-27, against a usual $39.8/MWh. The spike began on 2026-07-21 and its last day in the data is 2026-07-29.</description>
+      <guid isPermaLink="false">Palo Verde|2026-07-21|spike</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: ERCOT North hub (Texas) at $66/MWh, 140% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-TX</link>
+      <description>Highest daily price $65.8/MWh on 2026-07-22, against a usual $27.4/MWh. The spike began on 2026-07-21 and its last day in the data is 2026-07-22.</description>
+      <guid isPermaLink="false">ERCOT North|2026-07-21|severe</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $420/MWh, 453% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $420.0/MWh on 2026-07-15, against a usual $75.9/MWh. The spike began on 2026-07-14 and its last day in the data is 2026-07-16.</description>
+      <guid isPermaLink="false">PJM West|2026-07-14|severe</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $175/MWh, 60% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=FR</link>
+      <description>Highest daily price $175.1/MWh on 2026-07-16, against a usual $109.2/MWh. The spike began on 2026-07-16 and its last day in the data is 2026-07-16.</description>
+      <guid isPermaLink="false">FR|2026-07-16|spike</guid>
+      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Mid-Columbia hub (Oregon) at $71/MWh, 158% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-OR</link>
+      <description>Highest daily price $71.1/MWh on 2026-07-15, against a usual $27.6/MWh. The spike began on 2026-07-06 and its last day in the data is 2026-07-16.</description>
+      <guid isPermaLink="false">Mid-C|2026-07-06|severe</guid>
+      <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $64/MWh, 85% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $63.9/MWh on 2026-07-15, against a usual $34.5/MWh. The spike began on 2026-07-13 and its last day in the data is 2026-07-15.</description>
+      <guid isPermaLink="false">Palo Verde|2026-07-13|spike</guid>
+      <pubDate>Mon, 13 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: PJM West hub (Virginia, Illinois, Ohio) at $112/MWh, 55% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $112.5/MWh on 2026-07-10, against a usual $72.4/MWh. The spike began on 2026-07-10 and its last day in the data is 2026-07-10.</description>
+      <guid isPermaLink="false">PJM West|2026-07-10|spike</guid>
+      <pubDate>Fri, 10 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $574/MWh, 907% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-VA</link>
+      <description>Highest daily price $574.0/MWh on 2026-07-02, against a usual $57.0/MWh. The spike began on 2026-06-29 and its last day in the data is 2026-07-03.</description>
+      <guid isPermaLink="false">PJM West|2026-06-29|severe</guid>
+      <pubDate>Mon, 29 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $228/MWh, 88% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $228.3/MWh on 2026-06-30, against a usual $121.6/MWh. The spike began on 2026-06-30 and its last day in the data is 2026-06-30.</description>
+      <guid isPermaLink="false">NL|2026-06-30|spike</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $213/MWh, 75% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $213.4/MWh on 2026-06-30, against a usual $121.6/MWh. The spike began on 2026-06-30 and its last day in the data is 2026-06-30.</description>
+      <guid isPermaLink="false">DE-LU|2026-06-30|spike</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: France at $179/MWh, 245% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=FR</link>
+      <description>Highest daily price $179.0/MWh on 2026-06-24, against a usual $51.8/MWh. The spike began on 2026-06-15 and its last day in the data is 2026-06-30.</description>
+      <guid isPermaLink="false">FR|2026-06-15|severe</guid>
+      <pubDate>Mon, 15 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Netherlands at $258/MWh, 136% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NL</link>
+      <description>Highest daily price $258.5/MWh on 2026-06-24, against a usual $109.8/MWh. The spike began on 2026-06-23 and its last day in the data is 2026-06-24.</description>
+      <guid isPermaLink="false">NL|2026-06-23|severe</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Germany at $236/MWh, 104% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=DE</link>
+      <description>Highest daily price $235.7/MWh on 2026-06-24, against a usual $115.3/MWh. The spike began on 2026-06-23 and its last day in the data is 2026-06-24.</description>
+      <guid isPermaLink="false">DE-LU|2026-06-23|severe</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Norway (NO2, south-west) at $162/MWh, 54% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=NO</link>
+      <description>Highest daily price $161.9/MWh on 2026-06-24, against a usual $104.8/MWh. The spike began on 2026-06-24 and its last day in the data is 2026-06-24.</description>
+      <guid isPermaLink="false">NO2|2026-06-24|spike</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Mid-Columbia hub (Oregon) at $31/MWh, 238% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-OR</link>
+      <description>Highest daily price $31.2/MWh on 2026-06-23, against a usual $9.2/MWh. The spike began on 2026-06-22 and its last day in the data is 2026-06-24.</description>
+      <guid isPermaLink="false">Mid-C|2026-06-22|severe</guid>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $40/MWh, 62% above usual</title>
+      <link>https://onedrone1776.github.io/energy-exchange/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $40.0/MWh on 2026-06-23, against a usual $24.6/MWh. The spike began on 2026-06-23 and its last day in the data is 2026-06-23.</description>
+      <guid isPermaLink="false">Palo Verde|2026-06-23|spike</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

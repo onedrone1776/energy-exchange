@@ -1,0 +1,786 @@
+{
+ "generated_at": "2026-12-23T01:11:08Z",
+ "price": {
+  "unit": "US$/MWh",
+  "series": {
+   "PJM West": {
+    "name": "PJM West hub (Virginia, Illinois, Ohio)",
+    "source": "ICE, republished by EIA",
+    "url": "https://www.eia.gov/electricity/wholesale/",
+    "licence": "Republished by EIA with ICE's permission",
+    "basis": "Next-day price for weekday peak hours; published about every two weeks",
+    "zones": [
+     "US-VA",
+     "US-OH",
+     "US-IL"
+    ],
+    "first": "2025-12-29",
+    "last": "2026-12-09"
+   },
+   "Mid-C": {
+    "name": "Mid-Columbia hub (Oregon)",
+    "source": "ICE, republished by EIA",
+    "url": "https://www.eia.gov/electricity/wholesale/",
+    "licence": "Republished by EIA with ICE's permission",
+    "basis": "Next-day price for weekday peak hours; published about every two weeks",
+    "zones": [
+     "US-OR"
+    ],
+    "first": "2025-12-29",
+    "last": "2026-12-09"
+   },
+   "Palo Verde": {
+    "name": "Palo Verde hub (Arizona)",
+    "source": "ICE, republished by EIA",
+    "url": "https://www.eia.gov/electricity/wholesale/",
+    "licence": "Republished by EIA with ICE's permission",
+    "basis": "Next-day price for weekday peak hours; published about every two weeks",
+    "zones": [
+     "US-AZ"
+    ],
+    "first": "2025-12-29",
+    "last": "2026-12-09"
+   },
+   "NP-15": {
+    "name": "NP-15 hub (northern California)",
+    "source": "ICE, republished by EIA",
+    "url": "https://www.eia.gov/electricity/wholesale/",
+    "licence": "Republished by EIA with ICE's permission",
+    "basis": "Next-day price for weekday peak hours; published about every two weeks",
+    "zones": [
+     "US-CA"
+    ],
+    "first": "2025-12-29",
+    "last": "2026-12-09"
+   },
+   "ERCOT North": {
+    "name": "ERCOT North hub (Texas)",
+    "source": "ERCOT",
+    "url": "https://www.ercot.com/mktinfo/prices",
+    "licence": "Free reuse of public data under ERCOT's terms",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "US-TX"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-19"
+   },
+   "Ontario": {
+    "name": "Ontario",
+    "source": "IESO",
+    "url": "https://www.ieso.ca/power-data",
+    "licence": "IESO terms of use",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "CA-ON"
+    ],
+    "first": "2026-09-23",
+    "last": "2026-12-23"
+   },
+   "NL": {
+    "name": "Netherlands",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "NL"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-23"
+   },
+   "DE-LU": {
+    "name": "Germany",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "DE"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-23"
+   },
+   "FR": {
+    "name": "France",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "FR"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-23"
+   },
+   "NO2": {
+    "name": "Norway (NO2, south-west)",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "NO"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-23"
+   },
+   "IT-North": {
+    "name": "Italy (North)",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "IT"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-23"
+   },
+   "Brazil SE": {
+    "name": "Brazil (Southeast)",
+    "source": "ONS",
+    "url": "https://dados.ons.org.br",
+    "licence": "CC BY 4.0",
+    "basis": "Marginal operating cost (CMO), average of all half-hours: the grid operator's cost signal, not a traded price",
+    "zones": [
+     "BR"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-23"
+   }
+  },
+  "zones": {
+   "US-VA": {
+    "series": "PJM West",
+    "every": "day"
+   },
+   "US-OH": {
+    "series": "PJM West",
+    "every": "day"
+   },
+   "US-IL": {
+    "series": "PJM West",
+    "every": "day"
+   },
+   "US-TX": {
+    "series": "ERCOT North",
+    "every": "day"
+   },
+   "US-OR": {
+    "series": "Mid-C",
+    "every": "day"
+   },
+   "US-AZ": {
+    "series": "Palo Verde",
+    "every": "day"
+   },
+   "US-CA": {
+    "series": "NP-15",
+    "every": "day"
+   },
+   "CA-ON": {
+    "series": "Ontario",
+    "every": "day"
+   },
+   "BR": {
+    "series": "Brazil SE",
+    "every": "day"
+   },
+   "NL": {
+    "series": "NL",
+    "every": "day"
+   },
+   "DE": {
+    "series": "DE-LU",
+    "every": "day"
+   },
+   "FR": {
+    "series": "FR",
+    "every": "day"
+   },
+   "NO": {
+    "series": "NO2",
+    "every": "day"
+   },
+   "IT": {
+    "series": "IT-North",
+    "every": "day"
+   }
+  }
+ },
+ "carbon": {
+  "unit": "gCO₂e/kWh",
+  "zones": {
+   "US-VA": {
+    "series": "PJM",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-IL": {
+    "series": "PJM",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-OH": {
+    "series": "PJM",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-TX": {
+    "series": "ERCO",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-OR": {
+    "series": "BPAT",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-AZ": {
+    "series": "AZPS",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-CA": {
+    "series": "CISO",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-GA": {
+    "series": "SOCO",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "IE": {
+    "series": "IE",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "GB": {
+    "series": "GB",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "NL": {
+    "series": "NL",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "DE": {
+    "series": "DE",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "FR": {
+    "series": "FR",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "SE": {
+    "series": "SE",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "NO": {
+    "series": "NO",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "ES": {
+    "series": "ES",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "IT": {
+    "series": "IT",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "CA-ON": {
+    "series": "CA-ON",
+    "every": "day",
+    "source": "IESO",
+    "url": "https://www.ieso.ca/power-data",
+    "licence": "IESO terms of use",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "CA-QC": {
+    "series": "CA-QC",
+    "every": "day",
+    "source": "Hydro-Québec",
+    "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
+    "licence": "CC BY-NC 4.0",
+    "first": "2026-12-21",
+    "last": "2026-12-21"
+   },
+   "MX-QRO": {
+    "series": "MX-QRO",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "BR": {
+    "series": "BR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "CL": {
+    "series": "CL",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CO": {
+    "series": "CO",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "AR": {
+    "series": "AR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "ZA": {
+    "series": "ZA",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "NG": {
+    "series": "NG",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-08"
+   },
+   "KE": {
+    "series": "KE",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "EG": {
+    "series": "EG",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-08"
+   }
+  }
+ },
+ "water": {
+  "unit": "L/kWh",
+  "zones": {
+   "US-VA": {
+    "series": "PJM",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-IL": {
+    "series": "PJM",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-OH": {
+    "series": "PJM",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-TX": {
+    "series": "ERCO",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-OR": {
+    "series": "BPAT",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-AZ": {
+    "series": "AZPS",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-CA": {
+    "series": "CISO",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "US-GA": {
+    "series": "SOCO",
+    "every": "day",
+    "source": "EIA-930",
+    "url": "https://www.eia.gov/electricity/gridmonitor/",
+    "licence": "US public domain",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "IE": {
+    "series": "IE",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "GB": {
+    "series": "GB",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "NL": {
+    "series": "NL",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "DE": {
+    "series": "DE",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "FR": {
+    "series": "FR",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "SE": {
+    "series": "SE",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "NO": {
+    "series": "NO",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "ES": {
+    "series": "ES",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "IT": {
+    "series": "IT",
+    "every": "day",
+    "source": "Energy-Charts (Fraunhofer ISE)",
+    "url": "https://energy-charts.info",
+    "licence": "CC BY 4.0",
+    "first": "2025-01-01",
+    "last": "2026-12-22"
+   },
+   "CA-ON": {
+    "series": "CA-ON",
+    "every": "day",
+    "source": "IESO",
+    "url": "https://www.ieso.ca/power-data",
+    "licence": "IESO terms of use",
+    "first": "2025-01-01",
+    "last": "2026-12-21"
+   },
+   "CA-QC": {
+    "series": "CA-QC",
+    "every": "day",
+    "source": "Hydro-Québec",
+    "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
+    "licence": "CC BY-NC 4.0",
+    "first": "2026-12-21",
+    "last": "2026-12-21"
+   },
+   "MX-QRO": {
+    "series": "MX-QRO",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "BR": {
+    "series": "BR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "CL": {
+    "series": "CL",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CO": {
+    "series": "CO",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "AR": {
+    "series": "AR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "ZA": {
+    "series": "ZA",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "NG": {
+    "series": "NG",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-08"
+   },
+   "KE": {
+    "series": "KE",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "EG": {
+    "series": "EG",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-08"
+   }
+  }
+ },
+ "providers": [
+  {
+   "name": "ICE hub prices (EIA)",
+   "values": 757,
+   "errors": [
+    "2025: ValueError: Excel file format cannot be determined, you must specify an engine manually."
+   ]
+  },
+  {
+   "name": "ERCOT prices",
+   "values": 718,
+   "errors": []
+  },
+  {
+   "name": "Elexon prices",
+   "values": 0,
+   "errors": [
+    "HTTPError: 400 Client Error: Bad Request for url: https://data.elexon.co.uk/bmrs/api/v1/balancing/pricing/market-index?from=2025-10-22&to=2025-10-28&settlementPeriodFrom=1&settlementPeriodTo=50&dataProviders=APXMIDP&format=json"
+   ]
+  },
+  {
+   "name": "IESO prices",
+   "values": 92,
+   "errors": []
+  },
+  {
+   "name": "ONS prices",
+   "values": 716,
+   "errors": []
+  },
+  {
+   "name": "Energy-Charts prices",
+   "values": 3609,
+   "errors": [
+    "IE(SEM): licence does not allow public use, left out",
+    "SE1: licence does not allow public use, left out",
+    "ES: licence does not allow public use, left out"
+   ]
+  },
+  {
+   "name": "EIA-930 daily mix",
+   "values": 4312,
+   "errors": []
+  },
+  {
+   "name": "IESO and Hydro-Quebec mix",
+   "values": 721,
+   "errors": []
+  },
+  {
+   "name": "Energy-Charts mix",
+   "values": 5748,
+   "errors": []
+  },
+  {
+   "name": "Ember monthly",
+   "values": 194,
+   "errors": []
+  }
+ ]
+}

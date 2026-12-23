@@ -1,0 +1,1743 @@
+{
+ "generated_at": "2026-12-23T01:11:08Z",
+ "rule": {
+  "spike_times_usual": 1.5,
+  "severe_times_usual": 2.0,
+  "min_rise_usd_mwh": 15,
+  "usual_window_days": 30
+ },
+ "alerts": [
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-12-15",
+   "end": "2026-12-16",
+   "days": 2,
+   "peak_usd_mwh": 45.8,
+   "peak_day": "2026-12-16",
+   "usual_usd_mwh": 2.1,
+   "above_pct": null,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-12-03",
+   "end": "2026-12-07",
+   "days": 3,
+   "peak_usd_mwh": 576.2,
+   "peak_day": "2026-12-03",
+   "usual_usd_mwh": 238.9,
+   "above_pct": 141,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-12-03",
+   "end": "2026-12-04",
+   "days": 2,
+   "peak_usd_mwh": 604.2,
+   "peak_day": "2026-12-03",
+   "usual_usd_mwh": 260.6,
+   "above_pct": 132,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-12-03",
+   "end": "2026-12-04",
+   "days": 2,
+   "peak_usd_mwh": 428.3,
+   "peak_day": "2026-12-04",
+   "usual_usd_mwh": 262.5,
+   "above_pct": 63,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NO2",
+   "name": "Norway (NO2, south-west)",
+   "zones": [
+    "NO"
+   ],
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "days": 1,
+   "peak_usd_mwh": 410.5,
+   "peak_day": "2026-12-04",
+   "usual_usd_mwh": 230.3,
+   "above_pct": 78,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-11-14",
+   "end": "2026-11-19",
+   "days": 4,
+   "peak_usd_mwh": 66.4,
+   "peak_day": "2026-11-17",
+   "usual_usd_mwh": 2.8,
+   "above_pct": null,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-11-17",
+   "end": "2026-11-18",
+   "days": 2,
+   "peak_usd_mwh": 114.0,
+   "peak_day": "2026-11-18",
+   "usual_usd_mwh": 68.5,
+   "above_pct": 66,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-11-16",
+   "end": "2026-11-16",
+   "days": 1,
+   "peak_usd_mwh": 53.5,
+   "peak_day": "2026-11-16",
+   "usual_usd_mwh": 30.9,
+   "above_pct": 73,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-11-13",
+   "end": "2026-11-13",
+   "days": 1,
+   "peak_usd_mwh": 153.5,
+   "peak_day": "2026-11-13",
+   "usual_usd_mwh": 68.3,
+   "above_pct": 125,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "NO2",
+   "name": "Norway (NO2, south-west)",
+   "zones": [
+    "NO"
+   ],
+   "start": "2026-11-10",
+   "end": "2026-11-11",
+   "days": 2,
+   "peak_usd_mwh": 298.7,
+   "peak_day": "2026-11-10",
+   "usual_usd_mwh": 189.5,
+   "above_pct": 58,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-11-09",
+   "end": "2026-11-10",
+   "days": 2,
+   "peak_usd_mwh": 394.2,
+   "peak_day": "2026-11-10",
+   "usual_usd_mwh": 235.5,
+   "above_pct": 67,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-11-09",
+   "end": "2026-11-10",
+   "days": 2,
+   "peak_usd_mwh": 383.3,
+   "peak_day": "2026-11-09",
+   "usual_usd_mwh": 223.8,
+   "above_pct": 71,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-11-09",
+   "end": "2026-11-09",
+   "days": 1,
+   "peak_usd_mwh": 374.0,
+   "peak_day": "2026-11-09",
+   "usual_usd_mwh": 228.6,
+   "above_pct": 64,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-11-07",
+   "end": "2026-11-07",
+   "days": 1,
+   "peak_usd_mwh": 44.9,
+   "peak_day": "2026-11-07",
+   "usual_usd_mwh": 29.5,
+   "above_pct": 52,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-11-05",
+   "end": "2026-11-05",
+   "days": 1,
+   "peak_usd_mwh": 22.6,
+   "peak_day": "2026-11-05",
+   "usual_usd_mwh": 2.6,
+   "above_pct": null,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-11-03",
+   "end": "2026-11-03",
+   "days": 1,
+   "peak_usd_mwh": 50.8,
+   "peak_day": "2026-11-03",
+   "usual_usd_mwh": 30.3,
+   "above_pct": 68,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-10-29",
+   "end": "2026-11-02",
+   "days": 3,
+   "peak_usd_mwh": 350.4,
+   "peak_day": "2026-10-29",
+   "usual_usd_mwh": 189.1,
+   "above_pct": 85,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-10-29",
+   "end": "2026-10-30",
+   "days": 2,
+   "peak_usd_mwh": 346.7,
+   "peak_day": "2026-10-29",
+   "usual_usd_mwh": 188.8,
+   "above_pct": 84,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-10-29",
+   "end": "2026-10-29",
+   "days": 1,
+   "peak_usd_mwh": 296.9,
+   "peak_day": "2026-10-29",
+   "usual_usd_mwh": 189.5,
+   "above_pct": 57,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-10-26",
+   "end": "2026-10-26",
+   "days": 1,
+   "peak_usd_mwh": 103.4,
+   "peak_day": "2026-10-26",
+   "usual_usd_mwh": 58.9,
+   "above_pct": 76,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-10-15",
+   "end": "2026-10-16",
+   "days": 2,
+   "peak_usd_mwh": 65.8,
+   "peak_day": "2026-10-15",
+   "usual_usd_mwh": 8.7,
+   "above_pct": 658,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-10-12",
+   "end": "2026-10-14",
+   "days": 3,
+   "peak_usd_mwh": 265.4,
+   "peak_day": "2026-10-14",
+   "usual_usd_mwh": 75.0,
+   "above_pct": 254,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-10-05",
+   "end": "2026-10-08",
+   "days": 4,
+   "peak_usd_mwh": 78.8,
+   "peak_day": "2026-10-06",
+   "usual_usd_mwh": 39.4,
+   "above_pct": 100,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-09-30",
+   "end": "2026-10-02",
+   "days": 2,
+   "peak_usd_mwh": 152.3,
+   "peak_day": "2026-10-02",
+   "usual_usd_mwh": 69.4,
+   "above_pct": 120,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-09-30",
+   "end": "2026-09-30",
+   "days": 1,
+   "peak_usd_mwh": 37.5,
+   "peak_day": "2026-09-30",
+   "usual_usd_mwh": 13.8,
+   "above_pct": 171,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-09-22",
+   "end": "2026-09-22",
+   "days": 1,
+   "peak_usd_mwh": 259.3,
+   "peak_day": "2026-09-22",
+   "usual_usd_mwh": 164.5,
+   "above_pct": 58,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-09-22",
+   "end": "2026-09-22",
+   "days": 1,
+   "peak_usd_mwh": 256.7,
+   "peak_day": "2026-09-22",
+   "usual_usd_mwh": 166.6,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-09-21",
+   "end": "2026-09-21",
+   "days": 1,
+   "peak_usd_mwh": 55.2,
+   "peak_day": "2026-09-21",
+   "usual_usd_mwh": 36.5,
+   "above_pct": 51,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-09-16",
+   "end": "2026-09-18",
+   "days": 2,
+   "peak_usd_mwh": 174.0,
+   "peak_day": "2026-09-18",
+   "usual_usd_mwh": 64.2,
+   "above_pct": 171,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-09-14",
+   "end": "2026-09-14",
+   "days": 1,
+   "peak_usd_mwh": 296.3,
+   "peak_day": "2026-09-14",
+   "usual_usd_mwh": 166.7,
+   "above_pct": 78,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-09-14",
+   "end": "2026-09-14",
+   "days": 1,
+   "peak_usd_mwh": 265.0,
+   "peak_day": "2026-09-14",
+   "usual_usd_mwh": 166.6,
+   "above_pct": 59,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-09-14",
+   "end": "2026-09-14",
+   "days": 1,
+   "peak_usd_mwh": 249.9,
+   "peak_day": "2026-09-14",
+   "usual_usd_mwh": 163.9,
+   "above_pct": 52,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-09-09",
+   "end": "2026-09-09",
+   "days": 1,
+   "peak_usd_mwh": 100.3,
+   "peak_day": "2026-09-09",
+   "usual_usd_mwh": 59.9,
+   "above_pct": 67,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-08-31",
+   "end": "2026-09-04",
+   "days": 4,
+   "peak_usd_mwh": 140.2,
+   "peak_day": "2026-09-01",
+   "usual_usd_mwh": 65.5,
+   "above_pct": 114,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-08-31",
+   "end": "2026-09-02",
+   "days": 3,
+   "peak_usd_mwh": 108.6,
+   "peak_day": "2026-08-31",
+   "usual_usd_mwh": 22.9,
+   "above_pct": 373,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-08-27",
+   "end": "2026-08-27",
+   "days": 1,
+   "peak_usd_mwh": 100.2,
+   "peak_day": "2026-08-27",
+   "usual_usd_mwh": 66.0,
+   "above_pct": 52,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-08-26",
+   "end": "2026-08-27",
+   "days": 2,
+   "peak_usd_mwh": 55.9,
+   "peak_day": "2026-08-26",
+   "usual_usd_mwh": 30.2,
+   "above_pct": 85,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-08-17",
+   "end": "2026-08-21",
+   "days": 3,
+   "peak_usd_mwh": 48.1,
+   "peak_day": "2026-08-20",
+   "usual_usd_mwh": 28.6,
+   "above_pct": 68,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-08-17",
+   "end": "2026-08-19",
+   "days": 2,
+   "peak_usd_mwh": 205.6,
+   "peak_day": "2026-08-17",
+   "usual_usd_mwh": 120.9,
+   "above_pct": 70,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-08-17",
+   "end": "2026-08-17",
+   "days": 1,
+   "peak_usd_mwh": 204.9,
+   "peak_day": "2026-08-17",
+   "usual_usd_mwh": 134.1,
+   "above_pct": 53,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-08-17",
+   "end": "2026-08-17",
+   "days": 1,
+   "peak_usd_mwh": 204.9,
+   "peak_day": "2026-08-17",
+   "usual_usd_mwh": 133.4,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-08-07",
+   "end": "2026-08-10",
+   "days": 2,
+   "peak_usd_mwh": 133.9,
+   "peak_day": "2026-08-07",
+   "usual_usd_mwh": 70.0,
+   "above_pct": 91,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-08-04",
+   "end": "2026-08-05",
+   "days": 2,
+   "peak_usd_mwh": 130.9,
+   "peak_day": "2026-08-04",
+   "usual_usd_mwh": 58.7,
+   "above_pct": 123,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-07-20",
+   "end": "2026-07-29",
+   "days": 6,
+   "peak_usd_mwh": 97.8,
+   "peak_day": "2026-07-21",
+   "usual_usd_mwh": 31.5,
+   "above_pct": 210,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-07-21",
+   "end": "2026-07-29",
+   "days": 6,
+   "peak_usd_mwh": 76.2,
+   "peak_day": "2026-07-27",
+   "usual_usd_mwh": 39.8,
+   "above_pct": 91,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-07-21",
+   "end": "2026-07-22",
+   "days": 2,
+   "peak_usd_mwh": 65.8,
+   "peak_day": "2026-07-22",
+   "usual_usd_mwh": 27.4,
+   "above_pct": 140,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-07-14",
+   "end": "2026-07-16",
+   "days": 3,
+   "peak_usd_mwh": 420.0,
+   "peak_day": "2026-07-15",
+   "usual_usd_mwh": 75.9,
+   "above_pct": 453,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-07-16",
+   "end": "2026-07-16",
+   "days": 1,
+   "peak_usd_mwh": 175.1,
+   "peak_day": "2026-07-16",
+   "usual_usd_mwh": 109.2,
+   "above_pct": 60,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-07-06",
+   "end": "2026-07-16",
+   "days": 8,
+   "peak_usd_mwh": 71.1,
+   "peak_day": "2026-07-15",
+   "usual_usd_mwh": 27.6,
+   "above_pct": 158,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-07-13",
+   "end": "2026-07-15",
+   "days": 3,
+   "peak_usd_mwh": 63.9,
+   "peak_day": "2026-07-15",
+   "usual_usd_mwh": 34.5,
+   "above_pct": 85,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-07-10",
+   "end": "2026-07-10",
+   "days": 1,
+   "peak_usd_mwh": 112.5,
+   "peak_day": "2026-07-10",
+   "usual_usd_mwh": 72.4,
+   "above_pct": 55,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-06-29",
+   "end": "2026-07-03",
+   "days": 5,
+   "peak_usd_mwh": 574.0,
+   "peak_day": "2026-07-02",
+   "usual_usd_mwh": 57.0,
+   "above_pct": 907,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-06-30",
+   "end": "2026-06-30",
+   "days": 1,
+   "peak_usd_mwh": 228.3,
+   "peak_day": "2026-06-30",
+   "usual_usd_mwh": 121.6,
+   "above_pct": 88,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-06-30",
+   "end": "2026-06-30",
+   "days": 1,
+   "peak_usd_mwh": 213.4,
+   "peak_day": "2026-06-30",
+   "usual_usd_mwh": 121.6,
+   "above_pct": 75,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-06-15",
+   "end": "2026-06-30",
+   "days": 14,
+   "peak_usd_mwh": 179.0,
+   "peak_day": "2026-06-24",
+   "usual_usd_mwh": 51.8,
+   "above_pct": 245,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-06-23",
+   "end": "2026-06-24",
+   "days": 2,
+   "peak_usd_mwh": 258.5,
+   "peak_day": "2026-06-24",
+   "usual_usd_mwh": 109.8,
+   "above_pct": 136,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-06-23",
+   "end": "2026-06-24",
+   "days": 2,
+   "peak_usd_mwh": 235.7,
+   "peak_day": "2026-06-24",
+   "usual_usd_mwh": 115.3,
+   "above_pct": 104,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "NO2",
+   "name": "Norway (NO2, south-west)",
+   "zones": [
+    "NO"
+   ],
+   "start": "2026-06-24",
+   "end": "2026-06-24",
+   "days": 1,
+   "peak_usd_mwh": 161.9,
+   "peak_day": "2026-06-24",
+   "usual_usd_mwh": 104.8,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-06-22",
+   "end": "2026-06-24",
+   "days": 3,
+   "peak_usd_mwh": 31.2,
+   "peak_day": "2026-06-23",
+   "usual_usd_mwh": 9.2,
+   "above_pct": 238,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-06-23",
+   "end": "2026-06-23",
+   "days": 1,
+   "peak_usd_mwh": 40.0,
+   "peak_day": "2026-06-23",
+   "usual_usd_mwh": 24.6,
+   "above_pct": 62,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-06-18",
+   "end": "2026-06-18",
+   "days": 1,
+   "peak_usd_mwh": 120.5,
+   "peak_day": "2026-06-18",
+   "usual_usd_mwh": 56.3,
+   "above_pct": 114,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-06-15",
+   "end": "2026-06-15",
+   "days": 1,
+   "peak_usd_mwh": 33.7,
+   "peak_day": "2026-06-15",
+   "usual_usd_mwh": 8.1,
+   "above_pct": 317,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-06-10",
+   "end": "2026-06-12",
+   "days": 2,
+   "peak_usd_mwh": 166.8,
+   "peak_day": "2026-06-12",
+   "usual_usd_mwh": 57.0,
+   "above_pct": 193,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-06-05",
+   "end": "2026-06-05",
+   "days": 1,
+   "peak_usd_mwh": 76.9,
+   "peak_day": "2026-06-05",
+   "usual_usd_mwh": 43.7,
+   "above_pct": 76,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-06-01",
+   "end": "2026-06-01",
+   "days": 1,
+   "peak_usd_mwh": 176.9,
+   "peak_day": "2026-06-01",
+   "usual_usd_mwh": 116.8,
+   "above_pct": 51,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-05-26",
+   "end": "2026-05-29",
+   "days": 4,
+   "peak_usd_mwh": 98.8,
+   "peak_day": "2026-05-29",
+   "usual_usd_mwh": 52.9,
+   "above_pct": 87,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-05-12",
+   "end": "2026-05-22",
+   "days": 8,
+   "peak_usd_mwh": 92.4,
+   "peak_day": "2026-05-18",
+   "usual_usd_mwh": 32.3,
+   "above_pct": 186,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-05-21",
+   "end": "2026-05-21",
+   "days": 1,
+   "peak_usd_mwh": 32.6,
+   "peak_day": "2026-05-21",
+   "usual_usd_mwh": 9.6,
+   "above_pct": 239,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-05-18",
+   "end": "2026-05-20",
+   "days": 3,
+   "peak_usd_mwh": 228.8,
+   "peak_day": "2026-05-19",
+   "usual_usd_mwh": 59.2,
+   "above_pct": 287,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-05-18",
+   "end": "2026-05-19",
+   "days": 2,
+   "peak_usd_mwh": 161.8,
+   "peak_day": "2026-05-18",
+   "usual_usd_mwh": 96.8,
+   "above_pct": 67,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-05-18",
+   "end": "2026-05-18",
+   "days": 1,
+   "peak_usd_mwh": 158.5,
+   "peak_day": "2026-05-18",
+   "usual_usd_mwh": 95.9,
+   "above_pct": 65,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-05-11",
+   "end": "2026-05-12",
+   "days": 2,
+   "peak_usd_mwh": 44.5,
+   "peak_day": "2026-05-11",
+   "usual_usd_mwh": 13.0,
+   "above_pct": 242,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-05-11",
+   "end": "2026-05-12",
+   "days": 2,
+   "peak_usd_mwh": 37.1,
+   "peak_day": "2026-05-12",
+   "usual_usd_mwh": 10.7,
+   "above_pct": 248,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-05-04",
+   "end": "2026-05-07",
+   "days": 4,
+   "peak_usd_mwh": 160.1,
+   "peak_day": "2026-05-07",
+   "usual_usd_mwh": 96.3,
+   "above_pct": 66,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-05-04",
+   "end": "2026-05-07",
+   "days": 4,
+   "peak_usd_mwh": 153.6,
+   "peak_day": "2026-05-07",
+   "usual_usd_mwh": 97.3,
+   "above_pct": 58,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-05-04",
+   "end": "2026-05-07",
+   "days": 4,
+   "peak_usd_mwh": 133.4,
+   "peak_day": "2026-05-06",
+   "usual_usd_mwh": 33.9,
+   "above_pct": 294,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-05-05",
+   "end": "2026-05-05",
+   "days": 1,
+   "peak_usd_mwh": 25.4,
+   "peak_day": "2026-05-05",
+   "usual_usd_mwh": 9.8,
+   "above_pct": 158,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-04-24",
+   "end": "2026-04-28",
+   "days": 3,
+   "peak_usd_mwh": 108.9,
+   "peak_day": "2026-04-27",
+   "usual_usd_mwh": 26.8,
+   "above_pct": 307,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-04-14",
+   "end": "2026-04-15",
+   "days": 2,
+   "peak_usd_mwh": 120.1,
+   "peak_day": "2026-04-15",
+   "usual_usd_mwh": 56.8,
+   "above_pct": 111,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-04-14",
+   "end": "2026-04-14",
+   "days": 1,
+   "peak_usd_mwh": 162.8,
+   "peak_day": "2026-04-14",
+   "usual_usd_mwh": 102.0,
+   "above_pct": 60,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-04-14",
+   "end": "2026-04-14",
+   "days": 1,
+   "peak_usd_mwh": 156.2,
+   "peak_day": "2026-04-14",
+   "usual_usd_mwh": 103.2,
+   "above_pct": 51,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-04-13",
+   "end": "2026-04-14",
+   "days": 2,
+   "peak_usd_mwh": 137.4,
+   "peak_day": "2026-04-13",
+   "usual_usd_mwh": 59.8,
+   "above_pct": 130,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-03-31",
+   "end": "2026-04-02",
+   "days": 3,
+   "peak_usd_mwh": 156.3,
+   "peak_day": "2026-04-01",
+   "usual_usd_mwh": 71.9,
+   "above_pct": 117,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-03-27",
+   "end": "2026-03-27",
+   "days": 1,
+   "peak_usd_mwh": 132.4,
+   "peak_day": "2026-03-27",
+   "usual_usd_mwh": 63.3,
+   "above_pct": 109,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-03-16",
+   "end": "2026-03-24",
+   "days": 6,
+   "peak_usd_mwh": 38.6,
+   "peak_day": "2026-03-18",
+   "usual_usd_mwh": 12.8,
+   "above_pct": 203,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-03-23",
+   "end": "2026-03-23",
+   "days": 1,
+   "peak_usd_mwh": 100.1,
+   "peak_day": "2026-03-23",
+   "usual_usd_mwh": 53.2,
+   "above_pct": 88,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-03-23",
+   "end": "2026-03-23",
+   "days": 1,
+   "peak_usd_mwh": 37.5,
+   "peak_day": "2026-03-23",
+   "usual_usd_mwh": 20.4,
+   "above_pct": 84,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-03-20",
+   "end": "2026-03-20",
+   "days": 1,
+   "peak_usd_mwh": 165.3,
+   "peak_day": "2026-03-20",
+   "usual_usd_mwh": 109.8,
+   "above_pct": 51,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-03-16",
+   "end": "2026-03-18",
+   "days": 3,
+   "peak_usd_mwh": 100.3,
+   "peak_day": "2026-03-18",
+   "usual_usd_mwh": 47.2,
+   "above_pct": 112,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-03-18",
+   "end": "2026-03-18",
+   "days": 1,
+   "peak_usd_mwh": 94.1,
+   "peak_day": "2026-03-18",
+   "usual_usd_mwh": 61.9,
+   "above_pct": 52,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-03-03",
+   "end": "2026-03-17",
+   "days": 14,
+   "peak_usd_mwh": 145.5,
+   "peak_day": "2026-03-10",
+   "usual_usd_mwh": 38.8,
+   "above_pct": 275,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-03-16",
+   "end": "2026-03-16",
+   "days": 1,
+   "peak_usd_mwh": 39.7,
+   "peak_day": "2026-03-16",
+   "usual_usd_mwh": 18.9,
+   "above_pct": 110,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-02-09",
+   "end": "2026-02-09",
+   "days": 1,
+   "peak_usd_mwh": 219.0,
+   "peak_day": "2026-02-09",
+   "usual_usd_mwh": 97.9,
+   "above_pct": 124,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-02-03",
+   "end": "2026-02-04",
+   "days": 2,
+   "peak_usd_mwh": 145.0,
+   "peak_day": "2026-02-04",
+   "usual_usd_mwh": 55.5,
+   "above_pct": 161,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "PJM West",
+   "name": "PJM West hub (Virginia, Illinois, Ohio)",
+   "zones": [
+    "US-VA",
+    "US-OH",
+    "US-IL"
+   ],
+   "start": "2026-01-23",
+   "end": "2026-02-03",
+   "days": 8,
+   "peak_usd_mwh": 1014.4,
+   "peak_day": "2026-01-27",
+   "usual_usd_mwh": 57.1,
+   "above_pct": 1676,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "ERCOT North",
+   "name": "ERCOT North hub (Texas)",
+   "zones": [
+    "US-TX"
+   ],
+   "start": "2026-01-23",
+   "end": "2026-01-31",
+   "days": 9,
+   "peak_usd_mwh": 694.0,
+   "peak_day": "2026-01-26",
+   "usual_usd_mwh": 24.7,
+   "above_pct": 2714,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Brazil SE",
+   "name": "Brazil (Southeast)",
+   "zones": [
+    "BR"
+   ],
+   "start": "2026-01-12",
+   "end": "2026-01-29",
+   "days": 14,
+   "peak_usd_mwh": 72.3,
+   "peak_day": "2026-01-28",
+   "usual_usd_mwh": 39.0,
+   "above_pct": 85,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Palo Verde",
+   "name": "Palo Verde hub (Arizona)",
+   "zones": [
+    "US-AZ"
+   ],
+   "start": "2026-01-23",
+   "end": "2026-01-28",
+   "days": 4,
+   "peak_usd_mwh": 83.7,
+   "peak_day": "2026-01-26",
+   "usual_usd_mwh": 24.2,
+   "above_pct": 246,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Mid-C",
+   "name": "Mid-Columbia hub (Oregon)",
+   "zones": [
+    "US-OR"
+   ],
+   "start": "2026-01-23",
+   "end": "2026-01-28",
+   "days": 4,
+   "peak_usd_mwh": 58.7,
+   "peak_day": "2026-01-26",
+   "usual_usd_mwh": 20.7,
+   "above_pct": 184,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-01-20",
+   "end": "2026-01-20",
+   "days": 1,
+   "peak_usd_mwh": 183.2,
+   "peak_day": "2026-01-20",
+   "usual_usd_mwh": 111.3,
+   "above_pct": 65,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-01-19",
+   "end": "2026-01-19",
+   "days": 1,
+   "peak_usd_mwh": 156.3,
+   "peak_day": "2026-01-19",
+   "usual_usd_mwh": 102.6,
+   "above_pct": 52,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NO2",
+   "name": "Norway (NO2, south-west)",
+   "zones": [
+    "NO"
+   ],
+   "start": "2026-01-19",
+   "end": "2026-01-19",
+   "days": 1,
+   "peak_usd_mwh": 154.8,
+   "peak_day": "2026-01-19",
+   "usual_usd_mwh": 100.6,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "DE-LU",
+   "name": "Germany",
+   "zones": [
+    "DE"
+   ],
+   "start": "2026-01-05",
+   "end": "2026-01-08",
+   "days": 2,
+   "peak_usd_mwh": 179.9,
+   "peak_day": "2026-01-08",
+   "usual_usd_mwh": 106.9,
+   "above_pct": 68,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "NO2",
+   "name": "Norway (NO2, south-west)",
+   "zones": [
+    "NO"
+   ],
+   "start": "2026-01-05",
+   "end": "2026-01-08",
+   "days": 3,
+   "peak_usd_mwh": 177.1,
+   "peak_day": "2026-01-08",
+   "usual_usd_mwh": 81.8,
+   "above_pct": 117,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "NL",
+   "name": "Netherlands",
+   "zones": [
+    "NL"
+   ],
+   "start": "2026-01-05",
+   "end": "2026-01-08",
+   "days": 2,
+   "peak_usd_mwh": 174.9,
+   "peak_day": "2026-01-08",
+   "usual_usd_mwh": 103.3,
+   "above_pct": 69,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "FR",
+   "name": "France",
+   "zones": [
+    "FR"
+   ],
+   "start": "2026-01-05",
+   "end": "2026-01-06",
+   "days": 2,
+   "peak_usd_mwh": 149.5,
+   "peak_day": "2026-01-05",
+   "usual_usd_mwh": 86.2,
+   "above_pct": 73,
+   "level": "spike",
+   "active": false
+  }
+ ]
+}
