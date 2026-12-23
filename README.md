@@ -37,7 +37,7 @@ The portal map uses an Esri basemap through the [ArcGIS Maps SDK for JavaScript]
 To switch on the Esri map:
 
 1. Create a free [ArcGIS Location Platform](https://location.arcgis.com/sign-up/) account (the free tier includes 2 million basemap tiles a month).
-2. In the developer dashboard, create an API key with the **Basemap styles service** privilege only, and set its allowed referrer to `https://onedrone1776.github.io`.
+2. In the developer dashboard, create an API key with the **Basemap styles service** privilege only, and set its allowed referrer to `https://internationalenergyexchange.com` (add `https://www.internationalenergyexchange.com` too if that address is in use).
 3. Add it here as the repository secret `ARCGIS_API_KEY`, then run the **Deploy site to GitHub Pages** workflow.
 
 The key ends up in the published page, as with any browser map key, which is why the referrer limit matters.
@@ -115,7 +115,7 @@ Business tariffs, water and alternative energy prices stay sample values in this
 
 ## Trends licences
 
-ICE hub prices are republished by EIA with ICE's permission, IESO data is under IESO's website terms, and Hydro-Québec data is CC BY-NC 4.0. Review these three before any commercial use. ERCOT, Elexon (BMRS licence), Energy-Charts, Ember and ONS (CC BY 4.0) and EIA-930 (public domain) allow reuse with credit. If the site moves to its own domain, change `SITE_URL` in `pipeline/config.py`, which sets the links in the alert feed.
+ICE hub prices are republished by EIA with ICE's permission, IESO data is under IESO's website terms, and Hydro-Québec data is CC BY-NC 4.0. Review these three before any commercial use. ERCOT, Elexon (BMRS licence), Energy-Charts, Ember and ONS (CC BY 4.0) and EIA-930 (public domain) allow reuse with credit. If the site address changes, update `SITE_URL` in `pipeline/config.py`, which sets the links in the alert feed.
 
 ## World registry licences
 
