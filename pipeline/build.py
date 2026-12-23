@@ -54,7 +54,7 @@ def merge(baseline_rows, current_rows, updates, now=None):
         prev = current.get(base["zone"], {})
         for f in TRACKED:
             derived = str(prev.get(f"{f}_source", "")).startswith(DERIVED_PREFIX)
-            if prev.get(f"{f}_label") and prev.get(f"{f}_label") != "sample" and not derived:
+            if prev.get(f) and prev.get(f"{f}_label") and prev.get(f"{f}_label") != "sample" and not derived:
                 # keep the last good refreshed value until a newer one arrives
                 row[f] = prev[f]
                 for m in META:

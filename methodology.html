@@ -13,6 +13,7 @@
       <nav class="nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="portal.html">Portal</a>
+        <a href="trends.html">Trends</a>
         <a href="methodology.html" aria-current="page">Methodology</a>
         <a href="registry.html">Registry</a>
         <a href="data.html">Data</a>
@@ -48,6 +49,16 @@
       <li>CO₂ = energy use × the zone's average carbon intensity.</li>
       <li>Carbon intensity is on a lifecycle basis everywhere, in gCO₂e/kWh. US, Canadian and European zones apply the lifecycle factors Ember uses (IPCC AR5, 2014) to the live generation mix: coal 820, gas 490, oil and other fossil 700, biomass 230, solar 48, geothermal 38, hydro 24, nuclear 12, wind 11. Storage discharge is left out. Other zones use Ember's reported intensity, worked out the same way (<a href="https://files.ember-energy.org/public-downloads/ember_subnational_data_methodology.pdf">Ember methodology</a>). The alternatives use the same factors (solar plus battery 55 to allow for storage losses).</li>
       <li>Water stress (0 to 5) uses the <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a> baseline water stress scale. Each site's score is looked up from Aqueduct's baseline annual data for the sub-basin it sits in; a site not yet looked up uses its zone's sample score.</li>
+    </ul>
+
+    <h2 id="trends">Trends and price alerts</h2>
+    <ul>
+      <li>Prices on the <a href="trends.html">trends page</a> are daily averages, converted to US dollars at the European Central Bank rate for that day. What the price covers differs by market and is stated under the chart. Four US hub prices are for weekday peak hours only and are published about every two weeks, so their alerts arrive late.</li>
+      <li>The usual price is the median of the 30 days before, with at least 15 days of data. A price spike is a day at least 50% and US$15 per MWh above it. A spike is severe at twice the usual price. Spike days no more than three days apart count as one spike.</li>
+      <li>Daily carbon intensity applies the lifecycle factors above to each day's generation mix. Zones without a daily feed use Ember's monthly figures.</li>
+      <li>Water per kWh is an estimate: no grid publishes live water use. It applies median water consumption by fuel from <a href="https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802">Macknick and others (2012)</a> to the generation mix, in litres per kWh: coal 2.60, nuclear 2.54, biomass 2.09, oil 3.13, gas 0.78, geothermal 0.06, solar and wind close to 0. It takes thermal plants as having cooling towers, which overstates coastal plants.</li>
+      <li>Evaporation from hydropower reservoirs is left out, because reservoirs serve other uses too and their losses vary widely. Grids with a lot of hydropower therefore show low water use here.</li>
+      <li>The site estimates in the portal still use the sample water values per zone, so they can differ from the trends page.</li>
     </ul>
 
     <h2>Alternative energy score</h2>
