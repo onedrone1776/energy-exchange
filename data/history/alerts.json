@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:11:08Z",
+ "generated_at": "2026-12-23T01:47:46Z",
  "rule": {
   "spike_times_usual": 1.5,
   "severe_times_usual": 2.0,
@@ -66,7 +66,7 @@
    "days": 2,
    "peak_usd_mwh": 428.3,
    "peak_day": "2026-12-04",
-   "usual_usd_mwh": 262.5,
+   "usual_usd_mwh": 262.6,
    "above_pct": 63,
    "level": "spike",
    "active": false
@@ -166,7 +166,7 @@
    "days": 2,
    "peak_usd_mwh": 298.7,
    "peak_day": "2026-11-10",
-   "usual_usd_mwh": 189.5,
+   "usual_usd_mwh": 189.4,
    "above_pct": 58,
    "level": "spike",
    "active": false
@@ -182,7 +182,7 @@
    "days": 2,
    "peak_usd_mwh": 394.2,
    "peak_day": "2026-11-10",
-   "usual_usd_mwh": 235.5,
+   "usual_usd_mwh": 235.6,
    "above_pct": 67,
    "level": "spike",
    "active": false
@@ -216,6 +216,22 @@
    "peak_day": "2026-11-09",
    "usual_usd_mwh": 228.6,
    "above_pct": 64,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "GB",
+   "name": "Great Britain",
+   "zones": [
+    "GB"
+   ],
+   "start": "2026-11-09",
+   "end": "2026-11-09",
+   "days": 1,
+   "peak_usd_mwh": 365.2,
+   "peak_day": "2026-11-09",
+   "usual_usd_mwh": 235.8,
+   "above_pct": 55,
    "level": "spike",
    "active": false
   },
@@ -278,7 +294,7 @@
    "days": 3,
    "peak_usd_mwh": 350.4,
    "peak_day": "2026-10-29",
-   "usual_usd_mwh": 189.1,
+   "usual_usd_mwh": 189.2,
    "above_pct": 85,
    "level": "spike",
    "active": false
@@ -343,7 +359,7 @@
    "peak_usd_mwh": 65.8,
    "peak_day": "2026-10-15",
    "usual_usd_mwh": 8.7,
-   "above_pct": 658,
+   "above_pct": 656,
    "level": "severe",
    "active": false
   },
@@ -411,7 +427,7 @@
    "peak_usd_mwh": 37.5,
    "peak_day": "2026-09-30",
    "usual_usd_mwh": 13.8,
-   "above_pct": 171,
+   "above_pct": 172,
    "level": "severe",
    "active": false
   },
@@ -426,7 +442,7 @@
    "days": 1,
    "peak_usd_mwh": 259.3,
    "peak_day": "2026-09-22",
-   "usual_usd_mwh": 164.5,
+   "usual_usd_mwh": 164.4,
    "above_pct": 58,
    "level": "spike",
    "active": false
@@ -492,7 +508,7 @@
    "days": 1,
    "peak_usd_mwh": 296.3,
    "peak_day": "2026-09-14",
-   "usual_usd_mwh": 166.7,
+   "usual_usd_mwh": 166.8,
    "above_pct": 78,
    "level": "spike",
    "active": false
@@ -575,7 +591,7 @@
    "peak_usd_mwh": 108.6,
    "peak_day": "2026-08-31",
    "usual_usd_mwh": 22.9,
-   "above_pct": 373,
+   "above_pct": 374,
    "level": "severe",
    "active": false
   },
@@ -870,7 +886,7 @@
    "days": 1,
    "peak_usd_mwh": 228.3,
    "peak_day": "2026-06-30",
-   "usual_usd_mwh": 121.6,
+   "usual_usd_mwh": 121.5,
    "above_pct": 88,
    "level": "spike",
    "active": false
@@ -886,7 +902,7 @@
    "days": 1,
    "peak_usd_mwh": 213.4,
    "peak_day": "2026-06-30",
-   "usual_usd_mwh": 121.6,
+   "usual_usd_mwh": 121.7,
    "above_pct": 75,
    "level": "spike",
    "active": false
@@ -903,7 +919,7 @@
    "peak_usd_mwh": 179.0,
    "peak_day": "2026-06-24",
    "usual_usd_mwh": 51.8,
-   "above_pct": 245,
+   "above_pct": 246,
    "level": "severe",
    "active": false
   },
@@ -919,7 +935,7 @@
    "peak_usd_mwh": 258.5,
    "peak_day": "2026-06-24",
    "usual_usd_mwh": 109.8,
-   "above_pct": 136,
+   "above_pct": 135,
    "level": "severe",
    "active": false
   },
@@ -969,6 +985,22 @@
    "usual_usd_mwh": 9.2,
    "above_pct": 238,
    "level": "severe",
+   "active": false
+  },
+  {
+   "series": "GB",
+   "name": "Great Britain",
+   "zones": [
+    "GB"
+   ],
+   "start": "2026-06-23",
+   "end": "2026-06-23",
+   "days": 1,
+   "peak_usd_mwh": 233.5,
+   "peak_day": "2026-06-23",
+   "usual_usd_mwh": 138.1,
+   "above_pct": 69,
+   "level": "spike",
    "active": false
   },
   {
@@ -1100,7 +1132,7 @@
    "days": 8,
    "peak_usd_mwh": 92.4,
    "peak_day": "2026-05-18",
-   "usual_usd_mwh": 32.3,
+   "usual_usd_mwh": 32.4,
    "above_pct": 186,
    "level": "severe",
    "active": false
@@ -1230,7 +1262,7 @@
    "days": 4,
    "peak_usd_mwh": 153.6,
    "peak_day": "2026-05-07",
-   "usual_usd_mwh": 97.3,
+   "usual_usd_mwh": 97.2,
    "above_pct": 58,
    "level": "spike",
    "active": false
@@ -1512,6 +1544,22 @@
    "active": false
   },
   {
+   "series": "GB",
+   "name": "Great Britain",
+   "zones": [
+    "GB"
+   ],
+   "start": "2026-03-04",
+   "end": "2026-03-09",
+   "days": 4,
+   "peak_usd_mwh": 180.7,
+   "peak_day": "2026-03-09",
+   "usual_usd_mwh": 107.6,
+   "above_pct": 68,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -1553,9 +1601,9 @@
     "US-OH",
     "US-IL"
    ],
-   "start": "2026-01-23",
+   "start": "2026-01-19",
    "end": "2026-02-03",
-   "days": 8,
+   "days": 10,
    "peak_usd_mwh": 1014.4,
    "peak_day": "2026-01-27",
    "usual_usd_mwh": 57.1,
@@ -1638,7 +1686,7 @@
    "days": 1,
    "peak_usd_mwh": 183.2,
    "peak_day": "2026-01-20",
-   "usual_usd_mwh": 111.3,
+   "usual_usd_mwh": 111.2,
    "above_pct": 65,
    "level": "spike",
    "active": false
@@ -1654,7 +1702,7 @@
    "days": 1,
    "peak_usd_mwh": 156.3,
    "peak_day": "2026-01-19",
-   "usual_usd_mwh": 102.6,
+   "usual_usd_mwh": 102.7,
    "above_pct": 52,
    "level": "spike",
    "active": false
@@ -1670,8 +1718,24 @@
    "days": 1,
    "peak_usd_mwh": 154.8,
    "peak_day": "2026-01-19",
-   "usual_usd_mwh": 100.6,
+   "usual_usd_mwh": 100.7,
    "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "GB",
+   "name": "Great Britain",
+   "zones": [
+    "GB"
+   ],
+   "start": "2026-01-05",
+   "end": "2026-01-08",
+   "days": 3,
+   "peak_usd_mwh": 198.7,
+   "peak_day": "2026-01-06",
+   "usual_usd_mwh": 101.8,
+   "above_pct": 95,
    "level": "spike",
    "active": false
   },
