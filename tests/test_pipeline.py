@@ -390,3 +390,15 @@ def test_same_period_prices_with_fake_session():
     u = updates[0]
     assert u.field == "wholesale_same_period_usd_mwh" and u.value == 132.0 and u.as_of == "2026-S1"
     assert s.params[0]["bzn"] == "DE-LU" and s.params[0]["start"] == "2026-01-01T00:00Z"
+
+
+def test_tracked_field_without_baseline_column_is_written():
+    base = build.read_rows("zone,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct\nDE,85,170,400,40\n")
+    cols = list(base[0])
+    # an older file with the label column but not the value column
+    old = build.read_rows("zone,wholesale_same_period_usd_mwh_label\nDE,reported\n")
+    rows, _ = build.merge(base, old, [Update("DE", "wholesale_same_period_usd_mwh", 106.8, "Energy-Charts", "2026-S1", "reported")])
+    text = build.to_csv(rows, cols)
+    assert "wholesale_same_period_usd_mwh," in text.splitlines()[0] + ","
+    again = build.read_rows(text)
+    assert again[0]["wholesale_same_period_usd_mwh"] == "106.8"
