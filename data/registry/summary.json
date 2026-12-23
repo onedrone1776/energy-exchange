@@ -1,37 +1,38 @@
 {
- "built_at": "2026-12-23T03:59:56Z",
- "records": 7505,
+ "built_at": "2026-12-23T05:17:57Z",
+ "records": 7231,
  "by_status": {
-  "operating": 5512,
-  "under_construction": 670,
-  "planned": 266,
-  "proposed": 887,
-  "cancelled": 157,
+  "operating": 5236,
+  "under_construction": 660,
+  "planned": 275,
+  "proposed": 889,
+  "cancelled": 158,
   "decommissioned": 13
  },
  "by_source": {
-  "curated": 28,
+  "curated": 82,
   "epoch": 86,
   "africa": 576,
-  "compute": 1171,
-  "dcatlas": 1034,
-  "wikidata": 82,
-  "osm": 4528
+  "compute": 1169,
+  "dcatlas": 1013,
+  "wikidata": 76,
+  "osm": 4229
  },
  "by_region": {
-  "Africa": 655,
-  "Asia-Pacific": 1173,
-  "EMEA": 2094,
-  "North America": 3355,
+  "Africa": 643,
+  "Asia-Pacific": 1127,
+  "EMEA": 1942,
+  "North America": 3254,
   "Other": 1,
-  "South America": 227
+  "South America": 264
  },
- "with_capacity": 860,
- "with_operator": 5240,
+ "with_capacity": 883,
+ "with_operator": 5066,
  "sources": {
   "osm": {
-   "ok": true,
-   "records": 4993
+   "ok": false,
+   "error": "all Overpass servers failed: Expecting value: line 1 column 1 (char 0)",
+   "records_kept_from_last_run": 4528
   },
   "wikidata": {
    "ok": true,
@@ -55,7 +56,7 @@
   },
   "curated": {
    "ok": true,
-   "records": 28
+   "records": 82
   }
  },
  "status_labels": {
