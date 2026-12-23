@@ -37,8 +37,12 @@ The portal map uses an Esri basemap through the [ArcGIS Maps SDK for JavaScript]
 To switch on the Esri map:
 
 1. Create a free [ArcGIS Location Platform](https://location.arcgis.com/sign-up/) account (the free tier includes 2 million basemap tiles a month).
-2. In the developer dashboard, create an API key with the **Basemap styles service** privilege only, and set its allowed referrer to `https://onedrone1776.github.io`.
+2. In the developer dashboard, create an API key with the **Basemap styles service** privilege only, and set its allowed referrers to every address the site is served from: `https://internationalenergyexchange.com` and `https://onedrone1776.github.io`.
 3. Add it here as the repository secret `ARCGIS_API_KEY`, then run the **Deploy site to GitHub Pages** workflow.
+
+If Esri refuses the key (wrong referrer, expired key), the portal keeps its built-in map and writes the reason to the browser console.
+
+Changing the allowed referrers in ArcGIS invalidates the existing key: regenerate it, update the `ARCGIS_API_KEY` secret, and run the deploy workflow again.
 
 The key ends up in the published page, as with any browser map key, which is why the referrer limit matters.
 

@@ -1,10 +1,12 @@
 // Portal map on an Esri basemap, using the ArcGIS Maps SDK for JavaScript.
 // Runs only when assets/js/config.js holds an ArcGIS API key (added at deploy
-// time from the ARCGIS_API_KEY secret). Without a key, or if the SDK cannot
-// load, the portal keeps its built-in Natural Earth map.
+// time from the ARCGIS_API_KEY secret). Without a key, or if the SDK or the
+// basemap cannot load (for example because Esri refuses the key on this
+// address), the portal keeps its built-in Natural Earth map.
 (function () {
   const SDK = 'https://js.arcgis.com/4.31/';
   const key = (window.EE_CONFIG && window.EE_CONFIG.arcgisApiKey) || '';
+  const TIMEOUT_MS = 20000;
   let ready = null;   // promise for the loaded modules
   let state = null;   // { view, layer, container, rows, tip }
 
@@ -13,6 +15,18 @@
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.href = href;
     document.head.appendChild(l);
+  }
+
+  // Esri's view does not report a refused key: it only shows an empty box. So
+  // load the basemap and its layers first, and reject if any of them fail.
+  function loadBasemap(Basemap, dark) {
+    const basemap = new Basemap({ style: { id: dark ? 'arcgis/dark-gray' : 'arcgis/light-gray' } });
+    const late = new Promise((_, reject) => setTimeout(() => reject(new Error('timed out')), TIMEOUT_MS));
+    return Promise.race([basemap.loadAll(), late]).then(() => basemap, (e) => {
+      const status = e && e.details && e.details.httpStatus;
+      const why = (status ? 'HTTP ' + status + ', ' : '') + ((e && e.message) || 'unknown error').split(key).join('***');
+      throw new Error(`Esri basemap did not load on ${location.origin} (${why}). Check that the ArcGIS API key allows this address and has not expired.`);
+    });
   }
 
   function load() {
@@ -25,10 +39,10 @@
       s.src = SDK;
       s.onerror = () => reject(new Error('ArcGIS SDK did not load'));
       s.onload = () => window.require(
-        ['esri/config', 'esri/Map', 'esri/views/MapView', 'esri/layers/GraphicsLayer', 'esri/Graphic', 'esri/geometry/Extent'],
-        (esriConfig, Map, MapView, GraphicsLayer, Graphic, Extent) => {
+        ['esri/config', 'esri/Map', 'esri/views/MapView', 'esri/layers/GraphicsLayer', 'esri/Graphic', 'esri/geometry/Extent', 'esri/Basemap'],
+        (esriConfig, Map, MapView, GraphicsLayer, Graphic, Extent, Basemap) => {
           esriConfig.apiKey = key;
-          resolve({ Map, MapView, GraphicsLayer, Graphic, Extent });
+          loadBasemap(Basemap, dark).then((basemap) => resolve({ Map, MapView, GraphicsLayer, Graphic, Extent, basemap }), reject);
         },
         reject);
       document.head.appendChild(s);
@@ -49,9 +63,8 @@
       const container = document.createElement('div');
       container.className = 'arcmap';
       el.appendChild(container);
-      const dark = matchMedia('(prefers-color-scheme: dark)').matches;
       const layer = new m.GraphicsLayer();
-      const map = new m.Map({ basemap: dark ? 'arcgis/dark-gray' : 'arcgis/light-gray', layers: [layer] });
+      const map = new m.Map({ basemap: m.basemap, layers: [layer] });
       const view = new m.MapView({
         container, map, center: [10, 20], zoom: 1,
         constraints: { minZoom: 1, snapToZoom: false },
