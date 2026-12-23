@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T04:23:30Z",
+ "generated_at": "2026-12-23T05:25:27Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -781,7 +781,7 @@
   },
   {
    "name": "IESO and Hydro-Quebec mix",
-   "values": 11,
+   "values": 10,
    "errors": []
   },
   {
