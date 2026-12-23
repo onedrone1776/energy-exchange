@@ -4,6 +4,7 @@ Free token: register at https://transparency.entsoe.eu and request API access
 by email (secret ENTSOE_API_KEY). Gives the 30-day average day-ahead price
 (converted to US dollars) and the 7-day generation mix.
 """
+import time
 from collections import defaultdict
 
 import pandas as pd
@@ -11,6 +12,17 @@ import pandas as pd
 from ..config import ENTSOE_AREA
 from ..mix import entsoe_category, summarise
 from . import Update
+
+
+# entsoe-py waits 60 seconds before each retry when the platform is busy (HTTP
+# 599), which alone used up much of the run. A shorter wait with a request
+# timeout keeps a busy platform from stalling the whole refresh.
+CLIENT_OPTIONS = {"retry_count": 3, "retry_delay": 15, "timeout": 120}
+
+
+def make_client(api_key):
+    from entsoe import EntsoePandasClient
+    return EntsoePandasClient(api_key=api_key, **CLIENT_OPTIONS)
 
 
 def mix_from_frame(df):
@@ -27,14 +39,16 @@ def mix_from_frame(df):
     return dict(mix)
 
 
-def run(api_key, usd_per_eur, client=None, now=None):
+def run(api_key, usd_per_eur, client=None, now=None, deadline=None, clock=time.monotonic):
     if client is None:
-        from entsoe import EntsoePandasClient
-        client = EntsoePandasClient(api_key=api_key)
+        client = make_client(api_key)
     now = now or pd.Timestamp.now(tz="UTC")
     end = now.floor("h")
     updates, errors = [], []
     for zone, area in ENTSOE_AREA.items():
+        if deadline is not None and clock() > deadline:
+            errors.append(f"time budget reached, {zone} and later zones kept their last values")
+            break
         try:
             prices = client.query_day_ahead_prices(area, start=end - pd.Timedelta(days=30), end=end)
             if isinstance(prices, pd.DataFrame):
@@ -82,18 +96,22 @@ def half_year(period):
     return start, end
 
 
-def same_period_prices(api_key, tariff_periods, usd_per_eur, client=None):
+def same_period_prices(api_key, tariff_periods, usd_per_eur, client=None, deadline=None, clock=time.monotonic):
     """Average day-ahead price over each zone's tariff period (Eurostat half-year).
 
-    Runs after Energy-Charts' version, so it wins where both have a value, and
-    covers the zones whose prices Energy-Charts may not publish."""
+    Runs before Energy-Charts' version, and covers the zones whose prices
+    Energy-Charts may not publish. Stops starting new zones once the clock
+    passes deadline; those zones are fetched on a later run."""
     if not usd_per_eur:
         return [], ["ECB rate unavailable, same-period prices skipped"]
     if client is None:
-        from entsoe import EntsoePandasClient
-        client = EntsoePandasClient(api_key=api_key)
+        client = make_client(api_key)
     updates, errors = [], []
     for zone, period in sorted(tariff_periods.items()):
+        if deadline is not None and clock() > deadline:
+            left = [z for z in sorted(tariff_periods) if z >= zone]
+            errors.append(f"time budget reached, {', '.join(left)} left for the next run")
+            break
         bounds = half_year(period)
         if zone not in ENTSOE_AREA or not bounds:
             continue
