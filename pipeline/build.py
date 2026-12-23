@@ -21,6 +21,8 @@ AGEING_LABELS = {"live", "estimated"}
 def columns(base_cols):
     cols = list(base_cols)
     for f in TRACKED:
+        if f not in cols:  # a tracked field with no baseline column
+            cols.append(f)
         for m in META:
             c = f"{f}_{m}"
             if c not in cols:
@@ -56,7 +58,7 @@ def merge(baseline_rows, current_rows, updates, now=None):
             derived = str(prev.get(f"{f}_source", "")).startswith(DERIVED_PREFIX)
             if prev.get(f"{f}_label") and prev.get(f"{f}_label") != "sample" and not derived:
                 # keep the last good refreshed value until a newer one arrives
-                row[f] = prev[f]
+                row[f] = prev.get(f, "")
                 for m in META:
                     row[f"{f}_{m}"] = prev.get(f"{f}_{m}", "")
             else:
