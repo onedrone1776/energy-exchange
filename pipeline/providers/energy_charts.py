@@ -129,6 +129,14 @@ def half_year_bounds(period):
     return None
 
 
+# Zones whose tariff is a national average but whose country has several
+# price zones: the same-period price is the plain mean of all of them, so it
+# matches the tariff's geography. Norway's industry sits mostly in the
+# cheaper northern zones, so its southern NO2 price alone made the premium
+# negative. A plain mean is used because Energy-Charts gives no zone weights.
+NATIONAL_AVERAGE_BZN = {"NO": ["NO1", "NO2", "NO3", "NO4", "NO5"]}
+
+
 def same_period_prices(tariff_periods, usd_per_eur, session=None, sleep=time.sleep):
     """Average day-ahead price over each zone's tariff period.
 
@@ -143,15 +151,23 @@ def same_period_prices(tariff_periods, usd_per_eur, session=None, sleep=time.sle
         bounds = half_year_bounds(period)
         if not bzn or not bounds:
             continue
+        areas = NATIONAL_AVERAGE_BZN.get(zone, [bzn])
         try:
-            body = _get(session, "price", {"bzn": bzn, "start": bounds[0], "end": bounds[1]}, sleep)
-            if not price_open_licence(body):
-                continue  # same licence rule as the 30-day price
-            avg = average_price(body)
-            if avg:
-                print(f"Energy-Charts {bzn} {period}: mean {avg[0]:.1f} EUR/MWh")
-                updates.append(Update(zone, "wholesale_same_period_usd_mwh", round(avg[0] * usd_per_eur, 1),
-                                      f"Energy-Charts day-ahead {bzn} ({period} average)", period, "reported"))
+            means = []
+            for area in areas:
+                body = _get(session, "price", {"bzn": area, "start": bounds[0], "end": bounds[1]}, sleep)
+                if not price_open_licence(body):
+                    continue  # same licence rule as the 30-day price
+                avg = average_price(body)
+                if avg:
+                    print(f"Energy-Charts {area} {period}: mean {avg[0]:.1f} EUR/MWh")
+                    means.append(avg[0])
+            if len(means) == len(areas):
+                label = bzn if len(areas) == 1 else f"{areas[0]}-{areas[-1]} average"
+                updates.append(Update(zone, "wholesale_same_period_usd_mwh", round(sum(means) / len(means) * usd_per_eur, 1),
+                                      f"Energy-Charts day-ahead {label} ({period} average)", period, "reported"))
+            elif means:
+                errors.append(f"{zone} {period} price: only {len(means)} of {len(areas)} price zones usable, skipped")
         except Exception as e:
             errors.append(f"{zone} {period} price: {type(e).__name__}: {e}"[:300])
     return updates, errors
