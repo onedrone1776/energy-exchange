@@ -197,37 +197,182 @@
   -98.5685326
  ],
  "984 County Road 112, Afton, TX 79220|US": null,
+ "Abeokuta|NG": [
+  7.161,
+  3.348
+ ],
  "Abernathy, TX 79311|US": [
   33.8323812,
   -101.8430151
  ],
+ "Abidjan|CI": [
+  5.320357,
+  -4.016107
+ ],
  "Abilene, TX 79601, Shackelford County|US": null,
+ "Abomey-Calavi|BJ": [
+  6.4538637,
+  2.354245
+ ],
+ "Abuja|NG": [
+  9.0643305,
+  7.4892974
+ ],
+ "Abuko|GM": [
+  13.403813,
+  -16.660575
+ ],
+ "Accra|GH": [
+  5.5571096,
+  -0.2012376
+ ],
+ "Addis Ababa|ET": [
+  9.0358119,
+  38.7524315
+ ],
  "Afton, TX 79220|US": [
   33.7628599,
   -100.8168001
+ ],
+ "Agadir|MA": [
+  30.4205162,
+  -9.5838532
+ ],
+ "Ain Sokhna|EG": [
+  29.6505653,
+  32.3121577
+ ],
+ "Akbou|DZ": [
+  36.4597538,
+  4.5289243
  ],
  "Al Bihouth, Al Dhafrah, Abu Dhabi|AE": [
   24.4792916,
   52.3139486
  ],
+ "Algiers|DZ": [
+  36.7729333,
+  3.0588445
+ ],
  "Alibaba Zhangbei Yun Calculation Data Center, Zhangbei County, Zhangjiakou, Hebei, 076471|CN": null,
  "Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County|US": null,
+ "Anse Boileau|SC": [
+  -4.7110788,
+  55.4836699
+ ],
+ "Antananarivo|MG": [
+  -18.9100122,
+  47.5255809
+ ],
  "Arizona 85212|US": [
   33.3349404,
   -111.619985
+ ],
+ "Arusha|TZ": [
+  -3.3696827,
+  36.6880794
+ ],
+ "Asaba|NG": [
+  6.1858825,
+  6.7297071
+ ],
+ "Asmara|ER": [
+  15.3389667,
+  38.9326763
+ ],
+ "Atakobo|NG": null,
+ "Bamako|ML": [
+  12.6132656,
+  -7.9851162
+ ],
+ "Bangui|CF": [
+  4.3635118,
+  18.5835913
  ],
  "Bayin, Ulanqab|CN": [
   41.6241526,
   112.6325011
  ],
+ "Benghazi|LY": [
+  32.1200168,
+  20.0812174
+ ],
+ "Beni Suef|EG": [
+  28.8382688,
+  30.8544768
+ ],
+ "Berbera|SO": [
+  10.4386215,
+  45.0134007
+ ],
+ "Berrechid|MA": [
+  33.2676746,
+  -7.5811465
+ ],
+ "Bissau|GW": [
+  11.861324,
+  -15.583055
+ ],
+ "Bizerte|TN": [
+  37.2720905,
+  9.8708565
+ ],
+ "Blantyre|MW": [
+  -15.7862543,
+  35.0035694
+ ],
+ "Bobo-Dioulasso|BF": [
+  11.1765796,
+  -4.2961436
+ ],
+ "Borg El Arab|EG": [
+  30.8955044,
+  29.5488069
+ ],
+ "Bouskoura|MA": [
+  33.456443,
+  -7.650666
+ ],
  "Bowling Green, OH 43402|US": [
   41.3747744,
   -83.6513229
+ ],
+ "Brazzaville|CG": [
+  -4.2694407,
+  15.2712256
  ],
  "Bridge Data Centres, Sedenak Tech Park, Johor|MY": null,
  "Bristow, VA 20136|US": [
   38.7311636,
   -77.5480241
+ ],
+ "Buchanan|LR": [
+  5.88129,
+  -10.0494002
+ ],
+ "Bujumbura|BI": [
+  -3.3638125,
+  29.3675028
+ ],
+ "Bulawayo|ZW": [
+  -20.1053948,
+  28.5426856
+ ],
+ "Cairo|EG": [
+  30.0443879,
+  31.2357257
+ ],
+ "Calub|ET": [
+  6.21667,
+  44.63333
+ ],
+ "Cape Town|ZA": [
+  -33.9288301,
+  18.4172197
+ ],
+ "Casablanca|MA": [
+  33.5945144,
+  -7.6200284
  ],
  "Chester, VA|US": [
   37.3489475,
@@ -245,26 +390,130 @@
   32.3694074,
   -86.2322089
  ],
+ "Conakry|GN": [
+  9.5170602,
+  -13.6998434
+ ],
+ "Cotonou|BJ": [
+  6.3676953,
+  2.4252507
+ ],
  "Cumming, IA 50061|US": [
   41.4833235,
   -93.7624442
+ ],
+ "Dakar|SN": [
+  14.693425,
+  -17.447938
+ ],
+ "Dar es Salaam|TZ": [
+  -6.8160837,
+  39.2803583
+ ],
+ "Debre Birhan|ET": [
+  9.6752117,
+  39.5324899
+ ],
+ "Diamniadio|SN": [
+  14.7202187,
+  -17.1842439
+ ],
+ "Djibouti City|DJ": [
+  11.5566501,
+  43.1133956
+ ],
+ "Dodoma|TZ": [
+  -6.1791181,
+  35.7468174
+ ],
+ "Douala|CM": [
+  4.0429389,
+  9.7062018
+ ],
+ "Durban|ZA": [
+  -29.8618145,
+  31.009909
  ],
  "Eagle Mountain, UT 84005|US": [
   40.3093488,
   -112.0119825
  ],
  "East Elliot Road & S Sossaman Rd, Arizona 85212|US": null,
+ "Ebene|MU": [
+  -20.2418219,
+  57.4822953
+ ],
+ "El Affroun|DZ": [
+  36.46975,
+  2.6267421
+ ],
+ "El Alamein|EG": [
+  30.833944,
+  28.949268
+ ],
+ "Entebbe|UG": [
+  0.0611715,
+  32.4698564
+ ],
+ "Enugu|NG": [
+  6.5536094,
+  7.4143061
+ ],
+ "Franceville|GA": [
+  -1.6343979,
+  13.5894808
+ ],
+ "Freetown|SL": [
+  8.479004,
+  -13.26795
+ ],
+ "Gaborone|BW": [
+  -24.6581357,
+  25.9088474
+ ],
  "Gallatin, TN 37066|US": [
   36.3883031,
   -86.4475898
+ ],
+ "Garowe|SO": [
+  8.406143,
+  48.483195
+ ],
+ "Giza|EG": [
+  29.9870753,
+  31.2118063
+ ],
+ "Gqeberha|ZA": [
+  -33.9618598,
+  25.6186731
+ ],
+ "Grand Bassam|CI": [
+  5.212884,
+  -3.743226
  ],
  "Great Cambridge Road, Cheshunt, EN8 8XH|GB": [
   51.6968174,
   -0.0446394
  ],
+ "Guediawaye|SN": [
+  14.7771207,
+  -17.390071
+ ],
+ "Harare|ZW": [
+  -17.8567035,
+  31.0601584
+ ],
+ "Hargeisa|SO": [
+  9.561733,
+  44.061803
+ ],
  "He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, 010111|CN": [
   40.2952478,
   111.9044975
+ ],
+ "Holeta|ET": [
+  9.0594231,
+  38.4901941
  ],
  "Holly Ridge, LA 71269|US": [
   32.4676421,
@@ -275,29 +524,254 @@
   111.9044975
  ],
  "Huawei, Horinger|CN": null,
+ "Ikorodu|NG": [
+  6.6191233,
+  3.5041271
+ ],
+ "Johannesburg|ZA": [
+  -26.205,
+  28.049722
+ ],
+ "Juba|SS": [
+  4.8459246,
+  31.5959173
+ ],
+ "Kigali|RW": [
+  -1.9534357,
+  30.1140089
+ ],
+ "Kilifi|KE": [
+  -3.1507392,
+  39.6750716
+ ],
+ "Kinshasa|CD": [
+  -4.3196982,
+  15.3424196
+ ],
+ "Kitwe|ZM": [
+  -12.8203689,
+  28.2155973
+ ],
+ "Konza|KE": [
+  -1.740315,
+  37.133259
+ ],
  "Kulai, Johor|MY": [
   1.6666667,
   103.6
+ ],
+ "Kumasi|GH": [
+  6.6985605,
+  -1.6233086
  ],
  "Kvarnsvedsv\u00e4gen 420, 784 66 Borl\u00e4nge|SE": [
   60.5251367,
   15.4138107
  ],
+ "Lagos Free Zone|NG": [
+  6.5307684,
+  4.0004157
+ ],
+ "Lagos|NG": [
+  6.4550575,
+  3.3941795
+ ],
+ "Lakhdaria|DZ": [
+  36.5643965,
+  3.596763
+ ],
  "Land at Maxwell's Farm West, Great Cambridge Road, Cheshunt, EN8 8XH|GB": null,
+ "Lesedi project site|BW": null,
+ "Libreville|GA": [
+  0.4086518,
+  9.4418849
+ ],
+ "Lilongwe|MW": [
+  -13.9875107,
+  33.768144
+ ],
+ "Lira|UG": [
+  2.3320326,
+  32.9501481
+ ],
+ "Lobito|AO": [
+  -12.3506867,
+  13.5464318
+ ],
+ "Luanda|AO": [
+  -8.8272699,
+  13.2439512
+ ],
+ "Lubumbashi|CD": [
+  -11.6642316,
+  27.4826264
+ ],
+ "Lusaka|ZM": [
+  -15.4163395,
+  28.2818414
+ ],
  "Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County|US": null,
+ "Malabo|GQ": [
+  3.741877,
+  8.7740663
+ ],
+ "Maluana|MZ": [
+  -25.4996185,
+  32.6548187
+ ],
+ "Marrakech|MA": [
+  31.6258257,
+  -7.9891608
+ ],
+ "Maseru|LS": [
+  -29.310054,
+  27.478222
+ ],
+ "Masindi|UG": [
+  1.6917534,
+  31.7737524
+ ],
+ "Mazowe|ZW": [
+  -17.506992,
+  30.972948
+ ],
+ "Mbeya|TZ": [
+  -8.6131228,
+  33.3341957
+ ],
+ "Meknes|MA": [
+  33.8984131,
+  -5.5321582
+ ],
+ "Misrata|LY": [
+  32.3745923,
+  15.0905803
+ ],
  "Mississippi Madison County|US": [
   32.6308318,
   -90.0040817
  ],
+ "Mogadishu|SO": [
+  2.0349312,
+  45.3419183
+ ],
+ "Mohale's Hoek|LS": [
+  -30.0696842,
+  27.8038609
+ ],
+ "Mokhotlong|LS": [
+  -29.2190697,
+  29.0351369
+ ],
+ "Mombasa|KE": [
+  -4.05052,
+  39.667169
+ ],
+ "Monrovia|LR": [
+  6.3203562,
+  -10.8060492
+ ],
+ "Moroni|KM": [
+  -11.7040306,
+  43.251909
+ ],
+ "Mwanza|TZ": [
+  -2.5196915,
+  32.9014417
+ ],
+ "Nador|MA": [
+  35.1736389,
+  -2.9368384
+ ],
+ "Nairobi|KE": [
+  -1.302398,
+  36.8288509
+ ],
+ "Naivasha|KE": [
+  -0.7224425,
+  36.4387834
+ ],
  "New Albany, OH 43054|US": [
   40.0811745,
   -82.8087864
+ ],
+ "New Cairo|EG": [
+  30.0277688,
+  31.4756825
  ],
  "New Carlisle, IN 46552|US": [
   41.7056871,
   -86.5098231
  ],
  "Nexus L&T Project Office, Al Bihouth, Al Dhafrah, Abu Dhabi|AE": null,
+ "Ngozi|BI": [
+  -2.8776895,
+  29.8994986
+ ],
+ "Niamey|NE": [
+  13.524834,
+  2.109823
+ ],
+ "Ningo-Prampram|GH": [
+  5.811767,
+  0.1461115
+ ],
+ "Oran|DZ": [
+  35.7044415,
+  -0.6502981
+ ],
+ "Ouagadougou|BF": [
+  12.3681873,
+  -1.5270944
+ ],
+ "Oujda|MA": [
+  34.677874,
+  -1.929306
+ ],
+ "Oyo|CG": [
+  -1.1603788,
+  15.9735205
+ ],
+ "Pailles|MU": [
+  -20.1886169,
+  57.4919856
+ ],
+ "Parakou|BJ": [
+  9.3400159,
+  2.6278258
+ ],
+ "Pointe-Noire|CG": [
+  -4.7975373,
+  11.8503297
+ ],
+ "Port Harcourt|NG": [
+  4.7676576,
+  7.0188527
+ ],
+ "Port Louis|MU": [
+  -20.1624522,
+  57.5028044
+ ],
+ "Port Sudan|SD": [
+  19.619217,
+  37.211709
+ ],
+ "Praia|CV": [
+  14.9162811,
+  -23.5095095
+ ],
+ "Pretoria|ZA": [
+  -25.7459277,
+  28.1879101
+ ],
+ "Quatre Bornes|MU": [
+  -20.2643015,
+  57.4800061
+ ],
+ "Rabat|MA": [
+  34.0218454,
+  -6.8408929
+ ],
  "Rosemount, MN 55068|US": [
   44.7391873,
   -93.12611
@@ -313,6 +787,18 @@
  "Sedenak Tech Park, Johor|MY": [
   1.7000928,
   103.4143909
+ ],
+ "Serrekunda|GM": [
+  13.438762,
+  -16.674807
+ ],
+ "Settat|MA": [
+  33.002397,
+  -7.619867
+ ],
+ "Sfax|TN": [
+  34.7394361,
+  10.7604024
  ],
  "Sines|PT": [
   37.956549,
@@ -335,17 +821,49 @@
   58.257573,
   7.89205
  ],
+ "Swakopmund|NA": [
+  -22.6768424,
+  14.528972
+ ],
+ "S\u00e3o Tom\u00e9|ST": [
+  0.3389242,
+  6.7313031
+ ],
  "TX 79601, Shackelford County|US": [
   32.7088752,
   -99.3307616
+ ],
+ "Tangier|MA": [
+  35.7694908,
+  -5.8044679
+ ],
+ "Tema|GH": [
+  5.6596409,
+  -0.0096771
+ ],
+ "Terre Rouge|MU": [
+  -20.1265404,
+  57.5363332
  ],
  "Toney, AL|US": [
   34.8981438,
   -86.7335699
  ],
+ "Tororo|UG": [
+  0.7407633,
+  34.1026752
+ ],
  "Trenton, SC 29847|US": [
   33.7416558,
   -81.8423388
+ ],
+ "Tripoli|LY": [
+  32.896672,
+  13.1777923
+ ],
+ "Tunis|TN": [
+  33.8439408,
+  9.400138
  ],
  "Valhallarbraut 868, 262 Reykjanesb\u00e6r|IS": [
   63.9769885,
@@ -355,12 +873,32 @@
   41.2367955,
   -80.8190423
  ],
+ "Windhoek|NA": [
+  -22.5776104,
+  17.0772739
+ ],
  "Wuhu|CN": [
   31.1800568,
   118.2141777
  ],
  "YTL Green Data Centers, Kulai, Johor|MY": null,
+ "Yamoussoukro|CI": [
+  6.8200066,
+  -5.2776034
+ ],
+ "Yaound\u00e9|CM": [
+  3.8689867,
+  11.5213344
+ ],
  "Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, 010111|CN": null,
+ "Yzerfontein|ZA": [
+  -33.346104,
+  18.160208
+ ],
+ "Zanzibar|TZ": [
+  -6.0999709,
+  39.3209535
+ ],
  "Zhangbei County, Zhangjiakou, Hebei, 076471|CN": [
   41.287775,
   114.769295
