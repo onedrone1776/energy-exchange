@@ -13,6 +13,7 @@ on:
         type: boolean
         default: false
   push:
+    branches: [main]
     paths:
       - pipeline/history.py
       - .github/workflows/history.yml
@@ -34,6 +35,10 @@ jobs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The newest commit, not the one that queued this run: a run that waited
+          # behind another would clash with the data that one just committed.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
