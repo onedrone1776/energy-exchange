@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-23T04:02:34Z",
+ "built_at": "2026-12-23T03:59:56Z",
  "records": 7505,
  "by_status": {
   "operating": 5512,
@@ -27,12 +27,11 @@
   "South America": 227
  },
  "with_capacity": 860,
- "with_operator": 5191,
+ "with_operator": 5240,
  "sources": {
   "osm": {
-   "ok": false,
-   "error": "all Overpass servers failed: Expecting value: line 1 column 1 (char 0)",
-   "records_kept_from_last_run": 4528
+   "ok": true,
+   "records": 4993
   },
   "wikidata": {
    "ok": true,
