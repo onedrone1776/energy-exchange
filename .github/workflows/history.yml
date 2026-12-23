@@ -15,6 +15,7 @@ on:
   push:
     branches: [main]
     paths:
+      - pipeline/config.py
       - pipeline/history.py
       - .github/workflows/history.yml
 

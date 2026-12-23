@@ -145,4 +145,4 @@ WATER_FACTORS = {
 
 # Trends page: first day of the history, and the address used in the alert feed.
 HISTORY_START = date(2025, 1, 1)
-SITE_URL = "https://onedrone1776.github.io/energy-exchange"
+SITE_URL = "https://internationalenergyexchange.com"

@@ -119,7 +119,7 @@ Business tariffs, water and alternative energy prices stay sample values in this
 
 ## Trends licences
 
-ICE hub prices are republished by EIA with ICE's permission, IESO data is under IESO's website terms, and Hydro-Québec data is CC BY-NC 4.0. Review these three before any commercial use. ERCOT, Elexon (BMRS licence), Energy-Charts, Ember and ONS (CC BY 4.0) and EIA-930 (public domain) allow reuse with credit. If the site moves to its own domain, change `SITE_URL` in `pipeline/config.py`, which sets the links in the alert feed.
+ICE hub prices are republished by EIA with ICE's permission, IESO data is under IESO's website terms, and Hydro-Québec data is CC BY-NC 4.0. Review these three before any commercial use. ERCOT, Elexon (BMRS licence), Energy-Charts, Ember and ONS (CC BY 4.0) and EIA-930 (public domain) allow reuse with credit. If the site address changes, update `SITE_URL` in `pipeline/config.py`, which sets the links in the alert feed.
 
 ## World registry licences
 
