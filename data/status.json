@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-23T03:16:45Z",
+  "run_at": "2026-12-23T04:17:08Z",
   "providers": [
     {
       "name": "Ember",
@@ -56,9 +56,11 @@
     },
     {
       "name": "Energy-Charts (tariff period)",
-      "status": "ok",
-      "values": 5,
-      "errors": []
+      "status": "partial",
+      "values": 4,
+      "errors": [
+        "NO 2026-S1 price: only 1 of 5 price zones usable, skipped"
+      ]
     },
     {
       "name": "Electricity Maps",
@@ -71,7 +73,7 @@
     "date": "2026-12-22",
     "source": "European Central Bank"
   },
-  "values_applied": 112,
+  "values_applied": 111,
   "zones_refreshed": 31,
   "zones_total": 31
 }
