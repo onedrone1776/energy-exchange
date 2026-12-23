@@ -83,7 +83,8 @@ select, input[type="search"] { font: inherit; font-size: 14px; padding: 7px 10px
 .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.14); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45; max-width: 260px; z-index: 5; }
 .tip .m { color: var(--muted); }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; }
+#records td:first-child, #records td:nth-child(2) { white-space: normal; min-width: 180px; max-width: 340px; }
 table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
@@ -92,6 +93,7 @@ th[aria-sort="descending"]::after { content: " ▼"; font-size: 10px; }
 .t-left { text-align: left; }
 
 .prose { max-width: 75ch; }
+.prose td { white-space: normal; vertical-align: top; }
 .prose li { margin-bottom: 6px; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }

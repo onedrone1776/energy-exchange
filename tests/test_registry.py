@@ -201,3 +201,11 @@ def test_carry_over_restores_location_when_a_source_fails():
     old = {**new, "lat": 0.36, "lon": 32.65, "location_precision": "building", "other_sources": "https://osm.example/1"}
     out = reg.carry_over([new], [old])[0]
     assert (out["lat"], out["other_sources"]) == (0.36, "https://osm.example/1")
+
+
+def test_africa_coordinate_sign_slip_is_corrected():
+    row = {"facility_id": "AGO-1", "facility_name": "Luanda DC", "country": "AGO", "country_name": "Angola", "city": "Luanda",
+           "operational_status": "Operational", "gps_coordinates": "-8.8937, -13.2784"}
+    in_angola = lambda lat, lon, iso3: -18 < lat < -4 and 11 < lon < 24  # noqa: E731
+    r = reg.africa_records([row], None, in_angola)[0]
+    assert (r["lat"], r["lon"]) == (-8.8937, 13.2784)

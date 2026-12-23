@@ -524,7 +524,9 @@ def africa_town(city):
     return "" if town.lower().startswith(("not ", "unknown")) else town
 
 
-def africa_records(rows, geocode):
+def africa_records(rows, geocode, in_country=lambda lat, lon, iso3: True):
+    """in_country guards against coordinate slips in the source, such as a missing
+    or extra minus sign that puts a Luanda facility in the Atlantic."""
     out = []
     for r in rows:
         status = AFRICA_STATUS.get(clean(r.get("operational_status")).lower())
@@ -532,6 +534,9 @@ def africa_records(rows, geocode):
             continue
         city, iso3 = clean(r.get("city")), clean(r.get("country"))
         at = parse_latlon(r.get("gps_coordinates"))
+        if at and not in_country(*at, iso3):
+            at = next((p for p in ((at[0], -at[1]), (-at[0], at[1])) if in_country(*p, iso3)), None)
+            print(f"Africa: {r.get('facility_name')!r} lies outside {iso3}, " + ("sign corrected" if at else "using its town"), file=sys.stderr)
         if at:
             lat, lon = at
             precision = "town" if "approx" in clean(r.get("comments")).lower() else "point"
@@ -719,7 +724,8 @@ digital cloud group company corporation corp holdings national international glo
 network networks telecom communications industrial business development city new north south east west northern southern
 road street avenue drive unit partners infrastructure america africa europe asia expansion""".split())
 # Written differently in different sources, or made only of generic words.
-ALIAS_WORDS = [(r"\bdigital realty\b", "digitalrealty"), (r"\b(amazon web services|aws)\b", "amazon"), (r"\bfacebook\b", "meta")]
+ALIAS_WORDS = [(r"\bdigital realty\b", "digitalrealty"), (r"\b(amazon web services|aws)\b", "amazon"), (r"\bfacebook\b", "meta"),
+               (r"\bafrica data cent(re|er)s\b", "africadatacentres"), (r"\bdata ?4\b", "datafour")]
 EXACT_PRECISION = ("building", "point", "address")
 NOT_BUILT = ("planned", "proposed", "cancelled")
 
@@ -741,7 +747,7 @@ def same_project(a, b, exact=True):
     name is not enough. Records placed only at town level need two shared words, or
     the same status and one name contained in the other."""
     (na, ca), (nb, cb) = distinctive(a["name"]), distinctive(b["name"])
-    if (ca and cb and not ca & cb) or (not exact and ca != cb):
+    if ca and cb and not ca & cb:
         return False
     oa, ob = distinctive(a["operator"])[0], distinctive(b["operator"])[0]
     if oa and ob and not (oa & ob or oa & nb or ob & na):
@@ -823,6 +829,14 @@ def load_countries():
     import geopandas as gpd
 
     return gpd.read_file(NATURAL_EARTH)[["ADMIN", "NAME", "NAME_LONG", "ISO_A2_EH", "ISO_A3_EH", "CONTINENT", "SUBREGION", "geometry"]]
+
+
+def country_check(countries, slack_deg=0.3):
+    """in_country(lat, lon, iso3), generous enough for coastlines and borders."""
+    from shapely.geometry import Point
+
+    shapes = {clean(c["ISO_A3_EH"]): c["geometry"] for _, c in countries.iterrows()}
+    return lambda lat, lon, iso3: iso3 not in shapes or shapes[iso3].distance(Point(lon, lat)) <= slack_deg
 
 
 def iso2_by_name(countries):
@@ -945,7 +959,7 @@ def main():
 
     def africa():
         try:
-            return africa_records(fetch_africa(), geocoder)
+            return africa_records(fetch_africa(), geocoder, country_check(countries))
         finally:
             geocoder.save()
 
