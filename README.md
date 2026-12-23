@@ -55,7 +55,8 @@ The key ends up in the published page, as with any browser map key, which is why
 | `data/status.json` | Report of the last data run: which providers worked and how many values they refreshed |
 | `data/baseline/zones_sample.csv` | The fixed sample zone values the data job starts from |
 | `data/registry/datacenters.csv` | World registry, rebuilt weekly by `registry.yml` (`python -m pipeline.registry`): one row per facility or project with status, location, operator and capacity where the source gives them, source URL and licence |
-| `data/registry/curated.csv` | Hand-added cancelled or proposed projects; every row needs a public `source_url` |
+| `data/registry/curated.csv` | Hand-added projects that the open datasets miss, mostly cancelled, proposed or in South America; every row needs a public `source_url` |
+| `data/registry/duplicates.csv` | Pairs of records confirmed by hand to be one facility. The builder folds the second into the first; general rules in `pipeline/registry.py` handle the rest |
 | `data/history/` | Trends since January 2025, refreshed twice a day by `history.yml` (`python -m pipeline.history`; add `--backfill` to rebuild): `prices.csv`, `carbon.csv`, `water.csv` (daily), `carbon_monthly.csv`, `water_monthly.csv` (Ember zones), `series.json` (source, licence and zones of each series), `alerts.json` and `alerts.xml` (price spikes, as data and as an RSS feed) |
 | `data/geo/countries-50m.json` | Country boundaries from Natural Earth 1:50m (public domain), as TopoJSON from the world-atlas package (ISC licence); drawn in the Natural Earth projection |
 

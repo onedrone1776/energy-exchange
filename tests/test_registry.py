@@ -217,3 +217,63 @@ def test_failed_source_does_not_absorb_a_second_neighbour():
     last = [{"id": reg.record_id(a), "other_sources": "https://www.openstreetmap.org/way/1"}]
     assert len(reg.merge_sources([dict(a), dict(b)])) == 1
     assert len(reg.merge_sources(reg.mark_merged([dict(a), dict(b)], last, ["osm"]))) == 2
+
+
+def osm(name, sid, lat=40.0, lon=-80.0, operator="", status="operating"):
+    return {**rec(name, operator, status, lat=lat, lon=lon), "source_id": sid}
+
+
+def test_dedupe_osm_point_inside_its_building():
+    kept = reg.dedupe_osm([osm("EdgeConneX AMS03", "node/1", operator="EdgeConneX"), osm("", "way/2", lat=40.0004)])
+    assert len(kept) == 1 and kept[0]["source_id"] == "way/2" and kept[0]["name"] == "EdgeConneX AMS03"
+
+
+def test_dedupe_osm_keeps_separate_buildings():
+    def n(*recs):
+        return len(reg.dedupe_osm(list(recs)))
+
+    assert n(osm("", "way/1"), osm("", "way/2", lat=40.00011)) == 2  # unnamed halls in a row, 12 m apart
+    assert n(osm("STT (BKK1)", "way/1"), osm("STT (BKK2)", "way/2", lat=40.0009)) == 2
+    assert n(osm("Acme One", "way/1"), osm("Acme Two", "way/2", lat=40.0009)) == 2
+
+
+def test_campus_takes_its_buildings_but_not_the_neighbours():
+    campus = rec("Equinix Paris Campus (PA2, PA3)", "Equinix", source="dcatlas")
+    buildings = [rec("Equinix PA2", "Equinix", lat=40.001), rec("Equinix PA3", "Equinix", lat=40.002)]
+    others = [rec("Equinix PA6", "Equinix", lat=40.002), rec("Paris Telecom House", "Orange", lat=40.001)]
+    kept = reg.merge_sources([campus] + buildings + others)
+    assert sorted(r["name"] for r in kept) == ["Equinix PA6", "Equinix Paris Campus (PA2, PA3)", "Paris Telecom House"]
+
+
+def test_same_code_merges_and_moves_status_forward():
+    planned = rec("Equinix DA12 Dallas", "Equinix", status="planned", source="dcatlas")
+    kept = reg.merge_sources([planned, rec("Equinix DA12", "Equinix", status="under_construction", lat=40.001)])
+    assert len(kept) == 1 and kept[0]["status"] == "under_construction" and reg.STATUS_FROM in kept[0]["status_detail"]
+    # "operating" is only the default in OSM, so it does not move a planned project forward
+    planned = rec("NTT Chicago CH4", "NTT", status="planned", source="compute")
+    assert reg.merge_sources([planned, rec("NTT Chicago CH4", "NTT")])[0]["status"] == "planned"
+
+
+def test_dedupe_same_source_needs_every_word_and_number():
+    def n(*recs):
+        return len(reg.dedupe_same_source(list(recs)))
+
+    aws = rec("AWS Wilmington Campus", "Amazon Web Services", "proposed", "compute")
+    assert n(aws, rec("Amazon Web Services Wilmington Campus", "Amazon Web Services", "proposed", "compute")) == 1
+    assert n(rec("Rowan Bauxite II", "Rowan", "planned", "compute"), rec("Rowan Bauxite III", "Rowan", "planned", "compute")) == 2
+
+
+def test_reviewed_duplicates(tmp_path):
+    a, b = osm("하남IDC", "way/1"), osm("Hanam", "way/2")
+    path = tmp_path / "duplicates.csv"
+    path.write_text("keep_id,duplicate_id,reason\nOSM-way-1,OSM-way-2,same\nOSM-way-1,OSM-way-9,gone\n", encoding="utf-8")
+    kept = reg.apply_reviewed([a, b], path)
+    assert [r["name"] for r in kept] == ["하남IDC"] and kept[0]["_other"] == [b["source_url"]]
+
+
+def test_duplicates_file_is_consistent():
+    with open(reg.DUPLICATES, newline="", encoding="utf-8") as f:
+        rows = list(reg.csv.DictReader(f))
+    dropped = [r["duplicate_id"] for r in rows]
+    assert len(dropped) == len(set(dropped)) and not set(dropped) & {r["keep_id"] for r in rows}
+    assert all(r["reason"] for r in rows)
