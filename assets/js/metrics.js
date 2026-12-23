@@ -4,7 +4,7 @@
   const ASSUMPTIONS = {
     utilisation: 0.6,          // share of IT capacity in use on average
     pueDefault: 1.55,          // used when an operator publishes no PUE
-    wueOnsite: 1.9,            // litres of cooling water per kWh on site
+    wueOnsite: 0.36,           // litres of cooling water per kWh of IT energy, used when an operator publishes no WUE
     weights: { cost: 0.60, carbon: 0.20, water: 0.15, hours: 0.05 },
     storageAdder: 35           // US$/MWh added to solar for a battery
   };
@@ -19,10 +19,10 @@
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
 
   const ALTERNATIVES = {
-    solar:   { label: 'Solar PPA',          ci: 48, water: 0.1,  hours: 0.25, color: 0 },
-    wind:    { label: 'Wind PPA',           ci: 11, water: 0.05, hours: 0.35, color: 1 },
+    solar:   { label: 'Solar PPA',          ci: 48, water: 0.004, hours: 0.25, color: 0 },
+    wind:    { label: 'Wind PPA',           ci: 11, water: 0, hours: 0.35, color: 1 },
     firm:    { label: 'Hydro or geothermal', ci: 24, water: null, hours: 0.90, color: 2 },
-    storage: { label: 'Solar plus battery', ci: 55, water: 0.1,  hours: 0.60, color: 3 }
+    storage: { label: 'Solar plus battery', ci: 55, water: 0.005, hours: 0.60, color: 3 }
   };
 
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
@@ -44,7 +44,8 @@
     ['wholesale_usd_mwh', 'Wholesale price'],
     ['tariff_usd_mwh', 'Business tariff'],
     ['carbon_g_kwh', 'Carbon intensity'],
-    ['renewable_pct', 'Renewable share']
+    ['renewable_pct', 'Renewable share'],
+    ['grid_water_l_kwh', 'Water per kWh']
   ];
   const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', stale: 'Stale (not refreshed for 48 hours)', sample: 'Sample' };
 
@@ -101,7 +102,12 @@
       // Site score from WRI Aqueduct where looked up, else the zone's sample score.
       const stressFromSite = s.water_stress != null && s.water_stress !== '';
       const stress = stressFromSite ? +s.water_stress : +z.water_stress;
-      const mwh = mw * A.utilisation * pue * 8760;
+      const itMwh = mw * A.utilisation * 8760;
+      const mwh = itMwh * pue;
+      // WUE is defined per kWh of IT energy; grid water per kWh of all energy used.
+      const wueKnown = s.wue_l_kwh != null && s.wue_l_kwh !== '';
+      const wue = wueKnown ? +s.wue_l_kwh : A.wueOnsite;
+      const onsite = itMwh * wue / 1000, gridWater = mwh * wi / 1000;
       // Network, tax and supplier margin on top of energy; never below zero.
       // The premium compares the tariff with the wholesale price over the same
       // period where it is known; otherwise with the current wholesale price.
@@ -132,7 +138,10 @@
         cost_musd: r1(mwh * tariff / 1e6),
         premium_pct: PREMIUM_NOT_COMPARABLE[s.zone] ? null : Math.round((tariff - ref) / ref * 100),
         premium_note: PREMIUM_NOT_COMPARABLE[s.zone] || '',
-        water_km3: Math.round(mwh * (A.wueOnsite + wi) / 1000),
+        water_km3: Math.round(onsite + gridWater),
+        water_onsite_km3: r1(onsite), water_grid_km3: r1(gridWater),
+        wue_l_kwh: wue, wue_basis: wueKnown ? s.wue_basis : 'default', wue_source: s.wue_source || '',
+        grid_water_l_kwh: wi, grid_water_source: provenance(z, 'grid_water_l_kwh'),
         co2_kt: r1(mwh * ci / 1e6),
         water_stress: stress, water_stress_source: stressFromSite ? 'WRI Aqueduct 4.0' : 'Sample',
         best_alt: best.label, best_key: best.key,

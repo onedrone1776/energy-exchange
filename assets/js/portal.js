@@ -41,7 +41,7 @@
 
   let current = [];
   document.getElementById('download').addEventListener('click', () => {
-    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'capacity_basis', 'capacity_source', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'water_km3', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
+    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'capacity_basis', 'capacity_source', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'water_km3', 'water_onsite_km3', 'water_grid_km3', 'wue_l_kwh', 'wue_basis', 'wue_source', 'grid_water_l_kwh', 'grid_water_source', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
     const blob = new Blob([d3.csvFormat(current, cols)], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -73,12 +73,14 @@
     };
   }
 
+  const WUE_WORDS = { reported: "operator's figure", derived: 'worked out from operator totals', default: 'US average' };
   const siteLines = (d) => [
     [`${d.operator}: ${d.site}`, ''],
     [`${d.city} · ${d.zone_name}`, 'm'],
     [`${fmt(d.it_mw)} MW IT (${d.capacity_basis === 'estimate' ? 'estimated' : d.capacity_basis}) · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
     [`${fmt1(d.energy_gwh)} GWh/yr · $${fmt1(d.cost_musd)}M/yr`, ''],
     [`Premium ${EE.pctText(d.premium_pct)} · water ${fmt(d.water_km3)}k m³/yr`, ''],
+    [`Water: ${fmt1(d.water_onsite_km3)}k cooling (${WUE_WORDS[d.wue_basis] || d.wue_basis}), ${fmt1(d.water_grid_km3)}k power generation`, 'm'],
     [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
   ];
 
@@ -207,7 +209,7 @@
     a.href = 'data.html#freshness';
     a.textContent = 'See sources and dates';
     el.append(a);
-    if (f.refreshed) document.querySelector('.banner .wrap').textContent = 'Grid prices, carbon and renewable share refresh hourly from free public sources where available; site figures are estimates. All costs in US dollars.';
+    if (f.refreshed) document.querySelector('.banner .wrap').textContent = 'Grid prices, carbon, water and renewable share refresh automatically from free public sources where available; site figures are estimates. All costs in US dollars.';
   }
 
   function render() {

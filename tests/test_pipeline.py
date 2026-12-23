@@ -206,8 +206,12 @@ class FakeEmber:
                    [{"entity_code": "CHL", "date": "2024", "emissions_intensity_gco2_per_kwh": 280},
                     {"entity_code": "CHL", "date": "2025", "emissions_intensity_gco2_per_kwh": 250}]
         else:
-            data = [{"entity_code": "BRA", "date": "2026-09-01", "series": "Renewables", "share_of_generation_pct": 88.4}] if monthly else \
-                   [{"entity_code": "CHL", "date": "2025", "series": "Renewables", "share_of_generation_pct": 66.2}]
+            data = [{"entity_code": "BRA", "date": "2026-09-01", "series": "Renewables", "share_of_generation_pct": 88.4},
+                    {"entity_code": "BRA", "date": "2026-09-01", "series": "Coal", "generation_twh": 1}] if monthly else \
+                   [{"entity_code": "CHL", "date": "2025", "series": "Renewables", "share_of_generation_pct": 66.2},
+                    {"entity_code": "CHL", "date": "2024", "series": "Coal", "generation_twh": 9},
+                    {"entity_code": "CHL", "date": "2025", "series": "Coal", "generation_twh": 1},
+                    {"entity_code": "CHL", "date": "2025", "series": "Wind", "generation_twh": 1}]
 
         class R:
             status_code = 200
@@ -225,6 +229,7 @@ def test_ember_falls_back_to_yearly(monkeypatch):
     assert got[("BR", "carbon_g_kwh")] == (95, "Ember (monthly)", "2026-09-01")
     assert got[("CL", "carbon_g_kwh")] == (250, "Ember (yearly)", "2025")
     assert got[("CL", "renewable_pct")] == (66.2, "Ember (yearly)", "2025")
+    assert got[("CL", "grid_water_l_kwh")] == (1.3, "Ember mix x Macknick 2012 (yearly)", "2025")
     yearly = [p for u, p in s.calls if "yearly" in u]
     assert yearly and yearly[0]["entity_code"] == "CHL"
 

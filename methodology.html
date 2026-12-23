@@ -43,14 +43,38 @@
     </ul>
 
     <h2>Water and carbon</h2>
-    <pre>Water (m³/yr) = Energy (MWh/yr) × (on-site WUE + grid water intensity), both in litres per kWh</pre>
+    <pre>Water (m³/yr) = IT energy (MWh/yr) × on-site WUE
+              + total energy (MWh/yr) × grid water intensity</pre>
     <ul>
-      <li>On-site water use effectiveness (WUE) defaults to <b data-a="wueOnsite">1.9</b> litres per kWh, a commonly cited industry average (<a href="https://eesi.org/articles/view/data-centers-and-water-consumption">EESI</a>).</li>
-      <li>Grid water intensity is the water used to generate the zone's electricity. The current values are sample estimates per zone, not yet worked out from the live generation mix.</li>
+      <li>On-site water use effectiveness (WUE) is the litres of cooling water used per kWh of IT energy. An operator's published figure is used where there is one. It is usually an average over all of that operator's sites, or over a world region for Microsoft, so a single site can differ a lot. Operators also differ in whether they count water withdrawn or water consumed. The table below lists every figure.</li>
+      <li>Other sites use <b data-a="wueOnsite">0.36</b> litres per kWh, the modelled US average for 2023 from <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf">Lawrence Berkeley National Laboratory</a>. No comparable world average was found, so it is also used outside the US. The often-quoted 1.8 to 1.9 is not used: it <a href="https://www.datacenterdynamics.com/en/opinions/three-water-numbers-none-of-them-comparable/">traces back to water used by power plants</a>, not data centers.</li>
+      <li>Grid water intensity is the water consumed to generate the zone's electricity: the average of the latest 12 months on the <a href="trends.html">trends page</a>, worked out from the generation mix as described under Trends below. Quebec's average covers only the days collected so far, because Hydro-Québec keeps two days online. The UAE, Saudi Arabia and Ghana use Ember's latest yearly mix.</li>
+      <li>The alternatives use the same water factors: solar and wind close to 0. Hydro or geothermal gets no credit for saving water, because reservoir evaporation is not counted.</li>
       <li>CO₂ = energy use × the zone's average carbon intensity.</li>
       <li>Carbon intensity is on a lifecycle basis everywhere, in gCO₂e/kWh. US, Canadian and European zones apply the lifecycle factors Ember uses (IPCC AR5, 2014) to the live generation mix: coal 820, gas 490, oil and other fossil 700, biomass 230, solar 48, geothermal 38, hydro 24, nuclear 12, wind 11. Storage discharge is left out. Other zones use Ember's reported intensity, worked out the same way (<a href="https://files.ember-energy.org/public-downloads/ember_subnational_data_methodology.pdf">Ember methodology</a>). The alternatives use the same factors (solar plus battery 55 to allow for storage losses).</li>
       <li>Water stress (0 to 5) uses the <a href="https://wri.org/data/aqueduct-global-maps-40-data">WRI Aqueduct 4.0</a> baseline water stress scale. Each site's score is looked up from Aqueduct's baseline annual data for the sub-basin it sits in; a site not yet looked up uses its zone's sample score.</li>
     </ul>
+
+    <h3>Cooling water figures by operator</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="t-left">Operator</th><th>L/kWh</th><th class="t-left">What it covers</th></tr></thead>
+        <tbody>
+          <tr><td class="t-left"><a href="https://sustainability.aboutamazon.com/natural-resources/water">Amazon Web Services</a></td><td>0.12</td><td class="t-left">All sites, 2025, water withdrawn</td></tr>
+          <tr><td class="t-left"><a href="https://datacenters.microsoft.com/sustainability/efficiency/">Microsoft</a></td><td>0.34 / 0.03</td><td class="t-left">Americas / Europe, Middle East and Africa, year to June 2025, owned sites</td></tr>
+          <tr><td class="t-left"><a href="https://theuptimereport.com/data-center-water-usage/">Google</a></td><td>1.02</td><td class="t-left">Derived, as Google publishes no WUE: The Uptime Report's 0.94 litres consumed per kWh of all data center electricity in 2025, from Google's reported totals, × Google's PUE of 1.09</td></tr>
+          <tr><td class="t-left"><a href="https://sustainability.atmeta.com/asset/2025-environmental-data-index">Meta</a></td><td>0.19</td><td class="t-left">All sites, 2024</td></tr>
+          <tr><td class="t-left"><a href="https://www.equinix.com/resources/data-sheets/sustainability-data-summary">Equinix</a></td><td>0.95</td><td class="t-left">All sites, 2024</td></tr>
+          <tr><td class="t-left"><a href="https://investor.digitalrealty.com/node/30251/pdf">Digital Realty</a></td><td>0.59</td><td class="t-left">All sites, 2025</td></tr>
+          <tr><td class="t-left"><a href="https://files.media.anthropocenefii.org/dotorg/prod/media/documents/AFII_QTS_Green.pdf">QTS</a></td><td>0.82</td><td class="t-left">All sites, 2024, as quoted by the Anthropocene Fixed Income Institute</td></tr>
+          <tr><td class="t-left"><a href="https://www.cyrusone.com/hubfs/CyrusOne/2026%20Sustainability%20Report.pdf">CyrusOne</a></td><td>0.25</td><td class="t-left">Built-out sites it manages, 2025</td></tr>
+          <tr><td class="t-left"><a href="https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf">OVHcloud</a></td><td>0.86</td><td class="t-left">Beauharnois itself, financial year 2025</td></tr>
+          <tr><td class="t-left"><a href="https://www.teraco.co.za/about/sustainability">Teraco</a></td><td>0.03</td><td class="t-left">Its data centers, 2025</td></tr>
+          <tr><td class="t-left"><a href="https://www.data4group.com/en/csr/data4s-concrete-actions-to-reduce-water-consumption-in-data-centers/">Data4</a></td><td>0.06</td><td class="t-left">Its campus at Marcoussis, Paris-Saclay, published 2023</td></tr>
+          <tr><td class="t-left"><a href="https://greenmountain.no/wp-content/uploads/Green-Mountain-Sustainability-report-2023.pdf">Green Mountain</a></td><td>0</td><td class="t-left">Rennesøy itself: cooled only with seawater, no fresh water, 2023</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2 id="trends">Trends and price alerts</h2>
     <ul>
@@ -59,7 +83,7 @@
       <li>Daily carbon intensity applies the lifecycle factors above to each day's generation mix. Zones without a daily feed use Ember's monthly figures.</li>
       <li>Water per kWh is an estimate: no grid publishes live water use. It applies median water consumption by fuel from <a href="https://iopscience.iop.org/article/10.1088/1748-9326/7/4/045802">Macknick and others (2012)</a> to the generation mix, in litres per kWh: coal 2.60, nuclear 2.54, biomass 2.09, oil 3.13, gas 0.78, geothermal 0.06, solar and wind close to 0. It takes thermal plants as having cooling towers, which overstates coastal plants.</li>
       <li>Evaporation from hydropower reservoirs is left out, because reservoirs serve other uses too and their losses vary widely. Grids with a lot of hydropower therefore show low water use here.</li>
-      <li>The site estimates in the portal still use the sample water values per zone, so they can differ from the trends page.</li>
+      <li>The portal's site estimates use the 12-month average of these values.</li>
     </ul>
 
     <h2>Alternative energy score</h2>
