@@ -10,6 +10,7 @@ import csv
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -34,6 +35,8 @@ def main():
         if key_name and not env(key_name):
             status["providers"].append({"name": name, "status": "skipped", "reason": f"{key_name} not set"})
             return
+        began = time.monotonic()
+        print(f"{name}: started", flush=True)
         try:
             got, errors = fn(env(key_name) if key_name else None)
         except Exception as e:  # a provider must never stop the run
@@ -41,6 +44,7 @@ def main():
         # Error text can quote a request URL that carries the key: never publish it.
         errors = [redact(e) for e in errors]
         updates.extend(got)
+        print(f"{name}: finished in {time.monotonic() - began:.0f} s", flush=True)
         status["providers"].append({
             "name": name,
             "status": "ok" if got and not errors else ("partial" if got else "failed"),
@@ -100,21 +104,30 @@ def main():
     tariff_periods = {}
     record("Eurostat", None, run_eurostat)
 
+    # The wholesale price over the period each Eurostat tariff covers, so the
+    # premium is not distorted by a recent price spike or slump. ENTSO-E goes
+    # first: it is quick and publishes every price zone, so countries with
+    # several zones get a national average. Energy-Charts, slow at about 2
+    # calls a minute, then fills only the zones ENTSO-E did not, which keeps
+    # the run inside its time limit.
+    entsoe_zones = set()
+
+    def run_entsoe_same_period(k):
+        got, errors = entsoe_eu.same_period_prices(k, tariff_periods, eur_rate())
+        entsoe_zones.update(u.zone for u in got)
+        return got, errors
+
+    record("ENTSO-E (tariff period)", "ENTSOE_API_KEY", run_entsoe_same_period)
+
     def run_same_period(_):
         try:
             rate = eur_rate()
         except Exception:
             rate = None
-        return energy_charts.same_period_prices(tariff_periods, rate)
+        rest = {z: p for z, p in tariff_periods.items() if z not in entsoe_zones}
+        return energy_charts.same_period_prices(rest, rate)
 
-    # The wholesale price over the period each Eurostat tariff covers, so the
-    # premium is not distorted by a recent price spike or slump.
     record("Energy-Charts (tariff period)", None, run_same_period)
-
-    # With an ENTSO-E key: the same, from ENTSO-E, which may publish every
-    # price zone, so countries with several zones get a national average.
-    record("ENTSO-E (tariff period)", "ENTSOE_API_KEY",
-           lambda k: entsoe_eu.same_period_prices(k, tariff_periods, eur_rate()))
     record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)
 
     baseline_text = BASELINE.read_text()
