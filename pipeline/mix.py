@@ -1,5 +1,5 @@
 """Turn a generation mix into renewable share and estimated carbon intensity."""
-from .config import EMISSION_FACTORS
+from .config import EMISSION_FACTORS, WATER_FACTORS
 
 RENEWABLE = {"solar", "wind", "hydro", "geothermal", "biomass", "other_renewable", "marine"}
 
@@ -15,6 +15,15 @@ def summarise(mix):
         if v and v > 0:
             grams += v * EMISSION_FACTORS.get(k, EMISSION_FACTORS["other"])
     return round(renewable / total * 100, 1), round(grams / total)
+
+
+def water_intensity(mix):
+    """Litres of water consumed per kWh generated, or None. Hydropower counts
+    as generation but its reservoir evaporation is left out."""
+    total = sum(v for v in mix.values() if v and v > 0)
+    if total <= 0:
+        return None
+    return sum(v * WATER_FACTORS.get(k, WATER_FACTORS["other"]) for k, v in mix.items() if v and v > 0) / total
 
 
 # EIA-930 fuel type codes. Since mid-2024 EIA-930 also reports storage and

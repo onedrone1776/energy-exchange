@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 # wholesale_same_period_usd_mwh: the wholesale price over the period the
 # reported tariff covers, so the premium compares like with like.
-TRACKED = ["wholesale_usd_mwh", "wholesale_same_period_usd_mwh", "tariff_usd_mwh", "carbon_g_kwh", "renewable_pct"]
+TRACKED = ["wholesale_usd_mwh", "wholesale_same_period_usd_mwh", "tariff_usd_mwh", "carbon_g_kwh", "renewable_pct", "grid_water_l_kwh"]
 # Source text of a tariff worked out from the wholesale price; such a tariff
 # is worked out afresh each run instead of being kept.
 DERIVED_PREFIX = "Wholesale price + sample margin"
@@ -16,6 +16,9 @@ META = ["source", "as_of", "label"]
 # as stale instead of live. Monthly and yearly reported values are exempt.
 STALE_AFTER = timedelta(hours=48)
 AGEING_LABELS = {"live", "estimated"}
+# A 12-month average moves slowly and some of its sources are monthly or yearly.
+NEVER_STALE = {"grid_water_l_kwh"}
+DIGITS = {"grid_water_l_kwh": 2}   # one decimal for the other fields
 
 
 def columns(base_cols):
@@ -72,7 +75,7 @@ def merge(baseline_rows, current_rows, updates, now=None):
         row = by_zone.get(u.zone)
         if row is None or u.field not in TRACKED:
             continue
-        row[u.field] = _fmt(u.value)
+        row[u.field] = _fmt(u.value, DIGITS.get(u.field, 1))
         row[f"{u.field}_source"] = u.source
         row[f"{u.field}_as_of"] = u.as_of
         row[f"{u.field}_label"] = u.label
@@ -87,7 +90,7 @@ def merge(baseline_rows, current_rows, updates, now=None):
 def mark_stale(row, now):
     """Relabel hourly-feed values that stopped refreshing as stale."""
     for f in TRACKED:
-        if row.get(f"{f}_label") in AGEING_LABELS:
+        if f not in NEVER_STALE and row.get(f"{f}_label") in AGEING_LABELS:
             when = parse_as_of(row.get(f"{f}_as_of"))
             if when and now - when > STALE_AFTER:
                 row[f"{f}_label"] = "stale"
@@ -116,9 +119,9 @@ def derive_tariff(row, base):
     row["tariff_usd_mwh_label"] = "estimated"
 
 
-def _fmt(v):
+def _fmt(v, digits=1):
     v = float(v)
-    return str(int(v)) if v.is_integer() else str(round(v, 1))
+    return str(int(v)) if v.is_integer() else str(round(v, digits))
 
 
 def to_csv(rows, base_cols):

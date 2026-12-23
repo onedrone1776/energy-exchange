@@ -9,29 +9,19 @@ ELECTRICITYMAPS_API_KEY (optional paid upgrade).
 import csv
 import json
 import os
-import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import build
+from . import build, water
+from .history import mix_zones, read_table
 from .providers import canada, eia, eia_retail, eia_wholesale, electricitymaps, ember, energy_charts, entsoe_eu, eurostat, fx
+from .redact import redact
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "data" / "baseline" / "zones_sample.csv"
 ZONES = ROOT / "data" / "zones.csv"
 STATUS = ROOT / "data" / "status.json"
-
-
-KEY_NAMES = ["EIA_API_KEY", "ENTSOE_API_KEY", "EMBER_API_KEY", "ELECTRICITYMAPS_API_KEY"]
-
-
-def redact(text):
-    for name in KEY_NAMES:
-        key = os.environ.get(name)
-        if key:
-            text = text.replace(key, "***")
-    return re.sub(r"(api_key|securityToken|token)=[^&\s]+", r"\1=***", text)
 
 
 def main():
@@ -87,6 +77,12 @@ def main():
     record("ICE hub prices (EIA)", None, lambda _: eia_wholesale.run(now=now))
 
     record("ENTSO-E", "ENTSOE_API_KEY", run_entsoe)
+
+    # Water used to generate the power, from the history the trends page shows.
+    # Zones without one keep Ember's latest yearly mix.
+    history = ROOT / "data" / "history"
+    record("Water history", None, lambda _: water.run(
+        mix_zones(), read_table(history / "water.csv"), read_table(history / "water_monthly.csv")))
 
     # Business tariffs: reported averages, slower than the grid feeds.
     retail_start = (now - timedelta(days=550)).strftime("%Y-%m")

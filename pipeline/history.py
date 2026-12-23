@@ -30,27 +30,16 @@ import pandas as pd
 import requests
 
 from .config import (EIA_RESPONDENT, EMBER_COUNTRY, ENERGY_CHARTS, HISTORY_START, ICE_HUB,
-                     SITE_URL, WATER_FACTORS)
-from .mix import eia_category, entsoe_category, summarise
+                     SITE_URL)
+from .mix import eia_category, entsoe_category, summarise, water_intensity
 from .providers import canada, eia_wholesale, ember, energy_charts
-from .run import redact
+from .providers.ember import ember_mixes
+from .redact import redact
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "history"
 REFRESH_DAYS = 10     # re-read this many days each run, to pick up revisions
 CET = ZoneInfo("Europe/Berlin")
-
-# ---------------------------------------------------------------- water
-
-
-def water_intensity(mix):
-    """Litres of water consumed per kWh generated, or None. Hydropower counts
-    as generation but its reservoir evaporation is left out."""
-    total = sum(v for v in mix.values() if v and v > 0)
-    if total <= 0:
-        return None
-    return sum(v * WATER_FACTORS.get(k, WATER_FACTORS["other"]) for k, v in mix.items() if v and v > 0) / total
-
 
 def mix_values(mix):
     """(carbon g/kWh, water L/kWh) for one day's or month's generation mix."""
@@ -450,10 +439,6 @@ def add_up(mixes):
     return dict(total)
 
 
-EMBER_SERIES = {"bioenergy": "biomass", "coal": "coal", "gas": "gas", "hydro": "hydro", "nuclear": "nuclear",
-                "other fossil": "other_fossil", "other renewables": "other_renewable", "solar": "solar", "wind": "wind"}
-
-
 def monthly_ember(session, start, key, zones):
     """({zone: {month: g/kWh}}, {zone: {month: L/kWh}}, errors)"""
     codes = {EMBER_COUNTRY[z]: z for z in zones}
@@ -476,16 +461,6 @@ def monthly_ember(session, start, key, zones):
     except Exception as e:
         errors.append(f"generation: {type(e).__name__}: {e}"[:300])
     return dict(carbon), dict(water), errors
-
-
-def ember_mixes(rows):
-    mixes = defaultdict(lambda: defaultdict(float))
-    for row in rows:
-        cat = EMBER_SERIES.get(str(row.get("series", "")).strip().lower())
-        v = ember._num(row, "generation_twh")
-        if cat and v is not None:
-            mixes[(row.get("entity_code"), str(row.get("date", ""))[:7])][cat] += v
-    return {k: dict(v) for k, v in mixes.items()}
 
 
 # ---------------------------------------------------------------- tables

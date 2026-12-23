@@ -50,7 +50,7 @@ The key ends up in the published page, as with any browser map key, which is why
 
 | File | Contents |
 | --- | --- |
-| `data/sites.csv` | 50 sample sites: operator, city, grid zone, coordinates, IT capacity (MW), reported fleet PUE where published |
+| `data/sites.csv` | 50 sample sites: operator, city, grid zone, coordinates, IT capacity (MW), reported fleet PUE and cooling water (`wue_*`) where published |
 | `data/zones.csv` | Refreshed by the hourly data job (see Live data). 31 grid zones: wholesale price, business tariff (US$/MWh), carbon intensity (gCO₂/kWh), renewable share, grid water intensity (L/kWh), water stress (0 to 5), new solar, wind and hydro or geothermal costs |
 | `data/status.json` | Report of the last data run: which providers worked and how many values they refreshed |
 | `data/baseline/zones_sample.csv` | The fixed sample zone values the data job starts from |
@@ -65,7 +65,7 @@ All logic is in `assets/js/metrics.js`.
 
 - **Energy** (MWh/yr) = IT capacity × utilisation (default 60%) × PUE (reported, else 1.55) × 8,760 hours.
 - **Cost** = energy × the zone's business tariff. **Power premium** = (tariff − wholesale) ÷ wholesale.
-- **Water** (m³/yr) = energy × (1.9 L/kWh on site + the zone's grid water intensity).
+- **Water** (m³/yr) = IT energy × the operator's published WUE (else 0.36 L/kWh, LBNL's US average) + total energy × the zone's grid water intensity (12-month average of generation mix × Macknick 2012, `pipeline/water.py`).
 - **CO₂** = energy × the zone's average carbon intensity.
 - **Alternatives**: solar PPA, wind PPA, hydro or geothermal where available, and solar plus battery. Each pays the zone's network charge (tariff − wholesale) on top of its energy price.
 - **Score** = 60% cost saving + 20% carbon reduction + 15% water reduction (scaled by water stress) + 5% share of hours supplied.
@@ -86,7 +86,7 @@ All logic is in `assets/js/metrics.js`.
 
 1. Starts from `data/baseline/zones_sample.csv` and the last published `data/zones.csv`.
 2. Asks each provider whose key is set for fresh values. A provider without a key is skipped, and a failing provider never stops the run.
-3. Writes `data/zones.csv` with a `_source`, `_as_of` and `_label` column for each refreshed field (wholesale price, carbon intensity, renewable share), and `data/status.json` with the run report.
+3. Writes `data/zones.csv` with a `_source`, `_as_of` and `_label` column for each refreshed field (wholesale price, tariff, carbon intensity, renewable share, grid water), and `data/status.json` with the run report.
 4. Commits the files when the zone table changed, then redeploys the site.
 
 A value that could not be refreshed keeps its last good value. The portal and the data page show which values are live, reported, estimated or sample, and when.
@@ -109,7 +109,7 @@ EIA_API_KEY=... python -m pipeline.run
 pip install pytest && python -m pytest tests
 ```
 
-Business tariffs, water and alternative energy prices stay sample values in this phase.
+Alternative energy prices stay sample values in this phase.
 
 ## Next steps
 
