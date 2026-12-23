@@ -110,6 +110,11 @@ def main():
     # The wholesale price over the period each Eurostat tariff covers, so the
     # premium is not distorted by a recent price spike or slump.
     record("Energy-Charts (tariff period)", None, run_same_period)
+
+    # With an ENTSO-E key: the same, from ENTSO-E, which may publish every
+    # price zone, so countries with several zones get a national average.
+    record("ENTSO-E (tariff period)", "ENTSOE_API_KEY",
+           lambda k: entsoe_eu.same_period_prices(k, tariff_periods, eur_rate()))
     record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)
 
     baseline_text = BASELINE.read_text()

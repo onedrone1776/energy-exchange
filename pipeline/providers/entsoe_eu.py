@@ -56,3 +56,65 @@ def run(api_key, usd_per_eur, client=None, now=None):
         except Exception as e:
             errors.append(f"{zone} generation: {type(e).__name__}: {e}"[:300])
     return updates, errors
+
+
+# Countries whose tariff is a national average but which have several price
+# zones: the same-period price is the plain mean of all of them, so it covers
+# the same area as the tariff. ENTSO-E publishes every zone under one licence.
+NATIONAL_AREAS = {
+    "NO": ["NO_1", "NO_2", "NO_3", "NO_4", "NO_5"],
+    "SE": ["SE_1", "SE_2", "SE_3", "SE_4"],
+}
+NATIONAL_LABEL = "national average"
+
+
+def half_year(period):
+    """'2026-S1' -> (start, end) as UTC Timestamps, or None."""
+    try:
+        year, half = period.split("-S")
+        year, half = int(year), int(half)
+    except (ValueError, AttributeError):
+        return None
+    if half not in (1, 2):
+        return None
+    start = pd.Timestamp(year=year, month=1 if half == 1 else 7, day=1, tz="UTC")
+    end = pd.Timestamp(year=year if half == 1 else year + 1, month=7 if half == 1 else 1, day=1, tz="UTC")
+    return start, end
+
+
+def same_period_prices(api_key, tariff_periods, usd_per_eur, client=None):
+    """Average day-ahead price over each zone's tariff period (Eurostat half-year).
+
+    Runs after Energy-Charts' version, so it wins where both have a value, and
+    covers the zones whose prices Energy-Charts may not publish."""
+    if not usd_per_eur:
+        return [], ["ECB rate unavailable, same-period prices skipped"]
+    if client is None:
+        from entsoe import EntsoePandasClient
+        client = EntsoePandasClient(api_key=api_key)
+    updates, errors = [], []
+    for zone, period in sorted(tariff_periods.items()):
+        bounds = half_year(period)
+        if zone not in ENTSOE_AREA or not bounds:
+            continue
+        areas = NATIONAL_AREAS.get(zone, [ENTSOE_AREA[zone]])
+        try:
+            means = []
+            for area in areas:
+                prices = client.query_day_ahead_prices(area, start=bounds[0], end=bounds[1])
+                if isinstance(prices, pd.DataFrame):
+                    prices = prices.iloc[:, 0]
+                prices = pd.to_numeric(prices, errors="coerce").dropna()
+                if len(prices):
+                    print(f"ENTSO-E {area} {period}: mean {prices.mean():.1f} EUR/MWh")
+                    means.append(float(prices.mean()))
+            if len(means) == len(areas):
+                where = f"{NATIONAL_LABEL} of {len(areas)} price zones" if len(areas) > 1 else areas[0]
+                updates.append(Update(zone, "wholesale_same_period_usd_mwh",
+                                      round(sum(means) / len(means) * usd_per_eur, 1),
+                                      f"ENTSO-E day-ahead, {where} ({period} average)", period, "reported"))
+            else:
+                errors.append(f"{zone} {period}: prices for {len(means)} of {len(areas)} zones, skipped")
+        except Exception as e:
+            errors.append(f"{zone} {period} price: {type(e).__name__}: {e}"[:300])
+    return updates, errors
