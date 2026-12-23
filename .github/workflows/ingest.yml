@@ -20,7 +20,7 @@ concurrency:
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # Energy-Charts allows about 2 calls a minute
+    timeout-minutes: 45  # Energy-Charts allows about 2 calls a minute; runs take 25 to 35 minutes
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
@@ -37,6 +37,7 @@ jobs:
       - run: pip install -r pipeline/requirements.txt
       - name: Run data jobs
         env:
+          PYTHONUNBUFFERED: "1"  # show progress live, so a slow provider is visible
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           ENTSOE_API_KEY: ${{ secrets.ENTSOE_API_KEY }}
           EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
