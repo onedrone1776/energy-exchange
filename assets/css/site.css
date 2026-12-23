@@ -157,3 +157,4 @@ summary { cursor: pointer; font-weight: 600; }
 .toolbar label { min-width: 0; max-width: 100%; }
 .toolbar select { min-width: 0; max-width: min(100%, 280px); }
 main.wrap { padding-top: 32px; padding-bottom: 64px; }
+.chart .halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }

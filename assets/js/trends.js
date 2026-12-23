@@ -111,7 +111,9 @@
     const all = series.flatMap((s) => s.pts);
     const x = d3.scaleUtc().domain([start, Math.max(Date.now(), +d3.max(all, (p) => p.t))]).range([m.l, width - m.r]);
     const hi = d3.max(all, (p) => p.v);
-    const y = d3.scaleLinear().domain([Math.min(0, d3.min(all, (p) => p.v)), Math.max(target && target < hi * 2 ? target * 1.05 : 0, hi) || 1]).nice(5).range([height - m.b, m.t]);
+    // Round only the top of the scale, so a brief negative price does not open a large empty band below zero.
+    const top = d3.nice(0, Math.max(target && target < hi * 2 ? target * 1.05 : 0, hi) || 1, 5)[1];
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(all, (p) => p.v) * 1.1), top]).range([height - m.b, m.t]);
     const svg = d3.select(box).append('svg').attr('width', width).attr('height', height).attr('tabindex', 0).attr('role', 'img')
       .attr('aria-label', `${series.map((s) => s.name).join(' and ')}: ${metric} in ${M.unit}, ${dayText(d3.min(all, (p) => p.t))} to ${dayText(d3.max(all, (p) => p.t))}. Use the arrow keys to read values.`);
 
@@ -124,7 +126,6 @@
 
     if (target && target <= y.domain()[1]) {
       svg.append('line').attr('x1', m.l).attr('x2', width - m.r).attr('y1', y(target)).attr('y2', y(target)).style('stroke', 'var(--muted)').style('stroke-width', 1.5).style('stroke-dasharray', '6 4');
-      svg.append('text').attr('class', 'strong').attr('x', m.l + 6).attr('y', y(target) - 5).text(`Your alert ${M.fmt(target)}`);
     }
     for (const s of series) {
       // Break the line where data is missing instead of drawing across the gap.
@@ -143,6 +144,10 @@
 
     zs.filter((z) => points(metric, z) && !series.some((s) => s.zone === z)).forEach((z) =>
       box.append(el('p', `${zoneName.get(z)} has no values in this period. Choose a longer one.`, 'sub')));
+
+    if (target && target <= y.domain()[1]) {
+      svg.append('text').attr('class', 'strong halo').attr('x', m.l + 6).attr('y', y(target) - 5).text(`Your alert ${M.fmt(target)}`);
+    }
 
     // Crosshair and tooltip, by pointer or arrow keys
     const stops = [...new Set(all.map((p) => +p.t))].sort(d3.ascending);
@@ -203,10 +208,10 @@
     const parts = zs.filter((z) => info[metric].zones[z]).map((z) => {
       const m = info[metric].zones[z], s = metric === 'price' ? info.price.series[m.series] : m;
       const who = zs.length > 1 ? zoneName.get(z) + ': ' : '';
-      return metric === 'price' ? `${who}${s.name}. ${s.basis}. Source: ${s.source}.` : `${who}${m.every === 'month' ? 'Monthly' : 'Daily'} generation mix from ${s.source}.`;
+      return metric === 'price' ? `${s.name}: ${s.basis[0].toLowerCase()}${s.basis.slice(1)}. Source: ${s.source}.` : `${who}${m.every === 'month' ? 'Monthly' : 'Daily'} generation mix from ${s.source}.`;
     });
     if (!parts.length) return '';
-    if (metric === 'price') parts.push('Red dots mark the peak of each price spike.');
+    if (metric === 'price') parts.push(`Red dots mark the peak of each price spike${zs.length > 1 ? ' in ' + zoneName.get(state.zone) : ''}.`);
     if (metric === 'carbon') parts.push('Lifecycle emissions per kWh generated.');
     if (metric === 'water') parts.push('Water evaporated at power plants, from typical rates per fuel. Hydropower reservoirs are left out. No grid publishes live water use.');
     return parts.join(' ');

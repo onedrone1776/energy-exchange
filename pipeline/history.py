@@ -195,14 +195,13 @@ def ice_days(frame):
     return dict(out)
 
 
-ERCOT_LIST = "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13060"
+ERCOT_LIST = "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId={}"
+ERCOT_YEARLY, ERCOT_DAILY = 13060, 12331  # the yearly file runs a few days behind the daily one
 ERCOT_DOC = "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId={}"
 
 
 def prices_ercot(session, start, end, fx=None):
-    r = session.get(ERCOT_LIST, timeout=60)
-    r.raise_for_status()
-    docs = [d["Document"] for d in r.json()["ListDocsByRptTypeRes"]["DocumentList"]]
+    docs = ercot_docs(session, ERCOT_YEARLY)
     out, errors = {}, []
     for year in range(start.year, end.year + 1):
         found = [d for d in docs if f"{year}.zip" in d.get("ConstructedName", "") or f"_{year}" in d.get("FriendlyName", "")]
@@ -216,7 +215,22 @@ def prices_ercot(session, start, end, fx=None):
             sheets = pd.read_excel(io.BytesIO(z.read(z.namelist()[0])), sheet_name=None)
         for frame in sheets.values():
             out.update(ercot_days(frame))
+    try:
+        daily = [d for d in ercot_docs(session, ERCOT_DAILY) if "csv" in d.get("FriendlyName", "").lower()]
+        for doc in sorted(daily, key=lambda d: d.get("PublishDate", ""))[-REFRESH_DAYS:]:
+            r = session.get(ERCOT_DOC.format(doc["DocID"]), timeout=60)
+            r.raise_for_status()
+            with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+                out.update(ercot_days(pd.read_csv(io.BytesIO(z.read(z.namelist()[0])))))
+    except Exception as e:
+        errors.append(f"daily report: {type(e).__name__}: {e}"[:300])
     return {"ERCOT North": out}, errors
+
+
+def ercot_docs(session, report):
+    r = session.get(ERCOT_LIST.format(report), timeout=60)
+    r.raise_for_status()
+    return [d["Document"] for d in r.json()["ListDocsByRptTypeRes"]["DocumentList"]]
 
 
 def ercot_days(frame):
