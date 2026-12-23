@@ -101,9 +101,9 @@ def test_ercot_days():
 
 
 def test_elexon_ignores_n2ex_and_empty_rows():
-    body = {"data": [{"dataProvider": "APXMIDP", "settlementDate": "2026-01-02", "price": 80, "volume": 5},
-                     {"dataProvider": "N2EXMIDP", "settlementDate": "2026-01-02", "price": 0, "volume": 0}]}
-    assert h.elexon_days(body) == [("2026-01-02", 80)]
+    body = {"data": [{"dataProvider": "APXMIDP", "settlementDate": "2026-01-02", "settlementPeriod": 1, "price": 80, "volume": 5},
+                     {"dataProvider": "N2EXMIDP", "settlementDate": "2026-01-02", "settlementPeriod": 1, "price": 0, "volume": 0}]}
+    assert h.elexon_days(body) == {("2026-01-02", 1): 80}
 
 
 def test_ieso_hours():
@@ -139,3 +139,17 @@ def test_failed_sources_keep_old_values(tmp_path, monkeypatch):
     h.write_table(tmp_path / "prices.csv", {"GB": {"2026-01-01": 80.0}}, 1)
     assert h.main([], session=Down(), now=datetime(2026, 1, 2, tzinfo=timezone.utc)) == 0
     assert h.read_table(tmp_path / "prices.csv") == {"GB": {"2026-01-01": 80.0}}
+
+
+def test_power_days_keeps_hourly_days_when_the_feed_turns_quarter_hourly():
+    t0 = int(datetime(2025, 12, 31, tzinfo=h.CET).timestamp())
+    times = [t0 + 3600 * i for i in range(24)] + [t0 + 86400 + 900 * i for i in range(96)]
+    body = {"unix_seconds": times, "production_types": [{"name": "Nuclear", "data": [1] * len(times)}]}
+    assert set(h.power_days(body)) == {"2025-12-31", "2026-01-01"}
+
+
+def test_drop_incomplete_leaves_out_days_missing_a_main_fuel():
+    days = {f"2026-01-0{i}": {"gas": 50.0, "wind": 50.0} for i in range(1, 8)}
+    days["2026-01-03"] = {"gas": 0.0, "wind": 90.0}
+    days["2026-01-04"] = {"gas": 10.0, "wind": 10.0}
+    assert set(days) - set(h.drop_incomplete(days)) == {"2026-01-03", "2026-01-04"}

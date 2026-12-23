@@ -158,14 +158,17 @@ def energy_charts_days(body):
 def prices_ice(session, start, end, fx=None):
     out, errors = defaultdict(dict), []
     for year in range(start.year, end.year + 1):
-        try:
-            urls = [eia_wholesale.URL, eia_wholesale.ARCHIVE_URL]
-            frame = next((f for f in (eia_wholesale._read(session, u.format(year=year)) for u in urls) if f is not None), None)
-        except Exception as e:
-            errors.append(f"{year}: {type(e).__name__}: {e}"[:300])
-            continue
+        frame, problems = None, []
+        # Finished years move to the archive; the old address then returns a web page.
+        for url in (eia_wholesale.URL, eia_wholesale.ARCHIVE_URL)[::1 if year == end.year else -1]:
+            try:
+                frame = eia_wholesale._read(session, url.format(year=year))
+            except Exception as e:
+                problems.append(f"{type(e).__name__}: {e}")
+            if frame is not None:
+                break
         if frame is None:
-            errors.append(f"{year}: no file")
+            errors.append(f"{year}: no file. {' '.join(problems)}"[:300])
             continue
         for hub, days in ice_days(frame).items():
             out[hub].update(days)
@@ -230,20 +233,23 @@ ELEXON_URL = "https://data.elexon.co.uk/bmrs/api/v1/balancing/pricing/market-ind
 
 
 def prices_elexon(session, start, end, fx):
-    pairs = []
-    for a, b in chunks(start, end, 7):
-        r = session.get(ELEXON_URL, timeout=60, params={
-            "from": a.isoformat(), "to": b.isoformat(), "settlementPeriodFrom": 1, "settlementPeriodTo": 50,
-            "dataProviders": "APXMIDP", "format": "json"})
-        r.raise_for_status()
-        pairs += elexon_days(r.json())
-    return {"GB": {d: fx.usd(p, "GBP", d) for d, p in daily_mean(pairs, 40).items()}}, []
+    rows, errors = {}, []
+    for a, b in chunks(start, end, 6):
+        try:  # by time, not settlement period, which fails around clock changes
+            r = session.get(ELEXON_URL, timeout=60, params={
+                "from": f"{a}T00:00Z", "to": f"{b + timedelta(days=1)}T00:00Z", "dataProviders": "APXMIDP", "format": "json"})
+            r.raise_for_status()
+            rows.update(elexon_days(r.json()))
+        except Exception as e:
+            errors.append(f"{a}: {type(e).__name__}: {e}"[:300])
+    pairs = [(day, p) for (day, _period), p in rows.items()]
+    return {"GB": {d: fx.usd(p, "GBP", d) for d, p in daily_mean(pairs, 40).items()}}, errors
 
 
 def elexon_days(body):
     # N2EXMIDP rows carry price 0 with no volume, so only APXMIDP is used.
-    return [(x["settlementDate"], x["price"]) for x in body.get("data") or []
-            if x.get("dataProvider") == "APXMIDP" and (x.get("volume") or 0) > 0]
+    return {(x["settlementDate"], x["settlementPeriod"]): x["price"] for x in body.get("data") or []
+            if x.get("dataProvider") == "APXMIDP" and (x.get("volume") or 0) > 0}
 
 
 IESO_PRICE = "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_{day}.xml"
@@ -355,9 +361,6 @@ def power_days(body):
     """Daily sums of public_power production types, for days that are at least
     20 hours complete."""
     times = body.get("unix_seconds") or []
-    if len(times) < 2:
-        return {}
-    step = min(b - a for a, b in zip(times, times[1:]))
     day_of = [datetime.fromtimestamp(t, CET).date().isoformat() for t in times]
     days, seen = defaultdict(lambda: defaultdict(float)), defaultdict(set)
     for pt in body.get("production_types") or []:
@@ -369,9 +372,9 @@ def power_days(body):
             continue
         for d, t, v in zip(day_of, times, pt.get("data") or []):
             if v is not None:
-                seen[d].add(t)
+                seen[d].add(t // 3600)  # hours, as feeds move from hourly to 15-minute values
                 days[d][cat] += max(v, 0)
-    return {d: dict(m) for d, m in days.items() if len(seen[d]) * step >= 20 * 3600}
+    return {d: dict(m) for d, m in days.items() if len(seen[d]) >= 20}
 
 
 def mix_canada(session, start, end, _=None):
@@ -402,6 +405,18 @@ def mix_canada(session, start, end, _=None):
     except Exception as e:
         errors.append(f"CA-QC: {type(e).__name__}: {e}"[:300])
     return out, errors
+
+
+def drop_incomplete(days):
+    """Leave out days on which the feed missed part of the generation: less than
+    half the usual total, or nothing from a fuel that is usually 10% or more."""
+    if len(days) < 5:
+        return days
+    totals = {d: sum(m.values()) for d, m in days.items()}
+    usual = statistics.median(totals.values())
+    main_fuels = [k for k in {k for m in days.values() for k in m}
+                  if statistics.median(m.get(k, 0) / totals[d] if totals[d] > 0 else 0 for d, m in days.items()) >= 0.1]
+    return {d: m for d, m in days.items() if totals[d] >= usual / 2 and all(m.get(k, 0) > 0 for k in main_fuels)}
 
 
 def add_up(mixes):
@@ -677,7 +692,7 @@ def main(argv=None, session=None, now=None):
 
     def apply_mix(got):
         for sid, days in got.items():
-            for d, mix in days.items():
+            for d, mix in drop_incomplete(days).items():
                 v = mix_values(mix)
                 if v and d < today.isoformat():  # today is not complete yet
                     tables["carbon"].setdefault(sid, {})[d], tables["water"].setdefault(sid, {})[d] = v
