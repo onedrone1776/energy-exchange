@@ -1,7 +1,7 @@
 name: Build world data center registry
 
-# Pulls data center records from OpenStreetMap, Wikidata, Epoch AI and the
-# hand-curated list, then commits data/registry/. Weekly: the sources change
+# Pulls data center records from OpenStreetMap, Wikidata, Epoch AI, Data
+# Landscapers, Data Center Atlas, Compute Atlas and the hand-curated list, then commits data/registry/. Weekly: the sources change
 # slowly, and Overpass and Nominatim ask clients not to poll often.
 on:
   schedule:

@@ -6,7 +6,7 @@
     operating: 'Operating', under_construction: 'Under construction', planned: 'Planned',
     proposed: 'Proposed or feasibility', cancelled: 'Cancelled', decommissioned: 'Past (closed or demolished)'
   };
-  const SOURCES = { osm: 'OpenStreetMap', wikidata: 'Wikidata', epoch: 'Epoch AI', curated: 'Cited report' };
+  const SOURCES = { osm: 'OpenStreetMap', wikidata: 'Wikidata', epoch: 'Epoch AI', africa: 'Data Landscapers', dcatlas: 'Data Center Atlas', compute: 'Compute Atlas', curated: 'Cited report' };
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa', 'Asia-Pacific', 'Other'];
   const PAGE = 200;
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
@@ -254,7 +254,7 @@
         [d.status_detail, 'm'],
         [[d.country, d.region].filter(Boolean).join(' · '), 'm'],
         [d.it != null ? `${fmt(d.it)} MW IT` : d.pw != null ? `${fmt(d.pw)} MW total power (${d.capacity_basis})` : '', ''],
-        [d.location_precision === 'town' ? 'Location is approximate (town level)' : '', 'm']
+        [{ town: 'Location is approximate (town level)', region: 'Location is approximate (region level)' }[d.location_precision] || '', 'm']
       ].filter(([s]) => s);
       tip.replaceChildren(...lines.map(([s, c]) => { const x = document.createElement('div'); if (c) x.className = c; x.textContent = s; return x; }));
       const src = document.createElement('div');

@@ -14,6 +14,16 @@ Sources, all free and public:
 * Epoch AI, Frontier Data Centers hub. Licence: Creative Commons Attribution
   (credit Epoch AI). Addresses are placed on the map with OSM Nominatim,
   whose results are also ODbL.
+* Data Landscapers, Africa data centres. Licence: CC BY 4.0. Facilities across
+  Africa with a status and the source links behind each row.
+* Data Center Atlas (kiankyars), sites worldwide with a dated source for each
+  status. Licence: CC BY 4.0 for the compiled data; some locations come from
+  OpenStreetMap (ODbL). Locations taken from Google Maps or closed directories
+  are left out.
+* Compute Atlas survey of the United States, as republished with corrections by
+  SueDataCenters.org. Licence: CC BY 4.0. Only projects that are not operating
+  yet, or were cancelled, are used: OpenStreetMap already covers operating US
+  sites, and a second list of them would mostly add duplicates.
 * data/registry/curated.csv: projects added by hand, each with a public
   source (news report, planning record or company statement). Used for
   cancelled and proposed projects that the open datasets do not record.
@@ -55,6 +65,12 @@ WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
 EPOCH_SITES = "https://epoch.ai/data/data_centers/data_centers.csv"
 EPOCH_TIMELINES = "https://epoch.ai/data/data_centers/data_center_timelines.csv"
 EPOCH_PAGE = "https://epoch.ai/data/data-centers"
+AFRICA_PAGE = "https://corpus.data-landscapers.io/datasets/data-centres/"
+AFRICA_FALLBACK = AFRICA_PAGE + "data-centres-2026-12-20.csv"
+DCATLAS_PAGE = "https://kiankyars.github.io/datacenter-atlas/"
+DCATLAS_FILES = DCATLAS_PAGE + "downloads/latest/"
+COMPUTE_PAGE = "https://suedatacenters.org/data-centers/data"
+COMPUTE_CSV = "https://suedatacenters.org/data-centers.csv"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 NATURAL_EARTH = "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip"
 
@@ -72,7 +88,12 @@ LICENCES = {
     "osm": "ODbL 1.0 (OpenStreetMap contributors)",
     "wikidata": "CC0 1.0",
     "epoch": "CC BY (Epoch AI)",
+    "africa": "CC BY 4.0 (Data Landscapers)",
+    "dcatlas": "CC BY 4.0 (Data Center Atlas)",
+    "compute": "CC BY 4.0 (Compute Atlas; SueDataCenters.org)",
 }
+
+OSM_LOCATION = "; location ODbL 1.0 (OpenStreetMap contributors)"
 
 COLUMNS = [
     "id", "name", "operator", "status", "status_detail", "status_date",
@@ -472,6 +493,194 @@ class Geocoder:
         self.path.write_text(json.dumps(self.cache, indent=1, sort_keys=True) + "\n")
 
 
+# ---------------------------------------------------------------- Data Landscapers (Africa)
+
+AFRICA_STATUS = {
+    "operational": ("operating", "operational"),
+    "under construction": ("under_construction", "under construction"),
+    "planned": ("planned", "planned"),
+    "on hold": ("proposed", "on hold: paused by its sponsors"),
+    "decommissioned": ("decommissioned", "decommissioned"),
+}
+
+
+def first_url(v):
+    """First web link in a list separated by semicolons, pipes or spaces."""
+    m = re.search(r"https?://[^\s;|]+", clean(v))
+    return m.group(0).rstrip(",") if m else ""
+
+
+def parse_latlon(v):
+    m = re.fullmatch(r"(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)", clean(v))
+    if not m:
+        return None
+    lat, lon = float(m.group(1)), float(m.group(2))
+    return (lat, lon) if abs(lat) <= 90 and abs(lon) <= 180 else None
+
+
+def africa_town(city):
+    """'Johannesburg (Alberton)' -> 'Johannesburg'; blank when the source gives no place."""
+    town = re.split(r"[(;]", clean(city))[0].strip()
+    return "" if town.lower().startswith(("not ", "unknown")) else town
+
+
+def africa_records(rows, geocode):
+    out = []
+    for r in rows:
+        status = AFRICA_STATUS.get(clean(r.get("operational_status")).lower())
+        if not status:  # "Unknown": the source could not establish a status
+            continue
+        city, iso3 = clean(r.get("city")), clean(r.get("country"))
+        at = parse_latlon(r.get("gps_coordinates"))
+        if at:
+            lat, lon = at
+            precision = "town" if "approx" in clean(r.get("comments")).lower() else "point"
+        else:
+            hit = geocode(africa_town(city), iso3) if africa_town(city) else None
+            if not hit:
+                print(f"Africa: could not place {r.get('facility_name')!r} ({city}, {iso3})", file=sys.stderr)
+                continue
+            lat, lon, precision = hit[0], hit[1], "town"
+        it_mw = num(r.get("it_capacity_mw"))
+        year = re.match(r"\d{4}", clean(r.get("year_operational")))
+        checked = clean(r.get("last_verified")) or clean(r.get("last_updated"))
+        out.append({
+            "name": clean(r.get("facility_name")), "operator": clean(r.get("operator_name")),
+            "status": status[0], "status_detail": f"{status[1]} (Data Landscapers, checked {checked})",
+            "status_date": year.group(0) if year and status[0] != "decommissioned" else "",
+            "lat": lat, "lon": lon, "location_precision": precision,
+            "it_mw": it_mw or None, "power_mw": None,
+            "capacity_basis": "IT capacity (Data Landscapers)" if it_mw else "",
+            "address": ", ".join(x for x in [city, clean(r.get("country_name"))] if x),
+            "source": "africa", "source_id": clean(r.get("facility_id")),
+            "source_url": first_url(r.get("source_urls")) or AFRICA_PAGE, "licence": LICENCES["africa"],
+        })
+    return out
+
+
+def latest_africa_url(page_html):
+    """Each edition is a new dated file: take the newest one linked on the page."""
+    found = re.findall(r"data-centres-(\d{4}-\d{2}-\d{2})\.csv", page_html)
+    return f"{AFRICA_PAGE}data-centres-{max(found)}.csv" if found else AFRICA_FALLBACK
+
+
+def fetch_africa():
+    r = requests.get(AFRICA_PAGE, headers=UA, timeout=120)
+    return read_csv_url(latest_africa_url(r.text if r.ok else ""))
+
+
+# ---------------------------------------------------------------- Data Center Atlas
+
+# Atlas status -> registry status, most advanced first. A site takes the status
+# of its most advanced project, so a cancelled expansion does not mark a working
+# campus as cancelled.
+DCATLAS_STATUS = {
+    "operational": "operating", "partially_operational": "operating", "expansion": "operating",
+    "completed": "under_construction", "commissioning": "under_construction", "mep_electrical": "under_construction",
+    "shell": "under_construction", "foundations": "under_construction", "civil_works": "under_construction",
+    "under_construction": "under_construction", "clearing": "under_construction", "site_preparation": "under_construction",
+    "permitted": "planned", "site_control": "planned", "permitting": "proposed", "announced": "proposed",
+    "proposed": "proposed", "candidate": "proposed", "lead": "proposed", "paused": "proposed",
+    "cancelled": "cancelled", "repurposed": "decommissioned", "decommissioned": "decommissioned", "demolished": "decommissioned",
+}
+_DCATLAS_RANK = {s: i for i, s in enumerate(DCATLAS_STATUS)}
+# Coordinates copied from services whose terms do not allow reuse are not used.
+CLOSED_LOCATION_HOSTS = ("google.", "goo.gl", "peeringdb.com", "datacentermap.com", "baxtel.com")
+
+
+def dcatlas_capacity(project):
+    """(it_mw, power_mw, basis) from figures the atlas marks as reported, else blanks."""
+    try:
+        obs = json.loads(clean(project.get("power_observations_json")) or "[]")
+    except ValueError:
+        return None, None, ""
+    built = DCATLAS_STATUS[clean(project["last_observed_physical_status"])] == "operating"
+    stages = ("operational", "energized", "installed") if built else ("planned", "design", "contracted")
+    for metric, label in (("critical_it_mw", "IT"), ("gross_facility_mw", "facility")):
+        got = [o for o in obs if o.get("metric") == metric and o.get("method") == "reported"
+               and o.get("stage") in stages and num(o.get("base"))]
+        if got:
+            o = max(got, key=lambda x: clean(x.get("as_of_date")))
+            mw = round(num(o["base"]), 2)
+            basis = f"reported {o['stage']} {label} capacity (Data Center Atlas)"
+            return (mw, None, basis) if label == "IT" else (None, mw, basis)
+    return None, None, ""
+
+
+def dcatlas_records(projects, sites=()):
+    names = {clean(s.get("site_id")): clean(s.get("name")) for s in sites}
+    by_site = {}
+    for p in projects:
+        if clean(p.get("last_observed_physical_status")) in DCATLAS_STATUS:
+            by_site.setdefault(clean(p.get("site_id")), []).append(p)
+    out, closed = [], 0
+    for site_id, ps in by_site.items():
+        p = min(ps, key=lambda x: _DCATLAS_RANK[clean(x["last_observed_physical_status"])])
+        lat, lon = num(p.get("latitude")), num(p.get("longitude"))
+        host = re.sub(r"^https?://([^/]+).*", r"\1", clean(p.get("geometry_source_url"))).lower()
+        if any(h in host for h in CLOSED_LOCATION_HOSTS):
+            closed += 1
+            continue
+        if lat is None or lon is None:
+            continue
+        raw, scope = clean(p["last_observed_physical_status"]), clean(p.get("geometry_use_scope"))
+        if scope in ("official_boundary", "campus_locator", "project_locator", "reviewed_site_locator"):
+            precision = "point"
+        else:
+            precision = "region" if scope in ("admin1_context", "admin2_context") else "town"
+        # A figure for one phase is not the capacity of a site with several.
+        it_mw, power_mw, basis = dcatlas_capacity(p) if len(ps) == 1 else (None, None, "")
+        out.append({
+            "name": names.get(site_id) or clean(p.get("name")),
+            "operator": clean(p.get("operator")) or clean(p.get("owner")),
+            "status": DCATLAS_STATUS[raw],
+            "status_detail": f"{raw.replace('_', ' ')} (Data Center Atlas)", "status_date": clean(p.get("status_as_of")),
+            "lat": lat, "lon": lon, "location_precision": precision,
+            "it_mw": it_mw, "power_mw": power_mw, "capacity_basis": basis, "address": clean(p.get("country")),
+            "source": "dcatlas", "source_id": site_id,
+            "source_url": first_url(p.get("status_source_url")) or f"{DCATLAS_PAGE}sites/{site_id}/",
+            "licence": LICENCES["dcatlas"] + (OSM_LOCATION if "openstreetmap" in host else ""),
+        })
+    if closed:
+        print(f"Data Center Atlas: skipped {closed} sites located from Google Maps or a closed directory", file=sys.stderr)
+    return out
+
+
+# ---------------------------------------------------------------- Compute Atlas (United States)
+
+COMPUTE_STATUS = {
+    "proposed": ("proposed", "proposed"),
+    "permitted": ("planned", "permitted"),
+    "under_construction": ("under_construction", "under construction"),
+    "cancelled": ("cancelled", "cancelled, withdrawn or rejected"),
+}
+
+
+def compute_records(rows):
+    out = []
+    for r in rows:
+        status = COMPUTE_STATUS.get(clean(r.get("status")))
+        lat, lon = num(r.get("latitude")), num(r.get("longitude"))
+        if not status or lat is None or lon is None or clean(r.get("facility_type")) != "data_center" \
+                or clean(r.get("source_confidence")) == "rumored":
+            continue
+        mw, reception, announced = num(r.get("capacity_mw_planned")), clean(r.get("community_reception")), clean(r.get("announced_date"))
+        detail = [status[1]] + ([f"announced {announced}"] if announced else []) + ([f"local reception: {reception}"] if reception else [])
+        out.append({
+            "name": clean(r.get("name")), "operator": clean(r.get("operator")),
+            # The file dates the last edit of a record, not its change of status, so status_date stays blank.
+            "status": status[0], "status_detail": "; ".join(detail) + " (Compute Atlas)", "status_date": "",
+            "lat": lat, "lon": lon,
+            "location_precision": "point" if clean(r.get("coordinate_precision")) in ("exact", "address") else "town",
+            "it_mw": None, "power_mw": mw or None,
+            "capacity_basis": "planned capacity, basis not stated (Compute Atlas)" if mw else "",
+            "address": ", ".join(x for x in [clean(r.get("city")), clean(r.get("state")), "United States"] if x),
+            "source": "compute", "source_id": clean(r.get("id")),
+            "source_url": first_url(r.get("profile_url")) or COMPUTE_PAGE, "licence": LICENCES["compute"],
+        })
+    return out
+
+
 # ---------------------------------------------------------------- curated
 
 
@@ -502,46 +711,97 @@ def curated_records(path=CURATED):
 # ---------------------------------------------------------------- merge and place
 
 
-PRIORITY = {"curated": 0, "epoch": 1, "wikidata": 2, "osm": 3}
+PRIORITY = {"curated": 0, "epoch": 1, "africa": 2, "compute": 3, "dcatlas": 4, "wikidata": 5, "osm": 6}
+
+GENERIC_WORDS = set("""data center centre centers centres campus campuses the and for datacenter datacentre datacenters
+datacentres dc llc inc ltd limited project proposed planned phase building site park hyperscale facility technology tech
+digital cloud group company corporation corp holdings national international global services service web solutions systems
+network networks telecom communications industrial business development city new north south east west northern southern
+road street avenue drive unit partners infrastructure america africa europe asia expansion""".split())
+# Written differently in different sources, or made only of generic words.
+ALIAS_WORDS = [(r"\bdigital realty\b", "digitalrealty"), (r"\b(amazon web services|aws)\b", "amazon"), (r"\bfacebook\b", "meta")]
+EXACT_PRECISION = ("building", "point", "address")
+NOT_BUILT = ("planned", "proposed", "cancelled")
 
 
-def merge_sources(recs, radius_m=500):
-    """Records from different sources within radius_m and with a matching name or
-    operator word are one facility: keep the highest-priority record and list the
-    others in other_sources. Records of the same source are never merged here."""
+def distinctive(text):
+    """(words that identify a company or project, site codes such as jnb1 or dc2)"""
+    text = clean(text).lower()
+    for pattern, word in ALIAS_WORDS:
+        text = re.sub(pattern, word, text)
+    words = set(re.findall(r"\w{2,}", text))
+    codes = {w for w in words if re.fullmatch(r"[^\W\d_]{1,5}\d{1,3}", w)}
+    codes |= {a + n for a, n in re.findall(r"\b([a-z]{2,4})[ -](\d{1,2})\b", text)}
+    return {w for w in words if len(w) > 2 and not re.search(r"\d", w)} - GENERIC_WORDS, codes
+
+
+def same_project(a, b, exact=True):
+    """Do two nearby records describe one facility? Site codes must not contradict
+    each other, the operators must match when both are named, and a shared place
+    name is not enough. Records placed only at town level need two shared words, or
+    the same status and one name contained in the other."""
+    (na, ca), (nb, cb) = distinctive(a["name"]), distinctive(b["name"])
+    if (ca and cb and not ca & cb) or (not exact and ca != cb):
+        return False
+    oa, ob = distinctive(a["operator"])[0], distinctive(b["operator"])[0]
+    if oa and ob and not (oa & ob or oa & nb or ob & na):
+        return False
+    wa, wb = na | oa, nb | ob
+    places = set(re.findall(r"\w{3,}", (a["address"] + " " + b["address"]).lower()))
+    wa, wb = wa - places, wb - places
+    shared = wa & wb
+    if exact:
+        return bool(shared)
+    if a["status"] != b["status"] and len(shared) < 2:  # a new campus near the same company's existing one
+        return False
+    return bool(shared) and (len(shared) >= 2 or wa <= wb or wb <= wa)
+
+
+def merge_sources(recs, radius_m=500, town_radius_m=15000):
+    """Records from different sources are one facility when they lie within radius_m
+    and pass same_project, or, if either is placed only at town level,
+    lie within town_radius_m and pass its stricter test. The highest-priority record is
+    kept and the others are listed in other_sources. Records of the same source are
+    never merged here, and a project that was not built is never merged into a
+    facility that was: they can share a campus."""
     recs = sorted(recs, key=lambda r: PRIORITY[r["source"]])
     kept, cells = [], {}
 
-    def words(r):
-        return {w for w in re.findall(r"[a-z0-9]{3,}", (r["name"] + " " + r["operator"]).lower())
-                if w not in {"data", "center", "centre", "campus", "the", "and", "datacenter", "llc", "inc"}}
+    def exact(r):
+        return r.get("location_precision", "point") in EXACT_PRECISION
+
+    def matches(r, k):
+        if k["source"] == r["source"] or r["source"] in k.get("_merged", set()):
+            return False
+        if (r.get("status") in NOT_BUILT) != (k.get("status") in NOT_BUILT):
+            return False
+        if "cancelled" in (r.get("status"), k.get("status")) and r.get("status") != k.get("status"):
+            return False
+        d = haversine_m(r["lat"], r["lon"], k["lat"], k["lon"])
+        if d <= radius_m and exact(r) and exact(k):
+            return same_project(r, k) or not (r["name"] or r["operator"])
+        return d <= town_radius_m and not (exact(r) and exact(k)) and same_project(r, k, exact=False)
 
     for r in recs:
-        cell = (round(r["lat"] * 100), round(r["lon"] * 100))
-        match = None
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for k in cells.get((cell[0] + dx, cell[1] + dy), []):
-                    if k["source"] == r["source"] or r["source"] in k.get("_merged", set()):
-                        continue
-                    if haversine_m(r["lat"], r["lon"], k["lat"], k["lon"]) > radius_m:
-                        continue
-                    if words(r) & words(k) or not (r["name"] or r["operator"]):
-                        match = k
-                        break
-                if match:
-                    break
-            if match:
-                break
+        # Cells are 0.2 degrees; a degree of longitude shrinks towards the poles, so look further there.
+        cy, cx = round(r["lat"] * 5), round(r["lon"] * 5)
+        reach = 1 + int(0.7 / max(0.1, math.cos(math.radians(r["lat"]))))
+        near = [k for dy in (-1, 0, 1) for dx in range(-reach, reach + 1) for k in cells.get((cy + dy, cx + dx), [])]
+        near = [k for k in near if matches(r, k)]
+        match = min(near, key=lambda k: haversine_m(r["lat"], r["lon"], k["lat"], k["lon"])) if near else None
         if match:
             match.setdefault("_merged", set()).add(r["source"])
             match["_other"] = match.get("_other", []) + [r["source_url"]]
             for f in ("operator", "name", "address"):
                 if not match[f] and r[f]:
                     match[f] = r[f]
+            if exact(r) and not exact(match):
+                match["lat"], match["lon"], match["location_precision"] = r["lat"], r["lon"], r["location_precision"]
+                if "ODbL" in r.get("licence", "") and "ODbL" not in match["licence"]:
+                    match["licence"] += OSM_LOCATION
             continue
         kept.append(r)
-        cells.setdefault(cell, []).append(r)
+        cells.setdefault((cy, cx), []).append(r)
     return kept
 
 
@@ -562,7 +822,7 @@ def region_of(continent, subregion):
 def load_countries():
     import geopandas as gpd
 
-    return gpd.read_file(NATURAL_EARTH)[["ADMIN", "NAME", "NAME_LONG", "ISO_A2_EH", "CONTINENT", "SUBREGION", "geometry"]]
+    return gpd.read_file(NATURAL_EARTH)[["ADMIN", "NAME", "NAME_LONG", "ISO_A2_EH", "ISO_A3_EH", "CONTINENT", "SUBREGION", "geometry"]]
 
 
 def iso2_by_name(countries):
@@ -570,7 +830,7 @@ def iso2_by_name(countries):
     for _, c in countries.iterrows():
         code = clean(c["ISO_A2_EH"])
         if code and code != "-99":
-            for k in ("ADMIN", "NAME", "NAME_LONG"):
+            for k in ("ADMIN", "NAME", "NAME_LONG", "ISO_A3_EH"):
                 out[clean(c[k]).lower()] = code
     return out
 
@@ -606,10 +866,27 @@ def finalise(recs):
         r["lat"] = round(float(r["lat"]), 5)
         r["lon"] = round(float(r["lon"]), 5)
     recs.sort(key=lambda r: (r.get("region", ""), r.get("country", ""), r["name"].lower(), r["source_id"]))
-    prefix = {"osm": "OSM", "wikidata": "WD", "epoch": "EP", "curated": "CU"}
+    prefix = {"osm": "OSM", "wikidata": "WD", "epoch": "EP", "curated": "CU", "africa": "AF",
+              "dcatlas": "DA", "compute": "CA"}
     for r in recs:
-        sid = re.sub(r"[^A-Za-z0-9]+", "-", r["source_id"]).strip("-")[:40]
+        sid = re.sub(r"[^A-Za-z0-9]+", "-", r["source_id"]).strip("-")[:100 if r["source"] == "compute" else 40]
         r["id"] = f"{prefix[r['source']]}-{sid}"
+    return recs
+
+
+def carry_over(recs, previous_rows):
+    """After a failed source, a record merged with that source in the last build
+    would lose its better location and its link: take both from the last build."""
+    prev = {r["id"]: r for r in previous_rows}
+    for r in recs:
+        old = prev.get(r["id"])
+        if not old or not old["other_sources"]:
+            continue
+        r["other_sources"] = " ".join(dict.fromkeys(r["other_sources"].split() + old["other_sources"].split()))
+        if r["location_precision"] not in EXACT_PRECISION and old["location_precision"] in EXACT_PRECISION \
+                and haversine_m(r["lat"], r["lon"], float(old["lat"]), float(old["lon"])) <= 15000:
+            for f in ("lat", "lon", "location_precision", "licence"):
+                r[f] = old[f]
     return recs
 
 
@@ -666,7 +943,17 @@ def main():
         finally:
             geocoder.save()
 
-    steps += [("epoch", epoch), ("curated", curated_records)]
+    def africa():
+        try:
+            return africa_records(fetch_africa(), geocoder)
+        finally:
+            geocoder.save()
+
+    def dcatlas():
+        return dcatlas_records(read_csv_url(DCATLAS_FILES + "projects.csv"), read_csv_url(DCATLAS_FILES + "sites.csv"))
+
+    steps += [("epoch", epoch), ("africa", africa), ("compute", lambda: compute_records(read_csv_url(COMPUTE_CSV))),
+              ("dcatlas", dcatlas), ("curated", curated_records)]
     for src, fn in steps:
         try:
             got = fn()
@@ -682,7 +969,10 @@ def main():
         return 1
     recs = merge_sources(recs)
     recs = place(recs, countries)
-    summary = write(finalise(recs), report)
+    recs = finalise(recs)
+    if not all(v["ok"] for v in report.values()):
+        recs = carry_over(recs, [r for rows in previous.values() for r in rows])
+    summary = write(recs, report)
     print(json.dumps({k: summary[k] for k in ("records", "by_status", "by_source", "by_region")}, indent=1))
     return 0
 
