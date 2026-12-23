@@ -12,6 +12,7 @@ on:
     paths:
       - pipeline/registry.py
       - data/registry/curated.csv
+      - data/registry/duplicates.csv
       - .github/workflows/registry.yml
 
 permissions:

@@ -26,7 +26,13 @@ Sources, all free and public:
   sites, and a second list of them would mostly add duplicates.
 * data/registry/curated.csv: projects added by hand, each with a public
   source (news report, planning record or company statement). Used for
-  cancelled and proposed projects that the open datasets do not record.
+  cancelled and proposed projects, and for regions such as South America, that
+  the open datasets do not record.
+
+One facility is often in several of these, or twice in one. Duplicates are folded
+into one row that keeps every link: dedupe_osm, dedupe_same_source and
+merge_sources hold the rules, and data/registry/duplicates.csv lists pairs
+confirmed by hand.
 
 Country and region come from Natural Earth admin-0 boundaries (public domain).
 
@@ -53,6 +59,7 @@ OUT_DIR = ROOT / "data" / "registry"
 OUT_CSV = OUT_DIR / "datacenters.csv"
 OUT_SUMMARY = OUT_DIR / "summary.json"
 CURATED = OUT_DIR / "curated.csv"
+DUPLICATES = OUT_DIR / "duplicates.csv"
 GEOCODE_CACHE = OUT_DIR / "geocode_cache.json"
 
 UA = {"User-Agent": "datacenter-registry-builder/1.0 (open data research; python-requests)"}
@@ -225,32 +232,62 @@ def osm_records(elements, today=None):
             "source": "osm", "source_id": f"{e['type']}/{e['id']}",
             "source_url": f"https://www.openstreetmap.org/{e['type']}/{e['id']}",
             "licence": LICENCES["osm"],
-            "_osm_type": e["type"],
         })
     return out
 
 
 def dedupe_osm(recs):
-    """A campus area and its buildings are often all tagged: keep one feature per
-    name+operator within 300 m, preferring the larger (way/relation) feature."""
+    """Drop features that map one facility twice, preferring the larger (relation
+    or way) feature. Two features are one facility when any of these holds:
+
+    * same name within 300 m and the same status, with operators that agree or
+      are missing on one side: a campus area and its buildings are often all tagged;
+    * their centres are under 15 m apart (5 m if both are unnamed) and nothing in the names disagrees: two
+      outlines of one building;
+    * one is a point and the other an outline within 60 m, and one has no name or
+      operator, or within 100 m and the names match: a point inside its building.
+
+    Buildings that merely stand close together stay separate."""
     order = {"relation": 0, "way": 1, "node": 2}
-    recs = sorted(recs, key=lambda r: order.get(r["_osm_type"], 3))
+
+    def kind(r):
+        return r["source_id"].split("/")[0]
+
+    def blank(r):
+        return not (r["name"] or r["operator"])
+
+    def duplicate(r, k):
+        if r["status"] != k["status"]:
+            return False
+        d = haversine_m(r["lat"], r["lon"], k["lat"], k["lon"])
+        if d >= 300:
+            return False
+        (nr, nk), (o_r, o_k) = [(plain_name(r[f]), plain_name(k[f])) for f in ("name", "operator")]
+        codes_r, codes_k = distinctive(r["name"])[1], distinctive(k["name"])[1]
+        if codes_r and codes_k and not codes_r & codes_k:
+            return False
+        if (nr or o_r) and nr == nk and (o_r == o_k or (nr and not (o_r and o_k))):
+            return True
+        # Rows of small unnamed halls can stand 12 m apart, so two unnamed outlines must coincide.
+        if d < (5 if blank(r) and blank(k) else 15) and (blank(r) or blank(k) or same_project(r, k)):
+            return True
+        if (kind(r) == "node") == (kind(k) == "node"):
+            return False
+        return d < 60 and (blank(r) or blank(k)) or d < 100 and same_project(r, k)
+
+    # Named features first within a type, so an unnamed one is dropped rather than kept.
+    recs = sorted(recs, key=lambda r: (order.get(kind(r), 3), blank(r)))
     kept, cells = [], {}
     for r in recs:
-        key = (norm_name(r["name"]), norm_name(r["operator"]), r["status"])
-        cell = (round(r["lat"] * 100), round(r["lon"] * 100))
-        dup = False
-        if key[0] or key[1]:
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    for k in cells.get((cell[0] + dx, cell[1] + dy), []):
-                        if (norm_name(k["name"]), norm_name(k["operator"]), k["status"]) == key and \
-                                haversine_m(r["lat"], r["lon"], k["lat"], k["lon"]) < 300:
-                            dup = True
-                            break
-        if not dup:
-            kept.append(r)
-            cells.setdefault(cell, []).append(r)
+        cy, cx = round(r["lat"] * 100), round(r["lon"] * 100)
+        near = [k for dy in (-1, 0, 1) for dx in (-1, 0, 1) for k in cells.get((cy + dy, cx + dx), []) if duplicate(r, k)]
+        if near:
+            keep = min(near, key=lambda k: haversine_m(r["lat"], r["lon"], k["lat"], k["lon"]))
+            for f in ("name", "operator", "address"):
+                keep[f] = keep[f] or r[f]
+            continue
+        kept.append(r)
+        cells.setdefault((cy, cx), []).append(r)
     return kept
 
 
@@ -722,7 +759,8 @@ GENERIC_WORDS = set("""data center centre centers centres campus campuses the an
 datacentres dc llc inc ltd limited project proposed planned phase building site park hyperscale facility technology tech
 digital cloud group company corporation corp holdings national international global services service web solutions systems
 network networks telecom communications industrial business development city new north south east west northern southern
-road street avenue drive unit partners infrastructure america africa europe asia expansion""".split())
+road street avenue drive unit partners infrastructure america africa europe asia expansion gmbh sarl ltda spa
+centro datos veri merkezi rechenzentrum""".split())
 # Written differently in different sources, or made only of generic words.
 ALIAS_WORDS = [(r"\bdigital realty\b", "digitalrealty"), (r"\b(amazon web services|aws)\b", "amazon"), (r"\bfacebook\b", "meta"),
                (r"\bafrica data cent(re|er)s\b", "africadatacentres"), (r"\bdata ?4\b", "datafour")]
@@ -763,48 +801,209 @@ def same_project(a, b, exact=True):
     return bool(shared) and (len(shared) >= 2 or wa <= wb or wb <= wa)
 
 
+def plain_words(text):
+    """Lower case, aliases applied, text in brackets dropped."""
+    text = re.sub(r"\([^)]*\)", " ", clean(text).lower())
+    for pattern, word in ALIAS_WORDS:
+        text = re.sub(pattern, word, text)
+    return text
+
+
+def plain_name(text):
+    """Name for equality tests, without spaces and punctuation."""
+    return re.sub(r"[\W_]+", "", plain_words(text))
+
+
+# "Unit 11" or "Road 1" looks like a site code but is part of an address.
+NOT_CODES = set("unit lot road way plot hall bldg area no of in and to at km rua route lote ruta level tier gate dock zone".split())
+
+
+def site_codes(r):
+    """Site codes in a name that can identify a facility, such as sp4 or jnb1."""
+    return {c for c in distinctive(r["name"])[1] if re.match(r"[^\W\d_]+", c).group(0) not in NOT_CODES}
+
+
+def is_campus(r):
+    """A record that stands for several buildings: it says so, or lists their codes."""
+    return bool(re.search(r"\bcampus\b|\bdata cent(er|re) park\b", r["name"].lower())) or len(site_codes(r)) > 1
+
+
+def is_extension(r):
+    return bool(re.search(r"\b(expansion|extension|phase|stage|fase|ampliaci[oó]n|expans[aã]o)\b", r["name"].lower()))
+
+
+def operators_differ(a, b):
+    (na, _), (nb, _) = distinctive(a["name"]), distinctive(b["name"])
+    oa, ob = distinctive(a["operator"])[0], distinctive(b["operator"])[0]
+    return bool(oa and ob and not (oa & ob or oa & nb or ob & na))
+
+
+def same_name(a, b):
+    """Equal names that say more than who the operator is or that it is a data center."""
+    if not plain_name(a["name"]) or plain_name(a["name"]) != plain_name(b["name"]) or operators_differ(a, b):
+        return False
+    own = distinctive(a["name"])[0] - distinctive(a["operator"])[0] - distinctive(b["operator"])[0]
+    return bool(own or site_codes(a))
+
+
+def same_code(a, b):
+    """The same site code, and nothing to say the operators differ."""
+    if not site_codes(a) & site_codes(b) or operators_differ(a, b) or is_extension(a) != is_extension(b):
+        return False
+    bare = any(not (distinctive(r["name"])[0] or r["operator"]) for r in (a, b))  # a name that is only a code
+    return bare or bool(distinctive(a["name"] + " " + a["operator"])[0] & distinctive(b["name"] + " " + b["operator"])[0])
+
+
+# Most advanced first. A status is moved forward only when two records certainly
+# describe one facility, and never to "operating" on the word of OSM or Wikidata,
+# where that is just the default for anything tagged as a data center.
+ADVANCED = ["operating", "under_construction", "planned", "proposed"]
+
+
+def absorb(keep, drop, take_status=False):
+    """Fold one record into another: links are kept, blanks are filled, and a better
+    location replaces a town-level one."""
+    keep.setdefault("_merged", set()).add(drop["source"])
+    keep["_merged"] |= drop.get("_merged", set())
+    links = [u for u in [drop["source_url"]] + drop.get("_other", []) if u != keep["source_url"]]
+    keep["_other"] = list(dict.fromkeys(keep.get("_other", []) + links))
+    for f in ("operator", "name", "address"):
+        if not keep[f] and drop[f]:
+            keep[f] = drop[f]
+    if keep.get("location_precision", "point") not in EXACT_PRECISION and drop.get("location_precision", "point") in EXACT_PRECISION:
+        keep["lat"], keep["lon"], keep["location_precision"] = drop["lat"], drop["lon"], drop["location_precision"]
+        if "ODbL" in drop.get("licence", "") and "ODbL" not in keep["licence"]:
+            keep["licence"] += OSM_LOCATION
+    if take_status and keep.get("status") in ADVANCED and drop.get("status") in ADVANCED \
+            and ADVANCED.index(drop["status"]) < ADVANCED.index(keep["status"]) \
+            and not (drop["source"] in ("osm", "wikidata") and drop["status"] == "operating"):
+        keep["status"], keep["status_date"] = drop["status"], drop.get("status_date", "")
+        keep["status_detail"] = f"{drop.get('status_detail', '')}; {STATUS_FROM} {drop['source_url']}"
+        if "ODbL" in drop.get("licence", "") and "status ODbL" not in keep["licence"]:
+            keep["licence"] += "; status ODbL 1.0 (OpenStreetMap contributors)"
+    return keep
+
+
+STATUS_FROM = "status from"
+
+
+def dedupe_same_source(recs, radius_m=1000):
+    """One open dataset sometimes lists a project twice under slightly different
+    names. Drop the second when the operator, status and every identifying word
+    agree, or one name only adds words to the other. (OSM has its own rules.)"""
+    def key(r):
+        words, codes = distinctive(r["name"])
+        return words, codes, set(re.findall(r"\b(?:\d+|[ivx]+)\b", r["name"].lower()))  # "II" and "III" are two projects
+
+    def duplicate(a, b):
+        places = set(re.findall(r"\w{3,}", (a["address"] + " " + b["address"]).lower()))
+        oa, ob = distinctive(a["operator"])[0] - places, distinctive(b["operator"])[0] - places
+        if a["status"] != b["status"] or bool(oa) != bool(ob) or (oa and not oa & ob) or is_extension(a) != is_extension(b) \
+                or haversine_m(a["lat"], a["lon"], b["lat"], b["lon"]) > radius_m:
+            return False
+        (wa, ca, da), (wb, cb, db) = key(a), key(b)
+        return ca == cb and da == db and min(len(wa), len(wb)) >= 2 and (wa <= wb or wb <= wa)
+
+    kept, by_source = [], {}
+    for r in recs:
+        seen = by_source.setdefault((r["source"], round(r["lat"])), [])
+        near = [k for lat in (-1, 0, 1) for k in by_source.get((r["source"], round(r["lat"]) + lat), [])] if r["source"] != "osm" else []
+        match = next((k for k in near if duplicate(r, k)), None)
+        if match:
+            absorb(match, r)
+            match["_merged"].discard(r["source"])
+            continue
+        kept.append(r)
+        seen.append(r)
+    return kept
+
+
+def apply_reviewed(recs, path=None):
+    """Fold in duplicates found by hand (data/registry/duplicates.csv) that no rule
+    can see, such as one facility named in two languages. Ids that are not in this
+    build are ignored: the source may have dropped the record."""
+    path = path or DUPLICATES
+    if not path.exists():
+        return recs
+    by_id = {record_id(r): r for r in recs}
+    gone = set()
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            keep, drop = by_id.get(row["keep_id"]), by_id.get(row["duplicate_id"])
+            if keep and drop and not {row["keep_id"], row["duplicate_id"]} & gone:
+                absorb(keep, drop, take_status=True)
+                gone.add(row["duplicate_id"])
+    return [r for r in recs if record_id(r) not in gone]
+
+
 def merge_sources(recs, radius_m=500, town_radius_m=15000):
     """Records from different sources are one facility when they lie within radius_m
     and pass same_project, or, if either is placed only at town level,
     lie within town_radius_m and pass its stricter test. The highest-priority record is
     kept and the others are listed in other_sources. Records of the same source are
-    never merged here, and a project that was not built is never merged into a
-    facility that was: they can share a campus."""
+    never merged here, and a project that was not built is not merged into a
+    facility that was, because they can share a campus. Three signs are stronger:
+
+    * the same site code (SP4 and SP4) within 1.5 km, or within 300 m when one
+      source has it built and the other not;
+    * the same full name within town_radius_m (2.5 km when both are placed exactly),
+      unless only one of them is operating;
+    * a campus record takes every nearby building of its operator, not just one."""
     recs = sorted(recs, key=lambda r: PRIORITY[r["source"]])
     kept, cells = [], {}
 
     def exact(r):
         return r.get("location_precision", "point") in EXACT_PRECISION
 
-    def matches(r, k):
-        if k["source"] == r["source"] or r["source"] in k.get("_merged", set()):
-            return False
-        if (r.get("status") in NOT_BUILT) != (k.get("status") in NOT_BUILT):
-            return False
-        if "cancelled" in (r.get("status"), k.get("status")) and r.get("status") != k.get("status"):
-            return False
+    def relation(r, k):
+        """None, "same" (certainly one facility) or "near" (one facility by the usual test)."""
+        if k["source"] == r["source"]:
+            return None
+        rs, ks = r.get("status"), k.get("status")
+        if "cancelled" in (rs, ks) and rs != ks:
+            return None
         d = haversine_m(r["lat"], r["lon"], k["lat"], k["lon"])
-        if d <= radius_m and exact(r) and exact(k):
-            return same_project(r, k) or not (r["name"] or r["operator"])
-        return d <= town_radius_m and not (exact(r) and exact(k)) and same_project(r, k, exact=False)
+        both_exact = exact(r) and exact(k)
+        mixed = (rs in NOT_BUILT) != (ks in NOT_BUILT)
+        if both_exact and d <= (300 if mixed else 1500) and same_code(r, k):
+            return "same"
+        if d <= (2500 if both_exact else town_radius_m) and same_name(r, k) and (rs == ks or "operating" not in (rs, ks)) \
+                and "decommissioned" not in (rs, ks):
+            return "same"
+        if mixed:
+            return None
+        if r["source"] in k.get("_merged", set()):  # already matched to one record of this source
+            if not (is_campus(k) and both_exact and rs == ks and d <= radius_m):
+                return None
+            if not (r["name"] or r["operator"]):
+                return "near" if d <= 150 else None
+            return "near" if part_of_campus(r, k) else None
+        if both_exact and d <= radius_m:
+            return "near" if same_project(r, k) or not (r["name"] or r["operator"]) else None
+        return "near" if d <= town_radius_m and not both_exact and same_project(r, k, exact=False) else None
+
+    def part_of_campus(r, k):
+        """A building of the campus operator. If the campus lists its buildings' codes
+        and this one has a code of that kind, it must be on the list."""
+        (_, cr), (_, ck) = distinctive(r["name"]), distinctive(k["name"])
+        series = {re.match(r"[^\W\d_]+", c).group(0) for c in ck}
+        if {c for c in cr if re.match(r"[^\W\d_]+", c).group(0) in series} - ck:
+            return False
+        first = re.findall(r"\w{3,}", plain_words(k["name"]))[:1]  # names usually start with the company
+        company = distinctive(k["operator"])[0] | set(first)
+        if not company & (distinctive(r["name"])[0] | distinctive(r["operator"])[0]):  # a shared place name is not enough
+            return False
+        return same_project({**r, "name": r["name"] if not cr else ""}, {**k, "name": re.sub(r"\w*\d\w*", " ", k["name"])})
 
     for r in recs:
         # Cells are 0.2 degrees; a degree of longitude shrinks towards the poles, so look further there.
         cy, cx = round(r["lat"] * 5), round(r["lon"] * 5)
         reach = 1 + int(0.7 / max(0.1, math.cos(math.radians(r["lat"]))))
         near = [k for dy in (-1, 0, 1) for dx in range(-reach, reach + 1) for k in cells.get((cy + dy, cx + dx), [])]
-        near = [k for k in near if matches(r, k)]
-        match = min(near, key=lambda k: haversine_m(r["lat"], r["lon"], k["lat"], k["lon"])) if near else None
-        if match:
-            match.setdefault("_merged", set()).add(r["source"])
-            match["_other"] = match.get("_other", []) + [r["source_url"]]
-            for f in ("operator", "name", "address"):
-                if not match[f] and r[f]:
-                    match[f] = r[f]
-            if exact(r) and not exact(match):
-                match["lat"], match["lon"], match["location_precision"] = r["lat"], r["lon"], r["location_precision"]
-                if "ODbL" in r.get("licence", "") and "ODbL" not in match["licence"]:
-                    match["licence"] += OSM_LOCATION
+        near = [(rel, k) for rel, k in ((relation(r, k), k) for k in near) if rel]
+        if near:
+            rel, match = min(near, key=lambda x: (x[0] != "same", haversine_m(r["lat"], r["lon"], x[1]["lat"], x[1]["lon"])))
+            absorb(match, r, take_status=rel == "same" and not is_campus(match))
             continue
         kept.append(r)
         cells.setdefault((cy, cx), []).append(r)
@@ -884,7 +1083,6 @@ def finalise(recs):
     for r in recs:
         r["other_sources"] = " ".join(r.pop("_other", []))
         r.pop("_merged", None)
-        r.pop("_osm_type", None)
         r["lat"] = round(float(r["lat"]), 5)
         r["lon"] = round(float(r["lon"]), 5)
     recs.sort(key=lambda r: (r.get("region", ""), r.get("country", ""), r["name"].lower(), r["source_id"]))
@@ -919,6 +1117,9 @@ def carry_over(recs, previous_rows):
         if not old or not old["other_sources"]:
             continue
         r["other_sources"] = " ".join(dict.fromkeys(r["other_sources"].split() + old["other_sources"].split()))
+        if STATUS_FROM in old.get("status_detail", "") and STATUS_FROM not in r["status_detail"]:
+            r["status"], r["status_date"], r["status_detail"] = old["status"], old["status_date"], old["status_detail"]
+            r["licence"] = old["licence"]
         if r["location_precision"] not in EXACT_PRECISION and old["location_precision"] in EXACT_PRECISION \
                 and haversine_m(r["lat"], r["lon"], float(old["lat"]), float(old["lon"])) <= 15000:
             for f in ("lat", "lon", "location_precision", "licence"):
@@ -967,7 +1168,7 @@ def main():
         return rows
 
     steps = [
-        ("osm", lambda: dedupe_osm(osm_records(fetch_osm()))),
+        ("osm", lambda: osm_records(fetch_osm())),
         ("wikidata", lambda: wikidata_records(fetch_wikidata())),
     ]
     countries = load_countries()
@@ -1005,7 +1206,10 @@ def main():
         return 1
     failed = [s for s, v in report.items() if not v["ok"]]
     last_build = [r for rows in previous.values() for r in rows]
-    recs = merge_sources(mark_merged(recs, last_build, failed))
+    listed = len(recs)
+    recs = dedupe_osm([r for r in recs if r["source"] == "osm"]) + dedupe_same_source([r for r in recs if r["source"] != "osm"])
+    recs = apply_reviewed(merge_sources(mark_merged(recs, last_build, failed)))
+    print(f"{listed - len(recs)} duplicates folded into other records")
     recs = place(recs, countries)
     recs = finalise(recs)
     if failed:
