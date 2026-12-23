@@ -38,8 +38,8 @@ def _child(el, name):
     return None
 
 
-def ieso_mix(xml_text, days=7):
-    """({category: MWh} over the last `days` days with data, 'YYYY-MM-DDTHH')."""
+def ieso_daily(xml_text):
+    """[(day, {hour: {category: MWh}})] for every day with data, oldest first."""
     root = ET.fromstring(xml_text)
     daily = []
     for d in root.iter():
@@ -67,7 +67,12 @@ def ieso_mix(xml_text, days=7):
                     hours[hour][cat] += float(out.text)
         if hours:
             daily.append((day.text.strip(), hours))
-    daily.sort()
+    return sorted(daily, key=lambda d: d[0])
+
+
+def ieso_mix(xml_text, days=7):
+    """({category: MWh} over the last `days` days with data, 'YYYY-MM-DDTHH')."""
+    daily = ieso_daily(xml_text)
     mix, latest = {}, None
     for day, hours in daily[-days:]:
         for hour, fuels in hours.items():

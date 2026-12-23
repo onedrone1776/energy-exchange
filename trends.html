@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trends and price alerts · Energy Exchange</title>
+  <meta name="description" content="Daily power price, carbon and water trends for the grids that supply data centers, with alerts when prices spike.">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Energy Exchange price spikes" href="data/history/alerts.xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Energy<span>Exchange</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portal.html">Portal</a>
+        <a href="trends.html" aria-current="page">Trends</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="registry.html">Registry</a>
+        <a href="data.html">Data</a>
+      </nav>
+    </div>
+  </header>
+  <div class="banner"><div class="wrap">Prices come from public market sources. Carbon and water are estimates worked out from each grid's generation mix. All prices in US dollars.</div></div>
+
+  <main class="wrap">
+    <h1>Trends and price alerts</h1>
+    <p class="lead" id="takeaway">Loading the data…</p>
+
+    <section aria-labelledby="now-title" id="now" hidden>
+      <h2 id="now-title">Alerts now</h2>
+      <div class="grid four" id="now-cards"></div>
+    </section>
+
+    <div class="toolbar section" id="controls">
+      <label>Period
+        <select id="range">
+          <option value="30">30 days</option>
+          <option value="90">90 days</option>
+          <option value="365" selected>1 year</option>
+          <option value="0">All</option>
+        </select>
+      </label>
+      <label>Grid zone <select id="zone"></select></label>
+      <label>Compare with <select id="compare"></select></label>
+      <button class="btn secondary" id="download" type="button">Download CSV</button>
+    </div>
+    <div class="legend" id="legend"></div>
+
+    <section class="card" aria-labelledby="price-title">
+      <h2 id="price-title">Wholesale power price</h2>
+      <div class="stats" id="price-stats"></div>
+      <div class="chart" id="price"></div>
+      <p class="sub" id="price-note"></p>
+      <form class="toolbar my-alert" id="my-alert">
+        <label><span>Alert me when the <span id="my-zone">zone</span> price reaches US$</span> <input type="number" id="my-price" min="1" step="1" inputmode="decimal"> <span>per MWh</span></label>
+        <button class="btn secondary" type="submit">Save</button>
+        <button class="btn secondary" type="button" id="my-clear" hidden>Remove</button>
+        <span class="sub" id="my-status" role="status"></span>
+      </form>
+    </section>
+
+    <div class="grid two section">
+      <section class="card" aria-labelledby="carbon-title">
+        <h2 id="carbon-title">Carbon intensity</h2>
+        <div class="stats" id="carbon-stats"></div>
+        <div class="chart" id="carbon"></div>
+        <p class="sub" id="carbon-note"></p>
+      </section>
+      <section class="card" aria-labelledby="water-title">
+        <h2 id="water-title">Water used to generate power (estimate)</h2>
+        <div class="stats" id="water-stats"></div>
+        <div class="chart" id="water"></div>
+        <p class="sub" id="water-note"></p>
+      </section>
+    </div>
+
+    <details class="card section">
+      <summary>Show these values as a table</summary>
+      <div class="table-wrap scroll"><table id="values"><thead></thead><tbody></tbody></table></div>
+    </details>
+
+    <section class="card section" aria-labelledby="markets-title">
+      <h2 id="markets-title">Every price we track</h2>
+      <p class="sub">The usual price is the median of the 30 days before. Choose a market to see its chart.</p>
+      <div class="table-wrap">
+        <table id="markets">
+          <thead><tr><th class="t-left">Market</th><th>Latest US$/MWh</th><th>Usual US$/MWh</th><th>Difference</th><th class="t-left">Price for</th><th class="t-left">Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="log-title">
+      <h2 id="log-title">Price spikes in the last year</h2>
+      <p class="sub" id="log-note"></p>
+      <div class="table-wrap scroll">
+        <table id="log">
+          <thead><tr><th class="t-left">Market</th><th class="t-left">Began</th><th>Days</th><th>Peak US$/MWh</th><th>Usual US$/MWh</th><th>Above usual</th><th class="t-left">Level</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section prose">
+      <h2>Get alerts by feed</h2>
+      <p>Every new price spike is added to a <a href="data/history/alerts.xml">free alert feed</a>. Add its address to a feed reader, or to a feed-to-email service, to hear about spikes without opening this page. The feed updates twice a day. The price you set above is kept only in this browser and is checked when you open this page.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · <a href="methodology.html#trends">How trends and alerts work</a> · <a href="data.html">Data and sources</a> · Data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a> and <a href="https://www.eia.gov/electricity/wholesale/">ICE via EIA</a>, <a href="https://www.ercot.com">ERCOT</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a>, <a href="https://ember-energy.org">Ember</a> and <a href="https://dados.ons.org.br">ONS</a> (CC BY 4.0), Hydro-Québec (CC BY-NC 4.0) · <a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/">Contains BMRS data © Elexon Limited copyright and database right 2026</a> · Copyright © 2026 Independent Electricity System Operator, all rights reserved. This information is subject to the <a href="https://www.ieso.ca/Terms-of-Use">Terms of Use</a> set out in the IESO's website.</div></footer>
+
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/metrics.js"></script>
+  <script src="assets/js/trends.js"></script>
+</body>
+</html>

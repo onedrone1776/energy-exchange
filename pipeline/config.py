@@ -5,6 +5,7 @@ providers. A provider only runs if its API key is set (Electricity Maps is
 the optional paid upgrade). Values a provider cannot fetch keep their
 baseline sample value and are labelled "sample".
 """
+from datetime import date
 
 # EIA-930 balancing authority codes (United States)
 EIA_RESPONDENT = {
@@ -124,3 +125,24 @@ EMISSION_FACTORS = {
     "nuclear": 12,
     "wind": 11,
 }
+
+# Water consumed per kWh generated, in litres: median operational factors from
+# Macknick et al. (2012), Environ. Res. Lett. 7 045802, converted from gallons
+# per MWh. Thermal plants are taken as having cooling towers, which overstates
+# coastal and river-cooled plants. Evaporation from hydropower reservoirs
+# (median 17 L/kWh, but shared with other uses and hugely variable) is left out.
+WATER_FACTORS = {
+    "coal": 2.60, "lignite": 2.60,             # 687
+    "gas": 0.78,                               # combined cycle, 205
+    "nuclear": 2.54,                           # 672
+    "biomass": 2.09,                           # steam, 553
+    "oil": 3.13, "other_fossil": 3.13,         # steam turbine, 826
+    "geothermal": 0.06, "other_renewable": 0.06,  # flash, 15
+    "solar": 0.004,                            # photovoltaic, 1
+    "wind": 0.0, "hydro": 0.0, "marine": 0.0,
+    "other": 0.78,
+}
+
+# Trends page: first day of the history, and the address used in the alert feed.
+HISTORY_START = date(2025, 1, 1)
+SITE_URL = "https://onedrone1776.github.io/energy-exchange"

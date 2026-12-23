@@ -129,3 +129,34 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8p
 .map-ctl { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 6; }
 .map-ctl button { width: 30px; height: 30px; font-size: 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
 .status-tag { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Trends page */
+.key { width: 14px; height: 2px; border-radius: 1px; display: inline-block; flex: none; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 4px 0 12px; }
+.stat-value { font-size: 28px; font-weight: 600; line-height: 1.2; }
+.stat .sub { margin: 0; }
+.tip .row { display: flex; gap: 8px; align-items: center; }
+.chart .empty { color: var(--muted); margin: 0; padding: 40px 0; text-align: center; }
+.chart svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.my-alert { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.my-alert[hidden] { display: none; }
+.my-alert label { flex-wrap: wrap; }
+.my-alert .sub { margin: 0; }
+input[type="number"] { font: inherit; font-size: 14px; width: 90px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.card.alert { border-left: 4px solid var(--c1); }
+.card.alert.severe { border-left-color: var(--bad); }
+.card.alert .status-tag { font-size: 13px; color: var(--muted); }
+button.link { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; text-align: left; text-decoration: underline; }
+.card.alert button.link { font-size: 14px; margin-top: 8px; }
+.table-wrap.scroll { max-height: 420px; overflow: auto; }
+.table-wrap.scroll thead th { position: sticky; top: 0; background: var(--panel); }
+#markets th, #log th, #values th { cursor: default; }
+summary { cursor: pointer; font-weight: 600; }
+.alert-line { margin: 0 0 20px; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 8px; background: var(--panel); }
+.alert-line[hidden] { display: none; }
+.btn[hidden] { display: none; }
+#controls { margin-top: 32px; }
+.toolbar label { min-width: 0; max-width: 100%; }
+.toolbar select { min-width: 0; max-width: min(100%, 280px); }
+main.wrap { padding-top: 32px; padding-bottom: 64px; }
+.chart .halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }

@@ -25,6 +25,10 @@ jobs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The newest commit, not the one that queued this run: a run that waited
+          # behind another would clash with the data that one just committed.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -51,7 +55,8 @@ jobs:
           else
             git add data/zones.csv data/status.json
             git commit -m "data: hourly refresh"
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 

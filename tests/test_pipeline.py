@@ -392,6 +392,19 @@ def test_same_period_prices_with_fake_session():
     assert s.params[0]["bzn"] == "DE-LU" and s.params[0]["start"] == "2026-01-01T00:00Z"
 
 
+def test_merge_survives_a_zone_table_without_a_newer_column():
+    base = [{"zone": "DE", "wholesale_usd_mwh": "90", "tariff_usd_mwh": "160"}]
+    prev = [{"zone": "DE", "wholesale_same_period_usd_mwh_label": "reported"}]
+    rows, _ = build.merge(base, prev, [])
+    assert rows[0]["wholesale_same_period_usd_mwh_label"] == "sample"
+
+
+def test_published_zone_table_has_each_zone_once():
+    zones = [r["zone"] for r in build.read_rows(run.ZONES.read_text())]
+    baseline = [r["zone"] for r in build.read_rows(run.BASELINE.read_text())]
+    assert zones == baseline
+
+
 def test_tracked_field_without_baseline_column_is_written():
     base = build.read_rows("zone,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct\nDE,85,170,400,40\n")
     cols = list(base[0])

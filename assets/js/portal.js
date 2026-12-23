@@ -233,7 +233,21 @@
     drawTable(rows);
   }
 
+  // One line linking to the trends page while any price spike is current.
+  async function showAlerts() {
+    let doc;
+    try { doc = await d3.json('data/history/alerts.json'); } catch (e) { return; }
+    const active = doc.alerts.filter((a) => a.active);
+    if (!active.length) return;
+    const el = document.getElementById('alert-line'), a = document.createElement('a');
+    a.href = `trends.html?zone=${encodeURIComponent(active[0].zones[0])}`;
+    a.textContent = 'See trends and alerts';
+    el.append(`Power prices are spiking now: ${active.map((x) => x.name).join(', ')}. `, a);
+    el.hidden = false;
+  }
+
   render();
+  showAlerts();
   showFreshness(data.zones, await EE.loadStatus());
   let lastW = window.innerWidth;
   window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) > 20) { lastW = window.innerWidth; render(); } });

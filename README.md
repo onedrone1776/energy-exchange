@@ -10,6 +10,7 @@ A prototype website and portal that shows how data centers use electricity and w
 | --- | --- |
 | `index.html` | Home: what the project measures and headline totals |
 | `portal.html` | Portal: region filter, search, totals, site map, power premium by grid zone, top savings, sortable site table, CSV download |
+| `trends.html` | Trends and price alerts: daily price, carbon and water history per grid zone, comparison of two zones, current and past price spikes, a personal price alert (kept in the browser) and an RSS alert feed |
 | `methodology.html` | How every estimate and the alternative score are calculated |
 | `data.html` | Data downloads, field guide and the sources for the live version |
 | `registry.html` | World data center registry: every data center and project found in open sources, filterable by status (operating, under construction, planned, proposed or feasibility, cancelled, past), region and source |
@@ -51,6 +52,7 @@ The key ends up in the published page, as with any browser map key, which is why
 | `data/baseline/zones_sample.csv` | The fixed sample zone values the data job starts from |
 | `data/registry/datacenters.csv` | World registry, rebuilt weekly by `registry.yml` (`python -m pipeline.registry`): one row per facility or project with status, location, operator and capacity where the source gives them, source URL and licence |
 | `data/registry/curated.csv` | Hand-added cancelled or proposed projects; every row needs a public `source_url` |
+| `data/history/` | Trends since January 2025, refreshed twice a day by `history.yml` (`python -m pipeline.history`; add `--backfill` to rebuild): `prices.csv`, `carbon.csv`, `water.csv` (daily), `carbon_monthly.csv`, `water_monthly.csv` (Ember zones), `series.json` (source, licence and zones of each series), `alerts.json` and `alerts.xml` (price spikes, as data and as an RSS feed) |
 | `data/geo/countries-50m.json` | Country boundaries from Natural Earth 1:50m (public domain), as TopoJSON from the world-atlas package (ISC licence); drawn in the Natural Earth projection |
 
 ## Methodology
@@ -109,7 +111,11 @@ Business tariffs, water and alternative energy prices stay sample values in this
 
 1. Replace the sample site list with a maintained site database.
 2. Add free tariff sources (Eurostat, EIA retail prices) and water stress from WRI Aqueduct.
-3. Phase 2: move the data into a database with an API when hourly history is needed.
+3. Phase 2: move the data into a database with an API when hourly history, email alerts or user accounts are needed.
+
+## Trends licences
+
+ICE hub prices are republished by EIA with ICE's permission, IESO data is under IESO's website terms, and Hydro-Québec data is CC BY-NC 4.0. Review these three before any commercial use. ERCOT, Elexon (BMRS licence), Energy-Charts, Ember and ONS (CC BY 4.0) and EIA-930 (public domain) allow reuse with credit. If the site moves to its own domain, change `SITE_URL` in `pipeline/config.py`, which sets the links in the alert feed.
 
 ## World registry licences
 
