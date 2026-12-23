@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-23T21:14:54Z",
+  "run_at": "2026-12-23T21:38:10Z",
   "providers": [
     {
       "name": "Ember",
@@ -16,10 +16,9 @@
     {
       "name": "Energy-Charts",
       "status": "partial",
-      "values": 4,
+      "values": 5,
       "errors": [
         "IE price: licence does not allow public use, kept sample",
-        "NL price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NL&start=2026-11-23T21%3A00Z&end=2026-12-23T21%3A00Z",
         "NL generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-16T21%3A00Z&end=2026-12-23T21%3A00Z",
         "DE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-11-23T21%3A00Z&end=2026-12-23T21%3A00Z",
         "DE generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-16T21%3A00Z&end=2026-12-23T21%3A00Z",
@@ -37,11 +36,9 @@
     },
     {
       "name": "IESO and Hydro-Quebec",
-      "status": "partial",
-      "values": 2,
-      "errors": [
-        "CA-ON: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
-      ]
+      "status": "ok",
+      "values": 4,
+      "errors": []
     },
     {
       "name": "ICE hub prices (EIA)",
@@ -77,12 +74,9 @@
     },
     {
       "name": "Energy-Charts (tariff period)",
-      "status": "failed",
-      "values": 0,
+      "status": "partial",
+      "values": 2,
       "errors": [
-        "DE 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z",
-        "ES 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z",
-        "FR 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=FR&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z",
         "IE 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z",
         "IT 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z",
         "NL 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NL&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z",
@@ -101,7 +95,7 @@
     "date": "2026-12-23",
     "source": "European Central Bank"
   },
-  "values_applied": 159,
+  "values_applied": 164,
   "zones_refreshed": 31,
   "zones_total": 31
 }
