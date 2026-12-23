@@ -872,6 +872,14 @@ def place(recs, countries):
     return recs
 
 
+ID_PREFIX = {"osm": "OSM", "wikidata": "WD", "epoch": "EP", "curated": "CU", "africa": "AF", "dcatlas": "DA", "compute": "CA"}
+
+
+def record_id(r):
+    sid = re.sub(r"[^A-Za-z0-9]+", "-", r["source_id"]).strip("-")[:100 if r["source"] == "compute" else 40]
+    return f"{ID_PREFIX[r['source']]}-{sid}"
+
+
 def finalise(recs):
     for r in recs:
         r["other_sources"] = " ".join(r.pop("_other", []))
@@ -880,11 +888,25 @@ def finalise(recs):
         r["lat"] = round(float(r["lat"]), 5)
         r["lon"] = round(float(r["lon"]), 5)
     recs.sort(key=lambda r: (r.get("region", ""), r.get("country", ""), r["name"].lower(), r["source_id"]))
-    prefix = {"osm": "OSM", "wikidata": "WD", "epoch": "EP", "curated": "CU", "africa": "AF",
-              "dcatlas": "DA", "compute": "CA"}
     for r in recs:
-        sid = re.sub(r"[^A-Za-z0-9]+", "-", r["source_id"]).strip("-")[:100 if r["source"] == "compute" else 40]
-        r["id"] = f"{prefix[r['source']]}-{sid}"
+        r["id"] = record_id(r)
+    return recs
+
+
+SOURCE_LINKS = {"osm": "openstreetmap.org/", "wikidata": "wikidata.org/", "epoch": "epoch.ai/",
+                "compute": "suedatacenters.org/"}
+
+
+def mark_merged(recs, previous_rows, failed):
+    """A failed source is replaced by its rows from the last build, which lack the
+    rows already merged into other records. Mark those records as taken, or each
+    failure would make them absorb one more neighbouring facility."""
+    prev = {r["id"]: r["other_sources"] for r in previous_rows}
+    for r in recs:
+        links = prev.get(record_id(r), "")
+        taken = {s for s in failed if (SOURCE_LINKS.get(s) or "\0") in links}
+        if taken:
+            r["_merged"] = r.get("_merged", set()) | taken
     return recs
 
 
@@ -981,11 +1003,13 @@ def main():
     if not recs:
         print("no records from any source", file=sys.stderr)
         return 1
-    recs = merge_sources(recs)
+    failed = [s for s, v in report.items() if not v["ok"]]
+    last_build = [r for rows in previous.values() for r in rows]
+    recs = merge_sources(mark_merged(recs, last_build, failed))
     recs = place(recs, countries)
     recs = finalise(recs)
-    if not all(v["ok"] for v in report.values()):
-        recs = carry_over(recs, [r for rows in previous.values() for r in rows])
+    if failed:
+        recs = carry_over(recs, last_build)
     summary = write(recs, report)
     print(json.dumps({k: summary[k] for k in ("records", "by_status", "by_source", "by_region")}, indent=1))
     return 0

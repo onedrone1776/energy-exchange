@@ -209,3 +209,11 @@ def test_africa_coordinate_sign_slip_is_corrected():
     in_angola = lambda lat, lon, iso3: -18 < lat < -4 and 11 < lon < 24  # noqa: E731
     r = reg.africa_records([row], None, in_angola)[0]
     assert (r["lat"], r["lon"]) == (-8.8937, 13.2784)
+
+
+def test_failed_source_does_not_absorb_a_second_neighbour():
+    a = {**rec("Acme Campus", "Acme", source="compute", status="under_construction"), "source_id": "acme"}
+    b = {**rec("Acme Two", "Acme"), "source_id": "way/2"}
+    last = [{"id": reg.record_id(a), "other_sources": "https://www.openstreetmap.org/way/1"}]
+    assert len(reg.merge_sources([dict(a), dict(b)])) == 1
+    assert len(reg.merge_sources(reg.mark_merged([dict(a), dict(b)], last, ["osm"]))) == 2
