@@ -4,7 +4,9 @@ import csv
 import io
 from datetime import datetime, timedelta, timezone
 
-TRACKED = ["wholesale_usd_mwh", "tariff_usd_mwh", "carbon_g_kwh", "renewable_pct"]
+# wholesale_same_period_usd_mwh: the wholesale price over the period the
+# reported tariff covers, so the premium compares like with like.
+TRACKED = ["wholesale_usd_mwh", "wholesale_same_period_usd_mwh", "tariff_usd_mwh", "carbon_g_kwh", "renewable_pct"]
 # Source text of a tariff worked out from the wholesale price; such a tariff
 # is worked out afresh each run instead of being kept.
 DERIVED_PREFIX = "Wholesale price + sample margin"

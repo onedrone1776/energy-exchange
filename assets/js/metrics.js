@@ -96,7 +96,10 @@
       const stress = stressFromSite ? +s.water_stress : +z.water_stress;
       const mwh = mw * A.utilisation * pue * 8760;
       // Network, tax and supplier margin on top of energy; never below zero.
-      const delivery = Math.max(0, tariff - wholesale);
+      // The premium compares the tariff with the wholesale price over the same
+      // period where it is known; otherwise with the current wholesale price.
+      const ref = z.wholesale_same_period_usd_mwh ? +z.wholesale_same_period_usd_mwh : wholesale;
+      const delivery = Math.max(0, tariff - ref);
       const opts = [
         { key: 'solar', label: 'Solar PPA', price: +z.solar_ppa_usd_mwh + delivery },
         { key: 'wind', label: 'Wind PPA', price: +z.wind_ppa_usd_mwh + delivery },
@@ -120,7 +123,7 @@
         pue_reported: Boolean(s.reported_pue),
         energy_gwh: r1(mwh / 1000),
         cost_musd: r1(mwh * tariff / 1e6),
-        premium_pct: Math.round((tariff - wholesale) / wholesale * 100),
+        premium_pct: Math.round((tariff - ref) / ref * 100),
         water_km3: Math.round(mwh * (A.wueOnsite + wi) / 1000),
         co2_kt: r1(mwh * ci / 1e6),
         water_stress: stress, water_stress_source: stressFromSite ? 'WRI Aqueduct 4.0' : 'Sample',
@@ -151,8 +154,9 @@
   function zonePremium(rows, zones) {
     const used = new Set(rows.map((d) => d.zone));
     return zones.filter((z) => used.has(z.zone)).map((z) => {
-      const w = +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
+      const same = Boolean(z.wholesale_same_period_usd_mwh);
+      const w = same ? +z.wholesale_same_period_usd_mwh : +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
     }).sort((a, b) => b.premium_pct - a.premium_pct);
   }
 
