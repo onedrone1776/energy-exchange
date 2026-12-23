@@ -153,3 +153,11 @@ def test_drop_incomplete_leaves_out_days_missing_a_main_fuel():
     days["2026-01-03"] = {"gas": 0.0, "wind": 90.0}
     days["2026-01-04"] = {"gas": 10.0, "wind": 10.0}
     assert set(days) - set(h.drop_incomplete(days)) == {"2026-01-03", "2026-01-04"}
+
+
+def test_drop_incomplete_national_needs_gas_and_nuclear():
+    days = {f"2026-01-0{i}": {"gas": 30.0, "wind": 60.0, "nuclear": 8.0} for i in range(1, 8)}
+    days["2026-01-03"] = {"gas": 1.0, "wind": 90.0, "nuclear": 8.0}
+    days["2026-01-04"] = {"gas": 30.0, "wind": 60.0}
+    assert len(h.drop_incomplete(days)) == 7
+    assert set(days) - set(h.drop_incomplete(days, national=True)) == {"2026-01-03", "2026-01-04"}

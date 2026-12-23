@@ -343,11 +343,12 @@ def eia_days(rows):
     return {d: dict(m) for d, m in days.items()}
 
 
-def mix_energy_charts(session, start, end, _=None, sleep=time.sleep):
+def mix_energy_charts(session, start_of, end, sleep=time.sleep):
+    """start_of(zone) gives the first day to read for each zone."""
     out, errors = {}, []
     for zone, (country, _bzn) in ENERGY_CHARTS.items():
         days = {}
-        for a, b in chunks(start, end, 183):
+        for a, b in chunks(start_of(zone), end, 183):
             try:
                 body = energy_charts._get(session, "public_power", {"country": country, "start": a.isoformat(), "end": b.isoformat()}, sleep)
                 days.update(power_days(body))
@@ -407,16 +408,24 @@ def mix_canada(session, start, end, _=None):
     return out, errors
 
 
-def drop_incomplete(days):
+def drop_incomplete(days, national=False):
     """Leave out days on which the feed missed part of the generation: less than
-    half the usual total, or nothing from a fuel that is usually 10% or more."""
+    half the usual total, or nothing from a fuel that is usually 10% or more.
+    In a national feed, gas or nuclear below a tenth of its usual output also
+    means missing plants; a small US grid can really lose its one reactor."""
     if len(days) < 5:
         return days
     totals = {d: sum(m.values()) for d, m in days.items()}
     usual = statistics.median(totals.values())
     main_fuels = [k for k in {k for m in days.values() for k in m}
                   if statistics.median(m.get(k, 0) / totals[d] if totals[d] > 0 else 0 for d, m in days.items()) >= 0.1]
-    return {d: m for d, m in days.items() if totals[d] >= usual / 2 and all(m.get(k, 0) > 0 for k in main_fuels)}
+    floor = {k: 0 for k in main_fuels}
+    if national:
+        for k in ("gas", "nuclear"):
+            typical = statistics.median(m.get(k, 0) for m in days.values())
+            if typical >= usual * 0.05:
+                floor[k] = typical / 10
+    return {d: m for d, m in days.items() if totals[d] >= usual / 2 and all(m.get(k, 0) > v for k, v in floor.items())}
 
 
 def add_up(mixes):
@@ -690,9 +699,9 @@ def main(argv=None, session=None, now=None):
         merge_table(tables["prices"], attempt(name, lambda: fn(session, start_for("prices", ids), today, fx)))
     tables["prices"] = {k: v for k, v in tables["prices"].items() if k in PRICE_SERIES}
 
-    def apply_mix(got):
+    def apply_mix(got, national=False):
         for sid, days in got.items():
-            for d, mix in drop_incomplete(days).items():
+            for d, mix in drop_incomplete(days, national).items():
                 v = mix_values(mix)
                 if v and d < today.isoformat():  # today is not complete yet
                     tables["carbon"].setdefault(sid, {})[d], tables["water"].setdefault(sid, {})[d] = v
@@ -701,7 +710,7 @@ def main(argv=None, session=None, now=None):
     if key:
         apply_mix(attempt("EIA-930 daily mix", lambda: mix_eia(session, start_for("carbon", set(EIA_RESPONDENT.values())), today, key)))
     apply_mix(attempt("IESO and Hydro-Quebec mix", lambda: mix_canada(session, start_for("carbon", ["CA-ON"]), today)))
-    apply_mix(attempt("Energy-Charts mix", lambda: mix_energy_charts(session, start_for("carbon", ENERGY_CHARTS), today)))
+    apply_mix(attempt("Energy-Charts mix", lambda: mix_energy_charts(session, lambda z: start_for("carbon", [z]), today)), national=True)
 
     key = os.environ.get("EMBER_API_KEY")
     if key:
