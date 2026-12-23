@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T02:14:37Z",
+ "generated_at": "2026-12-23T04:13:02Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -63,7 +63,7 @@
      "US-TX"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-19"
+    "last": "2026-12-23"
    },
    "Ontario": {
     "name": "Ontario",
@@ -397,7 +397,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-21"
+    "last": "2026-12-22"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -654,7 +654,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-21"
+    "last": "2026-12-22"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -747,7 +747,7 @@
   },
   {
    "name": "ERCOT prices",
-   "values": 353,
+   "values": 357,
    "errors": []
   },
   {
@@ -781,12 +781,12 @@
   },
   {
    "name": "IESO and Hydro-Quebec mix",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
    "name": "Energy-Charts mix",
-   "values": 795,
+   "values": 89,
    "errors": []
   },
   {
