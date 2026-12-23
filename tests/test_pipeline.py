@@ -1,4 +1,6 @@
 """Offline tests for the data pipeline: no network, no keys."""
+from datetime import datetime, timezone
+
 import pandas as pd
 import pytest
 
@@ -93,7 +95,7 @@ def test_merge_applies_updates_and_keeps_last_good():
     rows, applied = build.merge(base, [], [
         Update("US-VA", "carbon_g_kwh", 310, "EIA", "2026-12-10T02", "estimated"),
         Update("NOWHERE", "carbon_g_kwh", 1, "x", "", "live"),
-    ])
+    ], now=datetime(2026, 12, 10, 4, tzinfo=timezone.utc))  # fixed clock: the value is 2 h old, not stale
     assert applied == 1
     va = rows[0]
     assert va["carbon_g_kwh"] == "310" and va["carbon_g_kwh_label"] == "estimated"

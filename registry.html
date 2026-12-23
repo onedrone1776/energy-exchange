@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World data center registry · Energy Exchange</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Energy<span>Exchange</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portal.html">Portal</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="registry.html" aria-current="page">Registry</a>
+        <a href="data.html">Data</a>
+      </nav>
+    </div>
+  </header>
+  <div class="banner"><div class="wrap">Every record comes from an open source and links to it. Coverage depends on what those sources hold: some regions and project stages are under-recorded.</div></div>
+
+  <main class="wrap">
+    <h1>World data center registry</h1>
+    <p class="lead" id="takeaway">Loading the registry…</p>
+    <p class="sub" id="built" style="margin-bottom:16px"></p>
+
+    <div class="chips" id="status-chips" role="group" aria-label="Filter by status"></div>
+
+    <div class="toolbar">
+      <label>Region
+        <select id="region">
+          <option value="">All regions</option>
+          <option>North America</option>
+          <option>EMEA</option>
+          <option>South America</option>
+          <option>Africa</option>
+          <option>Asia-Pacific</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Source
+        <select id="source">
+          <option value="">All sources</option>
+          <option value="osm">OpenStreetMap</option>
+          <option value="wikidata">Wikidata</option>
+          <option value="epoch">Epoch AI</option>
+          <option value="curated">Cited reports</option>
+        </select>
+      </label>
+      <label>Search
+        <input type="search" id="search" placeholder="Name, operator or country">
+      </label>
+      <button class="btn secondary" id="download" type="button">Download CSV</button>
+    </div>
+
+    <section class="card section" aria-labelledby="map-title" style="margin-top:0">
+      <h2 id="map-title">Data centers by status</h2>
+      <div class="legend" id="map-legend"></div>
+      <div class="regmap" id="map"></div>
+      <p class="sub">Scroll or pinch to zoom, drag to pan. Point at a dot for details; click it to keep the details open with a link to the source record.</p>
+    </section>
+
+    <section class="card section" aria-labelledby="table-title">
+      <h2 id="table-title">Records</h2>
+      <p class="sub" id="table-count"></p>
+      <div class="table-wrap">
+        <table id="records">
+          <thead><tr>
+            <th class="t-left" data-col="name">Name</th>
+            <th class="t-left" data-col="operator">Operator</th>
+            <th class="t-left" data-col="status">Status</th>
+            <th class="t-left" data-col="country">Country</th>
+            <th class="t-left" data-col="region">Region</th>
+            <th data-col="mw">MW</th>
+            <th class="t-left" data-col="source">Source</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><button class="btn secondary" id="more" type="button" hidden>Show more</button></p>
+    </section>
+
+    <section class="section prose" aria-labelledby="about-title">
+      <h2 id="about-title">Sources, licences and limits</h2>
+      <table>
+        <thead><tr><th class="t-left">Source</th><th class="t-left">What it adds</th><th class="t-left">Licence</th><th class="t-left">Commercial use</th></tr></thead>
+        <tbody>
+          <tr><td class="t-left"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (Overpass API)</td><td class="t-left">Most records. Mapped data center buildings and campuses, plus lifecycle tags for construction, proposed, disused and demolished sites</td><td class="t-left">ODbL 1.0</td><td class="t-left">Allowed, with credit. A public database built from OSM must also be shared under the ODbL</td></tr>
+          <tr><td class="t-left"><a href="https://www.wikidata.org">Wikidata</a></td><td class="t-left">Notable facilities with operator, opening and closure dates</td><td class="t-left">CC0 1.0</td><td class="t-left">Allowed, no conditions</td></tr>
+          <tr><td class="t-left"><a href="https://epoch.ai/data/data-centers">Epoch AI, Frontier Data Centers</a></td><td class="t-left">Large AI data centers with construction timelines from satellite imagery and permits, including projects not yet built. Addresses placed with OSM Nominatim</td><td class="t-left">Creative Commons Attribution</td><td class="t-left">Allowed, with credit to Epoch AI</td></tr>
+          <tr><td class="t-left">Cited reports</td><td class="t-left">Cancelled and proposed projects the open datasets miss, each linked to a public report</td><td class="t-left">Facts with a citation</td><td class="t-left">Facts are not copyrighted; the linked articles are</td></tr>
+          <tr><td class="t-left"><a href="https://www.naturalearthdata.com">Natural Earth</a></td><td class="t-left">Country and region for each point</td><td class="t-left">Public domain</td><td class="t-left">Allowed</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Status</strong> is read from each source: OSM lifecycle prefixes (<code>construction:</code>, <code>proposed:</code>, <code>disused:</code>, <code>demolished:</code>), end and opening dates, Wikidata's state of use and closure dates, and the latest observed milestone in Epoch AI's timelines.</li>
+        <li><strong>Missing values stay blank.</strong> Operators and capacity are shown only when the source states them. Most open records do not give a capacity.</li>
+        <li><strong>Duplicates.</strong> When two sources describe the same facility (within 500 m and sharing a name or operator word), the registry keeps one record and lists the other source under "other_sources" in the CSV.</li>
+        <li><strong>Gaps.</strong> Open sources record few cancelled or early-stage (feasibility) projects, and mapping density varies by country, so counts reflect what has been recorded, not the true total.</li>
+      </ul>
+      <p class="sub">Download the full file: <a href="data/registry/datacenters.csv">data/registry/datacenters.csv</a> · Build report: <a href="data/registry/summary.json">summary.json</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Energy Exchange · Registry data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), <a href="https://www.wikidata.org">Wikidata</a> (CC0), <a href="https://epoch.ai/data/data-centers">Epoch AI</a> (CC BY) · Boundaries: Natural Earth · <a href="data.html">Data and sources</a></div></footer>
+
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/topojson-client.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/metrics.js"></script>
+  <script src="assets/js/registry.js"></script>
+</body>
+</html>
