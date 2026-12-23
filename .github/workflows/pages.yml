@@ -24,8 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # When called after a data refresh, deploy the newest commit on main.
-          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+          # Always the newest commit on main. A data refresh started by a push
+          # can finish after later merges, and would put its older commit back.
+          ref: main
       - name: Add the ArcGIS map key, if set
         env:
           ARCGIS_API_KEY: ${{ secrets.ARCGIS_API_KEY }}
@@ -33,6 +34,10 @@ jobs:
           if [ -n "$ARCGIS_API_KEY" ]; then
             printf 'window.EE_CONFIG = { arcgisApiKey: %s };\n' "$(jq -Rn --arg k "$ARCGIS_API_KEY" '$k')" > assets/js/config.js
           fi
+      - name: Give scripts and styles a new address on every deploy
+        # Cloudflare and browsers keep these files for hours, so without this a
+        # new map key or script would not reach visitors straight away.
+        run: sed -i -E "s#(src|href)=\"(assets/[^\"?]+\.(js|css))\"#\1=\"\2?v=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}\"#g" *.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
