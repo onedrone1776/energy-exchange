@@ -78,7 +78,7 @@
     [`${d.city} · ${d.zone_name}`, 'm'],
     [`${fmt(d.it_mw)} MW IT (${d.capacity_basis === 'estimate' ? 'estimated' : d.capacity_basis}) · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
     [`${fmt1(d.energy_gwh)} GWh/yr · $${fmt1(d.cost_musd)}M/yr`, ''],
-    [`Premium ${d.premium_pct}% · water ${fmt(d.water_km3)}k m³/yr`, ''],
+    [`Premium ${EE.pctText(d.premium_pct)} · water ${fmt(d.water_km3)}k m³/yr`, ''],
     [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
   ];
 
@@ -156,10 +156,10 @@
     g.append('line').attr('x1', (d) => x(d.wholesale)).attr('x2', (d) => x(d.tariff)).attr('y1', (d, i) => y(i)).attr('y2', (d, i) => y(i)).style('stroke', 'var(--axis)').style('stroke-width', 2);
     g.append('circle').attr('cx', (d) => x(d.wholesale)).attr('cy', (d, i) => y(i)).attr('r', 4.5).style('fill', 'var(--panel)').style('stroke', 'var(--muted)').style('stroke-width', 2);
     g.append('circle').attr('cx', (d) => x(d.tariff)).attr('cy', (d, i) => y(i)).attr('r', 5).style('fill', 'var(--c0)');
-    g.append('text').attr('x', (d) => x(d.tariff) + 9).attr('y', (d, i) => y(i) + 4).text((d) => '+' + d.premium_pct + '%');
+    g.append('text').attr('x', (d) => x(d.tariff) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? 'n/a' : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
     const tip = makeTip(el);
     g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
-      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${d.premium_pct}%`, '']]))
+      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${EE.pctText(d.premium_pct)}`, ''], ...(d.premium_note ? [[d.premium_note, 'm']] : [])]))
       .on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
   }
 
@@ -189,7 +189,7 @@
     const tbody = document.querySelector('#sites tbody');
     tbody.replaceChildren(...sorted.map((d) => {
       const tr = document.createElement('tr');
-      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw) + (d.capacity_basis === 'estimate' ? '*' : '')], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
+      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw) + (d.capacity_basis === 'estimate' ? '*' : '')], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [d.premium_pct == null ? 'n/a' : String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
         .forEach(([v, left]) => { const td = document.createElement('td'); td.textContent = v; if (left) td.className = 't-left'; tr.appendChild(td); });
       return tr;
     }));

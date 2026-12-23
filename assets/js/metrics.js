@@ -9,6 +9,13 @@
     storageAdder: 35           // US$/MWh added to solar for a battery
   };
 
+  // Zones whose tariff and wholesale price cover different areas, so the
+  // premium would mislead. Shown as n/a with this note.
+  const PREMIUM_NOT_COMPARABLE = {
+    NO: 'Not comparable: the tariff is a Norwegian national average, but open price data covers only the southern NO2 zone.'
+  };
+  const pctText = (v) => (v == null ? 'n/a' : `${v}%`);
+
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
 
   const ALTERNATIVES = {
@@ -123,7 +130,8 @@
         pue_reported: Boolean(s.reported_pue),
         energy_gwh: r1(mwh / 1000),
         cost_musd: r1(mwh * tariff / 1e6),
-        premium_pct: Math.round((tariff - ref) / ref * 100),
+        premium_pct: PREMIUM_NOT_COMPARABLE[s.zone] ? null : Math.round((tariff - ref) / ref * 100),
+        premium_note: PREMIUM_NOT_COMPARABLE[s.zone] || '',
         water_km3: Math.round(mwh * (A.wueOnsite + wi) / 1000),
         co2_kt: r1(mwh * ci / 1e6),
         water_stress: stress, water_stress_source: stressFromSite ? 'WRI Aqueduct 4.0' : 'Sample',
@@ -144,7 +152,12 @@
       it_mw: Math.round(sum('it_mw')),
       energy_twh: Math.round(energy / 100) / 10,
       cost_musd: Math.round(sum('cost_musd')),
-      premium_pct: energy ? Math.round(d3.sum(rows, (d) => d.premium_pct * d.energy_gwh) / energy) : 0,
+      // energy-weighted, over the sites whose premium is comparable
+      premium_pct: (() => {
+        const ok = rows.filter((d) => d.premium_pct != null);
+        const e = d3.sum(ok, (d) => d.energy_gwh);
+        return e ? Math.round(d3.sum(ok, (d) => d.premium_pct * d.energy_gwh) / e) : 0;
+      })(),
       water_mm3: Math.round(sum('water_km3') / 100) / 10,
       co2_mt: Math.round(sum('co2_kt') / 100) / 10,
       saving_musd: Math.round(d3.sum(rows, (d) => Math.max(0, d.saving_musd)))
@@ -156,13 +169,13 @@
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const same = Boolean(z.wholesale_same_period_usd_mwh);
       const w = same ? +z.wholesale_same_period_usd_mwh : +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: Math.round((t - w) / w * 100), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
-    }).sort((a, b) => b.premium_pct - a.premium_pct);
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: PREMIUM_NOT_COMPARABLE[z.zone] ? null : Math.round((t - w) / w * 100), premium_note: PREMIUM_NOT_COMPARABLE[z.zone] || '', wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
+    }).sort((a, b) => (b.premium_pct ?? -Infinity) - (a.premium_pct ?? -Infinity));
   }
 
   const color = (i) => getComputedStyle(document.documentElement).getPropertyValue('--c' + i).trim();
   const fmt = d3.format(',');
   const fmt1 = d3.format(',.1f');
 
-  window.EE = { TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  window.EE = { PREMIUM_NOT_COMPARABLE, pctText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();
