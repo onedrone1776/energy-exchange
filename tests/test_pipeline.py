@@ -403,3 +403,15 @@ def test_published_zone_table_has_each_zone_once():
     zones = [r["zone"] for r in build.read_rows(run.ZONES.read_text())]
     baseline = [r["zone"] for r in build.read_rows(run.BASELINE.read_text())]
     assert zones == baseline
+
+
+def test_tracked_field_without_baseline_column_is_written():
+    base = build.read_rows("zone,wholesale_usd_mwh,tariff_usd_mwh,carbon_g_kwh,renewable_pct\nDE,85,170,400,40\n")
+    cols = list(base[0])
+    # an older file with the label column but not the value column
+    old = build.read_rows("zone,wholesale_same_period_usd_mwh_label\nDE,reported\n")
+    rows, _ = build.merge(base, old, [Update("DE", "wholesale_same_period_usd_mwh", 106.8, "Energy-Charts", "2026-S1", "reported")])
+    text = build.to_csv(rows, cols)
+    assert "wholesale_same_period_usd_mwh," in text.splitlines()[0] + ","
+    again = build.read_rows(text)
+    assert again[0]["wholesale_same_period_usd_mwh"] == "106.8"
