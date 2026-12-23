@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-23T07:20:59Z",
+  "run_at": "2026-12-23T15:50:56Z",
   "providers": [
     {
       "name": "Ember",
@@ -16,11 +16,15 @@
     {
       "name": "Energy-Charts",
       "status": "partial",
-      "values": 23,
+      "values": 16,
       "errors": [
         "IE price: licence does not allow public use, kept sample",
-        "SE price: licence does not allow public use, kept sample",
-        "ES price: licence does not allow public use, kept sample"
+        "GB generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-16T15%3A00Z&end=2026-12-23T15%3A00Z",
+        "SE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-11-23T15%3A00Z&end=2026-12-23T15%3A00Z",
+        "ES price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-11-23T15%3A00Z&end=2026-12-23T15%3A00Z",
+        "ES generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-16T15%3A00Z&end=2026-12-23T15%3A00Z",
+        "IT price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-11-23T15%3A00Z&end=2026-12-23T15%3A00Z",
+        "IT generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-16T15%3A00Z&end=2026-12-23T15%3A00Z"
       ]
     },
     {
@@ -65,7 +69,8 @@
       "status": "partial",
       "values": 4,
       "errors": [
-        "NO 2026-S1 price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+        "NO 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NO5&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z",
+        "SE 2026-S1 price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-01-01T00%3A00Z&end=2026-07-01T00%3A00Z"
       ]
     },
     {
@@ -75,11 +80,11 @@
     }
   ],
   "usd_per_eur": {
-    "rate": 1.069,
-    "date": "2026-12-22",
+    "rate": 1.0678,
+    "date": "2026-12-23",
     "source": "European Central Bank"
   },
-  "values_applied": 160,
+  "values_applied": 153,
   "zones_refreshed": 31,
   "zones_total": 31
 }
