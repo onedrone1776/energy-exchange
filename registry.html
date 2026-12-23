@@ -87,7 +87,7 @@
 
     <section class="section prose" aria-labelledby="about-title">
       <h2 id="about-title">Sources, licences and limits</h2>
-      <table>
+      <div class="table-wrap"><table>
         <thead><tr><th class="t-left">Source</th><th class="t-left">What it adds</th><th class="t-left">Licence</th><th class="t-left">Commercial use</th></tr></thead>
         <tbody>
           <tr><td class="t-left"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (Overpass API)</td><td class="t-left">Most records. Mapped data center buildings and campuses, plus lifecycle tags for construction, proposed, disused and demolished sites</td><td class="t-left">ODbL 1.0</td><td class="t-left">Allowed, with credit. A public database built from OSM must also be shared under the ODbL</td></tr>
@@ -99,7 +99,7 @@
           <tr><td class="t-left">Cited reports</td><td class="t-left">Cancelled and proposed projects the open datasets miss, each linked to a public report</td><td class="t-left">Facts with a citation</td><td class="t-left">Facts are not copyrighted; the linked articles are</td></tr>
           <tr><td class="t-left"><a href="https://www.naturalearthdata.com">Natural Earth</a></td><td class="t-left">Country and region for each point</td><td class="t-left">Public domain</td><td class="t-left">Allowed</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <ul>
         <li><strong>Status</strong> is read from each source: OSM lifecycle prefixes (<code>construction:</code>, <code>proposed:</code>, <code>disused:</code>, <code>demolished:</code>), end and opening dates, Wikidata's state of use and closure dates, the latest observed milestone in Epoch AI's timelines, and the status recorded by the other datasets. Projects on hold are shown as proposed, with "on hold" in the details. A site with several phases takes the status of its most advanced one.</li>
         <li><strong>Missing values stay blank.</strong> Operators and capacity are shown only when the source states them. Most open records do not give a capacity.</li>
