@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:47:46Z",
+ "generated_at": "2026-12-23T02:14:37Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -742,7 +742,7 @@
  "providers": [
   {
    "name": "ICE hub prices (EIA)",
-   "values": 1540,
+   "values": 757,
    "errors": []
   },
   {
@@ -752,7 +752,7 @@
   },
   {
    "name": "Elexon prices",
-   "values": 721,
+   "values": 10,
    "errors": []
   },
   {
@@ -786,7 +786,7 @@
   },
   {
    "name": "Energy-Charts mix",
-   "values": 6476,
+   "values": 795,
    "errors": []
   },
   {

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:47:46Z",
+ "generated_at": "2026-12-23T02:14:37Z",
  "rule": {
   "spike_times_usual": 1.5,
   "severe_times_usual": 2.0,
@@ -1554,7 +1554,7 @@
    "days": 4,
    "peak_usd_mwh": 180.7,
    "peak_day": "2026-03-09",
-   "usual_usd_mwh": 107.6,
+   "usual_usd_mwh": 107.7,
    "above_pct": 68,
    "level": "spike",
    "active": false
