@@ -51,7 +51,8 @@ jobs:
           else
             git add data/zones.csv data/status.json
             git commit -m "data: hourly refresh"
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
