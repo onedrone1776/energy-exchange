@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-23T06:41:04Z",
+  "run_at": "2026-12-23T07:20:59Z",
   "providers": [
     {
       "name": "Ember",
@@ -65,7 +65,7 @@
       "status": "partial",
       "values": 4,
       "errors": [
-        "NO 2026-S1 price: only 1 of 5 price zones usable, skipped"
+        "NO 2026-S1 price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
       ]
     },
     {
