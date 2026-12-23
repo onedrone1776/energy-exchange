@@ -1,9 +1,9 @@
 {
- "built_at": "2026-12-23T05:24:23Z",
- "records": 7242,
+ "built_at": "2026-12-23T21:39:30Z",
+ "records": 7245,
  "by_status": {
-  "operating": 5246,
-  "under_construction": 661,
+  "operating": 5248,
+  "under_construction": 662,
   "planned": 275,
   "proposed": 889,
   "cancelled": 158,
@@ -16,22 +16,22 @@
   "compute": 1169,
   "dcatlas": 1013,
   "wikidata": 76,
-  "osm": 4240
+  "osm": 4243
  },
  "by_region": {
   "Africa": 644,
   "Asia-Pacific": 1127,
-  "EMEA": 1950,
-  "North America": 3256,
+  "EMEA": 1951,
+  "North America": 3258,
   "Other": 1,
   "South America": 264
  },
  "with_capacity": 882,
- "with_operator": 5107,
+ "with_operator": 5117,
  "sources": {
   "osm": {
    "ok": true,
-   "records": 5326
+   "records": 5320
   },
   "wikidata": {
    "ok": true,

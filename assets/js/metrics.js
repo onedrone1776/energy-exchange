@@ -9,11 +9,14 @@
     storageAdder: 35           // US$/MWh added to solar for a battery
   };
 
-  // Zones whose tariff and wholesale price cover different areas, so the
-  // premium would mislead. Shown as n/a with this note.
+  // Zones whose tariff is a national average while the default price covers
+  // one price zone, so the premium would mislead. Shown as n/a with this note
+  // unless the same-period price is a national average (ENTSO-E key set).
   const PREMIUM_NOT_COMPARABLE = {
     NO: 'Not comparable: the tariff is a Norwegian national average, but open price data covers only the southern NO2 zone.'
   };
+  const notComparable = (z) => (PREMIUM_NOT_COMPARABLE[z.zone] &&
+    !/national average/.test(z.wholesale_same_period_usd_mwh_source || '')) ? PREMIUM_NOT_COMPARABLE[z.zone] : '';
   const pctText = (v) => (v == null ? 'n/a' : `${v}%`);
 
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
@@ -136,8 +139,8 @@
         pue_reported: Boolean(s.reported_pue),
         energy_gwh: r1(mwh / 1000),
         cost_musd: r1(mwh * tariff / 1e6),
-        premium_pct: PREMIUM_NOT_COMPARABLE[s.zone] ? null : Math.round((tariff - ref) / ref * 100),
-        premium_note: PREMIUM_NOT_COMPARABLE[s.zone] || '',
+        premium_pct: notComparable(z) ? null : Math.round((tariff - ref) / ref * 100),
+        premium_note: notComparable(z),
         water_km3: Math.round(onsite + gridWater),
         water_onsite_km3: r1(onsite), water_grid_km3: r1(gridWater),
         wue_l_kwh: wue, wue_basis: wueKnown ? s.wue_basis : 'default', wue_source: s.wue_source || '',
@@ -178,7 +181,7 @@
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const same = Boolean(z.wholesale_same_period_usd_mwh);
       const w = same ? +z.wholesale_same_period_usd_mwh : +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: PREMIUM_NOT_COMPARABLE[z.zone] ? null : Math.round((t - w) / w * 100), premium_note: PREMIUM_NOT_COMPARABLE[z.zone] || '', wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: notComparable(z) ? null : Math.round((t - w) / w * 100), premium_note: notComparable(z), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
     }).sort((a, b) => (b.premium_pct ?? -Infinity) - (a.premium_pct ?? -Infinity));
   }
 
