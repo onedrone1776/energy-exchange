@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T02:56:44Z",
+ "generated_at": "2026-12-24T04:33:33Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -397,7 +397,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-22"
+    "last": "2026-12-23"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -479,6 +479,258 @@
     "licence": "CC BY 4.0",
     "first": "2025-01",
     "last": "2026-08"
+   },
+   "AU-NSW": {
+    "series": "AU-NSW",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "AU-VIC": {
+    "series": "AU-VIC",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CN-HE": {
+    "series": "CN-HE",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CN-NM": {
+    "series": "CN-NM",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CN-AH": {
+    "series": "CN-AH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "IN-MH": {
+    "series": "IN-MH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "JP-TKY": {
+    "series": "JP-TKY",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "JP-KSI": {
+    "series": "JP-KSI",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "MY": {
+    "series": "MY",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "NZ": {
+    "series": "NZ",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "PK": {
+    "series": "PK",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-03"
+   },
+   "PH": {
+    "series": "PH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "SG": {
+    "series": "SG",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "KR": {
+    "series": "KR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "TW": {
+    "series": "TW",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "TH": {
+    "series": "TH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-07"
+   },
+   "VN": {
+    "series": "VN",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "AT": {
+    "series": "AT",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "DK": {
+    "series": "DK",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "FI": {
+    "series": "FI",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "GR": {
+    "series": "GR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "IS": {
+    "series": "IS",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "PL": {
+    "series": "PL",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "PT": {
+    "series": "PT",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "RU": {
+    "series": "RU",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-08"
+   },
+   "TR": {
+    "series": "TR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "MA": {
+    "series": "MA",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-06"
+   },
+   "PE": {
+    "series": "PE",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
    }
   }
  },
@@ -654,7 +906,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-22"
+    "last": "2026-12-23"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -736,6 +988,258 @@
     "licence": "CC BY 4.0",
     "first": "2025-01",
     "last": "2026-08"
+   },
+   "AU-NSW": {
+    "series": "AU-NSW",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "AU-VIC": {
+    "series": "AU-VIC",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CN-HE": {
+    "series": "CN-HE",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CN-NM": {
+    "series": "CN-NM",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "CN-AH": {
+    "series": "CN-AH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "IN-MH": {
+    "series": "IN-MH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "JP-TKY": {
+    "series": "JP-TKY",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "JP-KSI": {
+    "series": "JP-KSI",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "MY": {
+    "series": "MY",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "NZ": {
+    "series": "NZ",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "PK": {
+    "series": "PK",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-03"
+   },
+   "PH": {
+    "series": "PH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "SG": {
+    "series": "SG",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-09"
+   },
+   "KR": {
+    "series": "KR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "TW": {
+    "series": "TW",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "TH": {
+    "series": "TH",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-07"
+   },
+   "VN": {
+    "series": "VN",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-10"
+   },
+   "AT": {
+    "series": "AT",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "DK": {
+    "series": "DK",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "FI": {
+    "series": "FI",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "GR": {
+    "series": "GR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "IS": {
+    "series": "IS",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "PL": {
+    "series": "PL",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "PT": {
+    "series": "PT",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "RU": {
+    "series": "RU",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-08"
+   },
+   "TR": {
+    "series": "TR",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
+   },
+   "MA": {
+    "series": "MA",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-06"
+   },
+   "PE": {
+    "series": "PE",
+    "every": "month",
+    "source": "Ember",
+    "url": "https://ember-energy.org",
+    "licence": "CC BY 4.0",
+    "first": "2025-01",
+    "last": "2026-11"
    }
   }
  },
@@ -769,14 +1273,14 @@
    "name": "Energy-Charts prices",
    "values": 0,
    "errors": [
-    "IE(SEM) 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NL 2026-12-14: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=NL&start=2026-12-14&end=2026-12-25 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connection: [E",
-    "DE-LU 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "FR 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "SE1 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NO2 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "ES 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "IT-North 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+    "IE(SEM) 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-12-14&end=2026-12-25",
+    "NL 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NL&start=2026-12-14&end=2026-12-25",
+    "DE-LU 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-14&end=2026-12-25",
+    "FR 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-14&end=2026-12-25",
+    "SE1 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-14&end=2026-12-25",
+    "NO2 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-14&end=2026-12-25",
+    "ES 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-14&end=2026-12-25",
+    "IT-North 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-14&end=2026-12-25"
    ]
   },
   {
@@ -786,27 +1290,27 @@
   },
   {
    "name": "IESO and Hydro-Quebec mix",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
    "name": "Energy-Charts mix",
    "values": 0,
    "errors": [
-    "IE 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "GB 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NL 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "DE 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "FR 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "IE 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-14&end=2026-12-24",
+    "GB 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-14&end=2026-12-24",
+    "NL 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-14&end=2026-12-24",
+    "DE 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-14&end=2026-12-24",
+    "FR 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-14&end=2026-12-24",
     "SE 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-14&end=2026-12-24",
-    "NO 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "ES 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "NO 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-14&end=2026-12-24",
+    "ES 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-14&end=2026-12-24",
     "IT 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-14&end=2026-12-24"
    ]
   },
   {
    "name": "Ember monthly",
-   "values": 194,
+   "values": 808,
    "errors": []
   }
  ]
