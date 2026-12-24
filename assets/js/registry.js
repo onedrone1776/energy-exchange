@@ -6,7 +6,7 @@
     operating: 'Operating', under_construction: 'Under construction', planned: 'Planned',
     proposed: 'Proposed or feasibility', cancelled: 'Cancelled', decommissioned: 'Past (closed or demolished)'
   };
-  const SOURCES = { osm: 'OpenStreetMap', wikidata: 'Wikidata', epoch: 'Epoch AI', africa: 'Data Landscapers', dcatlas: 'Data Center Atlas', compute: 'Compute Atlas', curated: 'Cited report' };
+  const SOURCES = EE.REGISTRY_SOURCES;
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa', 'Asia-Pacific', 'Other'];
   const PAGE = 200;
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
