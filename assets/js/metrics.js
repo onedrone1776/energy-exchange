@@ -6,17 +6,28 @@
     pueDefault: 1.55,          // used when an operator publishes no PUE
     wueOnsite: 0.36,           // litres of cooling water per kWh of IT energy, used when an operator publishes no WUE
     weights: { cost: 0.60, carbon: 0.20, water: 0.15, hours: 0.05 },
-    storageAdder: 35           // US$/MWh added to solar for a battery
+    storageAdder: 35,          // US$/MWh added to solar for a battery
+    deliveryShare: 0.30        // share of the tariff taken as network charges, tax and margin where the wholesale price is unknown; same as DELIVERY_SHARE in pipeline/build.py
   };
 
   // Zones whose tariff is a national average while the default price covers
   // one price zone, so the premium would mislead. Shown as n/a with this note
   // unless the same-period price is a national average (ENTSO-E key set).
   const PREMIUM_NOT_COMPARABLE = {
-    NO: 'Not comparable: the tariff is a Norwegian national average, but open price data covers only the southern NO2 zone.'
+    NO: 'Not comparable: the tariff is a Norwegian national average, but open price data covers only the southern NO2 zone.',
+    'JP-TKY': 'Not comparable: the tariff is a Japanese national average, but the wholesale price is for the Tokyo area.',
+    'JP-KSI': 'Not comparable: the tariff is a Japanese national average, but the wholesale price is for the Kansai area.'
   };
-  const notComparable = (z) => (PREMIUM_NOT_COMPARABLE[z.zone] &&
-    !/national average/.test(z.wholesale_same_period_usd_mwh_source || '')) ? PREMIUM_NOT_COMPARABLE[z.zone] : '';
+  const NO_WHOLESALE = 'No premium: this zone has no published wholesale market price that the tariff can be compared with.';
+  const TARIFF_FROM_WHOLESALE = 'No premium: no large-customer tariff was found for this zone, so its tariff is itself worked out from the wholesale price.';
+  const hasValue = (v) => v != null && v !== '';
+  // The reason a zone's premium is left out, or '' when it can be shown.
+  function notComparable(z) {
+    if (!hasValue(z.wholesale_usd_mwh)) return NO_WHOLESALE;
+    if (/typical delivery share/.test(z.tariff_usd_mwh_source || '')) return TARIFF_FROM_WHOLESALE;
+    const known = PREMIUM_NOT_COMPARABLE[z.zone];
+    return known && !/national average/.test(z.wholesale_same_period_usd_mwh_source || '') ? known : '';
+  }
   // Zones whose premium is comparable but needs context to read correctly.
   // Source: Statistics Norway, electricity prices, 3rd quarter 2026
   // (https://www.ssb.no/en/energi-og-industri/energi/statistikk/elektrisitetspriser).
@@ -26,7 +37,7 @@
   const premiumNote = (z) => notComparable(z) || PREMIUM_CONTEXT[z.zone] || '';
   const pctText = (v) => (v == null ? 'n/a' : `${v}%`);
 
-  const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
+  const REGIONS = ['North America', 'EMEA', 'South America', 'Africa', 'Asia-Pacific'];
 
   const ALTERNATIVES = {
     solar:   { label: 'Solar PPA',          ci: 48, water: 0.004, hours: 0.25, color: 0 },
@@ -42,7 +53,9 @@
       d3.csv(base + 'sites.csv'),
       d3.csv(base + 'zones.csv')
     ]);
-    return { sites, zones };
+    // A zone just added has no figures until the next data run: leave it and its sites out until then.
+    const ready = zones.filter((z) => hasValue(z.tariff_usd_mwh) && hasValue(z.carbon_g_kwh) && hasValue(z.grid_water_l_kwh));
+    return { sites, zones: ready };
   }
 
   // Run report written by the hourly data job; null when it is missing.
@@ -64,6 +77,7 @@
     let refreshed = 0, total = 0;
     const sources = new Set();
     zones.forEach((z) => TRACKED.forEach(([f]) => {
+      if (!hasValue(z[f])) return;
       total++;
       const label = z[f + '_label'] || 'sample';
       if (label !== 'sample' && label !== 'stale') {
@@ -82,6 +96,7 @@
 
   // "Ember (monthly), Reported, 2026-09-01" for one zone field.
   function provenance(z, field) {
+    if (!hasValue(z[field])) return 'No published value';
     const label = z[field + '_label'] || 'sample';
     if (label === 'sample') return 'Sample value';
     return [z[field + '_source'], LABELS[label] || label, asOf(z[field + '_as_of'])].filter(Boolean).join(', ');
@@ -122,7 +137,7 @@
       // The premium compares the tariff with the wholesale price over the same
       // period where it is known; otherwise with the current wholesale price.
       const ref = z.wholesale_same_period_usd_mwh ? +z.wholesale_same_period_usd_mwh : wholesale;
-      const delivery = Math.max(0, tariff - ref);
+      const delivery = hasValue(z.wholesale_usd_mwh) ? Math.max(0, tariff - ref) : tariff * A.deliveryShare;
       const opts = [
         { key: 'solar', label: 'Solar PPA', price: +z.solar_ppa_usd_mwh + delivery },
         { key: 'wind', label: 'Wind PPA', price: +z.wind_ppa_usd_mwh + delivery },
@@ -175,7 +190,7 @@
       premium_pct: (() => {
         const ok = rows.filter((d) => d.premium_pct != null);
         const e = d3.sum(ok, (d) => d.energy_gwh);
-        return e ? Math.round(d3.sum(ok, (d) => d.premium_pct * d.energy_gwh) / e) : 0;
+        return e ? Math.round(d3.sum(ok, (d) => d.premium_pct * d.energy_gwh) / e) : null;
       })(),
       water_mm3: Math.round(sum('water_km3') / 100) / 10,
       co2_mt: Math.round(sum('co2_kt') / 100) / 10,
@@ -187,7 +202,7 @@
     const used = new Set(rows.map((d) => d.zone));
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const same = Boolean(z.wholesale_same_period_usd_mwh);
-      const w = same ? +z.wholesale_same_period_usd_mwh : +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
+      const w = same ? +z.wholesale_same_period_usd_mwh : hasValue(z.wholesale_usd_mwh) ? +z.wholesale_usd_mwh : null, t = +z.tariff_usd_mwh;
       return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: notComparable(z) ? null : Math.round((t - w) / w * 100), premium_note: premiumNote(z), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
     }).sort((a, b) => (b.premium_pct ?? -Infinity) - (a.premium_pct ?? -Infinity));
   }

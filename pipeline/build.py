@@ -10,7 +10,14 @@ TRACKED = ["wholesale_usd_mwh", "wholesale_same_period_usd_mwh", "tariff_usd_mwh
 # Source text of a tariff worked out from the wholesale price; such a tariff
 # is worked out afresh each run instead of being kept.
 DERIVED_PREFIX = "Wholesale price + sample margin"
+# Zones with no sample tariff: network charges, taxes and supplier margin are
+# taken as this share of the tariff. It is close to the median of the US and
+# European zones that report both prices (0.29 in December 2026).
+# deliveryShare in assets/js/metrics.js is the same number.
+DELIVERY_SHARE = 0.30
+DERIVED_SHARE_PREFIX = "Wholesale price + typical delivery share"
 META = ["source", "as_of", "label"]
+SAME_PERIOD = "wholesale_same_period_usd_mwh"
 
 # Values from hourly feeds that have not refreshed for this long are shown
 # as stale instead of live. Monthly and yearly reported values are exempt.
@@ -58,12 +65,15 @@ def merge(baseline_rows, current_rows, updates, now=None):
         row = dict(base)
         prev = current.get(base["zone"], {})
         for f in TRACKED:
-            derived = str(prev.get(f"{f}_source", "")).startswith(DERIVED_PREFIX)
+            derived = str(prev.get(f"{f}_source", "")).startswith((DERIVED_PREFIX, DERIVED_SHARE_PREFIX))
             if prev.get(f) and prev.get(f"{f}_label") and prev.get(f"{f}_label") != "sample" and not derived:
                 # keep the last good refreshed value until a newer one arrives
                 row[f] = prev.get(f, "")
                 for m in META:
                     row[f"{f}_{m}"] = prev.get(f"{f}_{m}", "")
+            elif f != SAME_PERIOD and f in base and not base[f]:
+                # no sample value and nothing fetched yet: say so with blanks
+                row[f] = row[f"{f}_source"] = row[f"{f}_as_of"] = row[f"{f}_label"] = ""
             else:
                 row[f"{f}_source"] = "Sample"
                 row[f"{f}_as_of"] = ""
@@ -104,9 +114,15 @@ def derive_tariff(row, base):
     giving a negative premium. So the tariff becomes the current wholesale
     price plus the sample network, tax and supplier margin. A tariff reported
     by a source (EIA, Eurostat) is left as it is."""
-    if row.get("tariff_usd_mwh_label", "sample") != "sample":
+    if row.get("tariff_usd_mwh_label", "sample") not in ("sample", ""):
         return
-    if row.get("wholesale_usd_mwh_label", "sample") == "sample":
+    if row.get("wholesale_usd_mwh_label", "sample") in ("sample", ""):
+        return
+    if "tariff_usd_mwh" in base and not base["tariff_usd_mwh"]:
+        row["tariff_usd_mwh"] = _fmt(round(float(row["wholesale_usd_mwh"]) / (1 - DELIVERY_SHARE), 1))
+        row["tariff_usd_mwh_source"] = f"{DERIVED_SHARE_PREFIX} of {DELIVERY_SHARE:.0%}"
+        row["tariff_usd_mwh_as_of"] = row.get("wholesale_usd_mwh_as_of", "")
+        row["tariff_usd_mwh_label"] = "estimated"
         return
     try:
         margin = max(0.0, float(base["tariff_usd_mwh"]) - float(base["wholesale_usd_mwh"]))

@@ -36,6 +36,7 @@
           <option>EMEA</option>
           <option>South America</option>
           <option>Africa</option>
+          <option>Asia-Pacific</option>
         </select>
       </label>
       <label>Search
@@ -57,7 +58,8 @@
       <h2 id="map-title">Sites by region, sized by IT capacity</h2>
       <div class="legend" id="map-legend"></div>
       <div class="chart" id="map"></div>
-      <p class="sub">Simplified outline map. Point at or tap a site for its estimates and best alternative. These are the 50 sites with energy and cost estimates; every known data center and project worldwide, with its status, is in the <a href="registry.html">registry</a>.</p>
+      <label class="map-option" id="registry-label" hidden><input type="checkbox" id="registry-on" checked><i class="sw dot"></i><span>Show every operating data center in the registry (<span id="registry-count"></span>)</span></label>
+      <p class="sub">Simplified outline map. Point at or tap a site for its estimates and best alternative. The large circles are major sites with energy, cost and water estimates. The small dots are the other operating data centers found in open sources, without estimates; look them up, with planned and cancelled projects, in the <a href="registry.html">registry</a>.</p>
     </section>
 
     <div class="grid two section">
@@ -65,7 +67,7 @@
         <h2 id="premium-title">Power premium by grid zone</h2>
         <div class="legend"><span><i class="sw ring"></i>Wholesale price</span><span><i class="sw" style="background:var(--c0)"></i>Business tariff</span></div>
         <div class="chart" id="premium"></div>
-        <p class="sub">US$ per MWh. The label is the tariff's premium over the wholesale price.</p>
+        <p class="sub">US$ per MWh. The label is the tariff's premium over the wholesale price. n/a: no wholesale price that can be compared with the tariff; point at a row for the reason. <span id="premium-more"></span></p>
       </section>
       <section class="card" aria-labelledby="savings-title">
         <h2 id="savings-title">Largest yearly savings from each site's best alternative</h2>
@@ -100,7 +102,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0 · Business prices: EIA and <a href="https://ec.europa.eu/eurostat">Eurostat</a> · Canada: IESO and Hydro-Québec</div></footer>
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0 · Business prices: EIA and <a href="https://ec.europa.eu/eurostat">Eurostat</a> · Canada: IESO and Hydro-Québec · Other countries: <a href="data.html#published">published prices</a> · Small map dots: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and the other <a href="registry.html">registry sources</a></div></footer>
 
   <script src="assets/js/d3.v7.min.js"></script>
   <script src="assets/js/topojson-client.min.js"></script>

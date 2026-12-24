@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import build, water
 from .history import mix_zones, read_table
-from .providers import canada, eia, eia_retail, eia_wholesale, electricitymaps, ember, energy_charts, entsoe_eu, eurostat, fx
+from .providers import canada, eia, eia_retail, eia_wholesale, electricitymaps, ember, ember_prices, energy_charts, entsoe_eu, eurostat, fx, published
 from .redact import redact
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -85,11 +85,24 @@ def main():
     record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start, start_year))
     record("EIA-930", "EIA_API_KEY", lambda k: eia.run(k, now=now))
 
+    ecb_rates = {}
+
     def eur_rate():
         if "usd_per_eur" not in status:
-            fx_date, rate = fx.usd_per_eur()
+            fx_date, rates = fx.reference_rates()
+            ecb_rates.update(rates)
+            rate = rates["USD"]
             status["usd_per_eur"] = {"rate": rate, "date": fx_date, "source": "European Central Bank"}
         return status["usd_per_eur"]["rate"]
+
+    def run_published(_):
+        try:
+            eur_rate()
+        except Exception:
+            pass  # only the prices with their own rate can then be converted
+        return published.run(ecb_rates)
+
+    record("Published prices", None, run_published)
 
     def run_energy_charts(_):
         try:
@@ -130,6 +143,15 @@ def main():
 
     tariff_periods = {}
     record("Eurostat", None, run_eurostat)
+
+    def run_ember_prices(_):
+        try:
+            rate = eur_rate()
+        except Exception:
+            rate = None
+        return ember_prices.run(rate, tariff_periods, now)
+
+    record("Ember wholesale prices", None, run_ember_prices)
 
     # The wholesale price over the period each Eurostat tariff covers, so the
     # premium is not distorted by a recent price spike or slump. Zones that

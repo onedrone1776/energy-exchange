@@ -47,7 +47,7 @@
   data.zones.forEach((z) => {
     const tr = document.createElement('tr');
     tr.append(cell(z.zone_name), cell(z.region));
-    EE.TRACKED.forEach(([field]) => tr.append(cell(units[field](z[field]), EE.provenance(z, field))));
+    EE.TRACKED.forEach(([field]) => tr.append(cell(z[field] ? units[field](z[field]) : '—', EE.provenance(z, field))));
     body.append(tr);
   });
 })();
