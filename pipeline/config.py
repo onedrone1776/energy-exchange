@@ -1,9 +1,9 @@
 """Which source covers which grid zone.
 
-Each zone in data/baseline/zones_sample.csv can be refreshed by several
+Each zone in data/baseline/zone_list.csv can be refreshed by several
 providers. A provider only runs if its API key is set (Electricity Maps is
-the optional paid upgrade). Values a provider cannot fetch keep their
-baseline sample value and are labelled "sample".
+the optional paid upgrade). A value no provider can fetch keeps its last good
+value, or stays blank.
 """
 from datetime import date
 
@@ -20,7 +20,7 @@ EIA_RESPONDENT = {
 }
 
 # ICE trading hub (EIA wholesale data) used for each US zone's wholesale
-# price. Georgia has no traded hub, so it keeps its sample price.
+# price. Georgia has no traded hub, so it has no wholesale price.
 ICE_HUB = {
     "US-VA": "PJM West", "US-OH": "PJM West", "US-IL": "PJM West",
     "US-TX": "ERCOT North", "US-OR": "Mid-C", "US-AZ": "Palo Verde",

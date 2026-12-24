@@ -6,7 +6,7 @@
     pueDefault: 1.55,          // used when an operator publishes no PUE
     wueOnsite: 0.36,           // litres of cooling water per kWh of IT energy, used when an operator publishes no WUE
     weights: { cost: 0.60, carbon: 0.20, water: 0.15, hours: 0.05 },
-    storageAdder: 35,          // US$/MWh added to solar for a battery
+    storageAdder: 35,          // US$/MWh added to solar for a battery: Berkeley Lab's 2025 US figure without tax credits (35.3)
     deliveryShare: 0.30        // share of the tariff taken as network charges, tax and margin where the wholesale price is unknown; same as DELIVERY_SHARE in pipeline/build.py
   };
 
@@ -15,17 +15,18 @@
   // unless the same-period price is a national average (ENTSO-E key set).
   const PREMIUM_NOT_COMPARABLE = {
     NO: 'Not comparable: the tariff is a Norwegian national average, but open price data covers only the southern NO2 zone.',
-    'JP-TKY': 'Not comparable: the tariff is a Japanese national average, but the wholesale price is for the Tokyo area.',
-    'JP-KSI': 'Not comparable: the tariff is a Japanese national average, but the wholesale price is for the Kansai area.',
+    'CA-ON': 'Not comparable: the tariff is for April 2025, but the open wholesale prices only go back to September 2026.',
     TR: 'Not comparable: the tariff is a half-year average, but the only open wholesale price found is for one later month.'
   };
   const NO_WHOLESALE = 'No premium: this zone has no published wholesale market price that the tariff can be compared with.';
   const TARIFF_FROM_WHOLESALE = 'No premium: no large-customer tariff was found for this zone, so its tariff is itself worked out from the wholesale price.';
+  const TARIFF_FOLLOWS_WHOLESALE = 'No premium: large customers in Singapore pay the wholesale price plus a fixed network charge, so the tariff shown is worked out from the wholesale price.';
   const hasValue = (v) => v != null && v !== '';
   // The reason a zone's premium is left out, or '' when it can be shown.
   function notComparable(z) {
     if (!hasValue(z.wholesale_usd_mwh)) return NO_WHOLESALE;
     if (/typical delivery share/.test(z.tariff_usd_mwh_source || '')) return TARIFF_FROM_WHOLESALE;
+    if (/^USEP \+/.test(z.tariff_usd_mwh_source || '')) return TARIFF_FOLLOWS_WHOLESALE;
     const known = PREMIUM_NOT_COMPARABLE[z.zone];
     return known && !/national average/.test(z.wholesale_same_period_usd_mwh_source || '') ? known : '';
   }
@@ -36,23 +37,33 @@
     NO: 'Likely reason for a negative premium: large Norwegian users buy mostly on fixed and long-term contracts. Statistics Norway reports energy-intensive industry paid 46.3 øre/kWh on average in Q3 2026, against 102.0 øre on spot-linked contracts.'
   };
   const premiumNote = (z) => notComparable(z) || PREMIUM_CONTEXT[z.zone] || '';
+  // For every zone, and the only comparison where there is no premium: the
+  // tariff against the middle tariff of all the portal's zones.
+  const medianTariff = (zones) => d3.median(zones, (z) => +z.tariff_usd_mwh);
+  const vsMedian = (z, median) => Math.round((+z.tariff_usd_mwh / median - 1) * 100);
+  const vsMedianText = (v) => (v === 0 ? 'equal to the median' : `${Math.abs(v)}% ${v > 0 ? 'above' : 'below'} median`);
   const pctText = (v) => (v == null ? 'n/a' : `${v}%`);
 
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa', 'Asia-Pacific'];
 
   const ALTERNATIVES = {
-    solar:   { label: 'Solar PPA',          ci: 48, water: 0.004, hours: 0.25, color: 0 },
-    wind:    { label: 'Wind PPA',           ci: 11, water: 0, hours: 0.35, color: 1 },
+    solar:   { label: 'New solar',          ci: 48, water: 0.004, hours: 0.25, color: 0 },
+    wind:    { label: 'New wind',           ci: 11, water: 0, hours: 0.35, color: 1 },
     firm:    { label: 'Hydro or geothermal', ci: 24, water: null, hours: 0.90, color: 2 },
     storage: { label: 'Solar plus battery', ci: 55, water: 0.005, hours: 0.60, color: 3 }
   };
 
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
+  // Cloudflare and browsers keep data files for hours. Each deploy gives this
+  // script a new ?v=, so asking for data with the same one always gets the
+  // files that were published with the page.
+  const version = new URL(document.currentScript.src).search;
+  const dataUrl = (path) => path + version;
 
   async function loadData() {
     const [sites, zones] = await Promise.all([
-      d3.csv(base + 'sites.csv'),
-      d3.csv(base + 'zones.csv')
+      d3.csv(dataUrl(base + 'sites.csv')),
+      d3.csv(dataUrl(base + 'zones.csv'))
     ]);
     // A zone just added has no figures until the next data run: leave it and its sites out until then.
     const ready = zones.filter((z) => hasValue(z.tariff_usd_mwh) && hasValue(z.carbon_g_kwh) && hasValue(z.grid_water_l_kwh));
@@ -61,7 +72,7 @@
 
   // Run report written by the hourly data job; null when it is missing.
   async function loadStatus() {
-    try { return await d3.json(base + 'status.json'); } catch (e) { return null; }
+    try { return await d3.json(dataUrl(base + 'status.json')); } catch (e) { return null; }
   }
 
   const TRACKED = [
@@ -69,25 +80,28 @@
     ['tariff_usd_mwh', 'Business tariff'],
     ['carbon_g_kwh', 'Carbon intensity'],
     ['renewable_pct', 'Renewable share'],
-    ['grid_water_l_kwh', 'Water per kWh']
+    ['grid_water_l_kwh', 'Water per kWh'],
+    ['solar_ppa_usd_mwh', 'New solar'],
+    ['wind_ppa_usd_mwh', 'New wind'],
+    ['firm_clean_usd_mwh', 'Hydro or geothermal']
   ];
-  const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', stale: 'Stale (not refreshed for 48 hours)', sample: 'Sample' };
+  const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', stale: 'Stale (not refreshed for 48 hours)' };
 
   // First word of each automatic feed's source text; anything else is a hand-kept published price.
-  const FEEDS = ['EIA', 'EIA-930', 'ICE', 'Energy-Charts', 'ENTSO-E', 'Ember', 'Eurostat', 'IESO', 'Hydro-Quebec', 'Electricity'];
+  const FEEDS = ['EIA', 'EIA-930', 'ICE', 'Energy-Charts', 'ENTSO-E', 'Ember', 'Eurostat', 'IESO', 'Hydro-Quebec', 'JEPX', 'EMI', 'AEMO', 'ERCOT', 'Elexon', 'ONS', 'IRENA', 'Berkeley', 'Electricity'];
 
-  // How many zone values come from a refreshed source rather than the sample.
+  // How many zone values are current rather than stale.
   function freshness(zones) {
     let refreshed = 0, total = 0;
     const sources = new Set();
     zones.forEach((z) => TRACKED.forEach(([f]) => {
       if (!hasValue(z[f])) return;
       total++;
-      const label = z[f + '_label'] || 'sample';
-      if (label !== 'sample' && label !== 'stale') {
+      const label = z[f + '_label'];
+      if (label && label !== 'stale') {
         refreshed++;
         const name = (z[f + '_source'] || '').split(' ')[0];
-        if (name && name !== 'Wholesale') sources.add(FEEDS.includes(name) ? name.replace('Electricity', 'Electricity Maps') : 'published prices');
+        if (name && name !== 'Wholesale') sources.add(FEEDS.includes(name) ? name.replace(/^Electricity$/, 'Electricity Maps').replace(/^Berkeley$/, 'Berkeley Lab') : 'published prices');
       }
     }));
     return { refreshed, total, sources: [...sources].sort() };
@@ -102,8 +116,8 @@
   // "Ember (monthly), Reported, 2026-09-01" for one zone field.
   function provenance(z, field) {
     if (!hasValue(z[field])) return 'No published value';
-    const label = z[field + '_label'] || 'sample';
-    if (label === 'sample') return 'Sample value';
+    const label = z[field + '_label'];
+    if (!label) return 'Source not recorded yet';
     return [z[field + '_source'], LABELS[label] || label, asOf(z[field + '_as_of'])].filter(Boolean).join(', ');
   }
 
@@ -119,6 +133,7 @@
   function computeSites(sites, zones, region) {
     const A = ASSUMPTIONS, W = A.weights;
     const byZone = new Map(zones.map((z) => [z.zone, z]));
+    const median = medianTariff(zones);
     const r1 = (v) => Math.round(v * 10) / 10;
     const out = [];
     for (const s of sites) {
@@ -129,9 +144,8 @@
       const pue = s.reported_pue ? +s.reported_pue : A.pueDefault;
       const wholesale = +z.wholesale_usd_mwh, tariff = +z.tariff_usd_mwh;
       const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh;
-      // Site score from WRI Aqueduct where looked up, else the zone's sample score.
-      const stressFromSite = s.water_stress != null && s.water_stress !== '';
-      const stress = stressFromSite ? +s.water_stress : +z.water_stress;
+      // Score from WRI Aqueduct; 0 until a new site has been looked up.
+      const stress = +(s.water_stress || 0);
       const itMwh = mw * A.utilisation * 8760;
       const mwh = itMwh * pue;
       // WUE is defined per kWh of IT energy; grid water per kWh of all energy used.
@@ -144,8 +158,8 @@
       const ref = z.wholesale_same_period_usd_mwh ? +z.wholesale_same_period_usd_mwh : wholesale;
       const delivery = hasValue(z.wholesale_usd_mwh) ? Math.max(0, tariff - ref) : tariff * A.deliveryShare;
       const opts = [
-        { key: 'solar', label: 'Solar PPA', price: +z.solar_ppa_usd_mwh + delivery },
-        { key: 'wind', label: 'Wind PPA', price: +z.wind_ppa_usd_mwh + delivery },
+        { key: 'solar', label: 'New solar', price: +z.solar_ppa_usd_mwh + delivery },
+        { key: 'wind', label: 'New wind', price: +z.wind_ppa_usd_mwh + delivery },
         { key: 'storage', label: 'Solar plus battery', price: +z.solar_ppa_usd_mwh + A.storageAdder + delivery }
       ];
       if (z.firm_clean) opts.push({ key: 'firm', label: z.firm_clean, price: +z.firm_clean_usd_mwh + delivery });
@@ -167,13 +181,13 @@
         energy_gwh: r1(mwh / 1000),
         cost_musd: r1(mwh * tariff / 1e6),
         premium_pct: notComparable(z) ? null : Math.round((tariff - ref) / ref * 100),
-        premium_note: premiumNote(z),
+        premium_note: premiumNote(z), tariff_vs_median_pct: vsMedian(z, median),
         water_km3: Math.round(onsite + gridWater),
         water_onsite_km3: r1(onsite), water_grid_km3: r1(gridWater),
         wue_l_kwh: wue, wue_basis: wueKnown ? s.wue_basis : 'default', wue_source: s.wue_source || '',
         grid_water_l_kwh: wi, grid_water_source: provenance(z, 'grid_water_l_kwh'),
         co2_kt: r1(mwh * ci / 1e6),
-        water_stress: stress, water_stress_source: stressFromSite ? 'WRI Aqueduct 4.0' : 'Sample',
+        water_stress: stress, water_stress_source: s.water_stress ? 'WRI Aqueduct 4.0' : 'Not looked up yet',
         best_alt: best.label, best_key: best.key,
         alt_price: Math.round(best.price),
         saving_musd: r1(mwh * (tariff - best.price) / 1e6),
@@ -204,11 +218,11 @@
   }
 
   function zonePremium(rows, zones) {
-    const used = new Set(rows.map((d) => d.zone));
+    const used = new Set(rows.map((d) => d.zone)), median = medianTariff(zones);
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const same = Boolean(z.wholesale_same_period_usd_mwh);
       const w = same ? +z.wholesale_same_period_usd_mwh : hasValue(z.wholesale_usd_mwh) ? +z.wholesale_usd_mwh : null, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: notComparable(z) ? null : Math.round((t - w) / w * 100), premium_note: premiumNote(z), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: notComparable(z) ? null : Math.round((t - w) / w * 100), premium_note: premiumNote(z), vs_median_pct: vsMedian(z, median), median: Math.round(median), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
     }).sort((a, b) => (b.premium_pct ?? -Infinity) - (a.premium_pct ?? -Infinity));
   }
 
@@ -216,5 +230,5 @@
   const fmt = d3.format(',');
   const fmt1 = d3.format(',.1f');
 
-  window.EE = { PREMIUM_NOT_COMPARABLE, pctText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  window.EE = { dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();

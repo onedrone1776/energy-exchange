@@ -2,7 +2,7 @@
 
 A prototype website and portal that shows how data centers use electricity and water, what they pay compared with wholesale power, and which cleaner, cheaper supply could serve each site. Coverage: North America, EMEA, South America, Africa and Asia-Pacific.
 
-> **Prototype data.** The 95 sites, their capacities and the grid zone prices in `data/` are approximate sample values put together for this prototype. Every site figure (energy, cost, water, CO₂, savings) is an estimate. Do not quote them as measurements.
+> **Prototype.** Grid values come from named public sources. Most operators publish no capacity per site, so many of the 95 sites' capacities are estimates. Every site figure (energy, cost, water, CO₂, savings) is an estimate. Do not quote them as measurements.
 
 ## Pages
 
@@ -51,9 +51,10 @@ The key ends up in the published page, as with any browser map key, which is why
 | File | Contents |
 | --- | --- |
 | `data/sites.csv` | 95 major sites: operator, city, grid zone, coordinates, IT capacity (MW), reported fleet PUE and cooling water (`wue_*`) where published |
-| `data/zones.csv` | Refreshed by the hourly data job (see Live data). 62 grid zones: wholesale price, business tariff (US$/MWh), carbon intensity (gCO₂/kWh), renewable share, grid water intensity (L/kWh), water stress (0 to 5), new solar, wind and hydro or geothermal costs |
+| `data/zones.csv` | Refreshed by the hourly data job (see Live data). 62 grid zones: wholesale price, business tariff (US$/MWh), carbon intensity (gCO₂/kWh), renewable share, grid water intensity (L/kWh), new solar, wind and hydro or geothermal costs |
 | `data/status.json` | Report of the last data run: which providers worked and how many values they refreshed |
-| `data/baseline/zones_sample.csv` | The zone list and the fixed sample values the data job starts from; blank where there is no sample |
+| `data/baseline/zone_list.csv` | The grid zones the portal covers, and which have hydro or geothermal supply |
+| `data/baseline/clean_power_costs.csv` | Levelized cost of new solar, wind, hydro and geothermal power per zone (IRENA and Berkeley Lab), updated by hand once a year |
 | `data/baseline/published_prices.csv` | Hand-kept prices for countries without a free price feed, in the currency published, each with its source, period and limits. Edit a line to update a price |
 | `data/registry/datacenters.csv` | World registry, rebuilt weekly by `registry.yml` (`python -m pipeline.registry`): one row per facility or project with status, location, operator and capacity where the source gives them, source URL and licence |
 | `data/registry/curated.csv` | Hand-added projects that the open datasets miss, mostly cancelled, proposed or in South America; every row needs a public `source_url` |
@@ -69,7 +70,7 @@ All logic is in `assets/js/metrics.js`.
 - **Cost** = energy × the zone's business tariff. **Power premium** = (tariff − wholesale) ÷ wholesale.
 - **Water** (m³/yr) = IT energy × the operator's published WUE (else 0.36 L/kWh, LBNL's US average) + total energy × the zone's grid water intensity (12-month average of generation mix × Macknick 2012, `pipeline/water.py`).
 - **CO₂** = energy × the zone's average carbon intensity.
-- **Alternatives**: solar PPA, wind PPA, hydro or geothermal where available, and solar plus battery. Each pays the zone's network charge (tariff − wholesale) on top of its energy price.
+- **Alternatives**: new solar, new wind, hydro or geothermal where available, and solar plus battery. Each pays the zone's network charge (tariff − wholesale) on top of its energy price.
 - **Score** = 60% cost saving + 20% carbon reduction + 15% water reduction (scaled by water stress) + 5% share of hours supplied.
 
 ## Sources for the live version
@@ -86,12 +87,12 @@ All logic is in `assets/js/metrics.js`.
 
 `.github/workflows/ingest.yml` runs every hour. It runs `python -m pipeline.run`, which:
 
-1. Starts from `data/baseline/zones_sample.csv` and the last published `data/zones.csv`.
+1. Starts from `data/baseline/zone_list.csv` and the last published `data/zones.csv`.
 2. Asks each provider whose key is set for fresh values. A provider without a key is skipped, and a failing provider never stops the run.
-3. Writes `data/zones.csv` with a `_source`, `_as_of` and `_label` column for each refreshed field (wholesale price, tariff, carbon intensity, renewable share, grid water), and `data/status.json` with the run report.
+3. Writes `data/zones.csv` with a `_source`, `_as_of` and `_label` column for each refreshed field (wholesale price, tariff, carbon intensity, renewable share, grid water, new clean power costs), and `data/status.json` with the run report.
 4. Commits the files when the zone table changed, then redeploys the site.
 
-A value that could not be refreshed keeps its last good value. The portal and the data page show which values are live, reported, estimated or sample, and when.
+A value that could not be refreshed keeps its last good value. The portal and the data page show which values are live, reported or estimated, and when.
 
 | Provider | Zones | Fields | Key (repository secret) | Cost |
 | --- | --- | --- | --- | --- |
@@ -99,7 +100,10 @@ A value that could not be refreshed keeps its last good value. The portal and th
 | [EIA-930](https://www.eia.gov/opendata/register.php) | US balancing authorities | Renewable share (live), carbon intensity (estimated from the mix) | `EIA_API_KEY` | Free |
 | [Energy-Charts](https://api.energy-charts.info) (Fraunhofer ISE) | Ireland, GB, Netherlands, Germany, France, Sweden, Norway, Spain, Italy | Day-ahead price in US$ (ECB rate) where its licence allows public use, renewable share, carbon (estimated) | None needed | Free, CC BY 4.0: credit energy-charts.info |
 | [Ember European prices](https://ember-energy.org/data/european-wholesale-electricity-price-data/) | Austria, Denmark, Finland, Greece, Poland, Portugal | Wholesale price (monthly average) | None needed | Free, CC BY 4.0 |
-| Published prices (`data/baseline/published_prices.csv`) | Asia-Pacific, Iceland, Russia, Turkey, Ethiopia, Morocco, Peru | Wholesale price, tariff | None needed | Free, updated by hand |
+| Published prices (`data/baseline/published_prices.csv`) | Asia-Pacific, Africa, Middle East, Latin America, Canada, GB, Iceland, Russia, Turkey | Wholesale price, tariff | None needed | Free, updated by hand, checked monthly |
+| Clean power costs (`data/baseline/clean_power_costs.csv`) | All | New solar, wind, hydro and geothermal cost | None needed | Free: IRENA and Berkeley Lab |
+| JEPX, EMI and AEMO (`pipeline/providers/market_months.py`) | Japan, New Zealand, Australia | Wholesale price (monthly, 12 months in Australia) | None needed | Free with credit; EMI is CC BY 4.0 |
+| Price history (`pipeline/providers/history_prices.py`) | Texas, Ontario, GB, Brazil; US zones for the tariff's months | Wholesale price | None needed | From `data/history/prices.csv` |
 | [ENTSO-E](https://transparency.entsoe.eu) | EU and Nordic bidding zones | Day-ahead price in US$ (ECB rate), renewable share, carbon (estimated) | `ENTSOE_API_KEY` | Free, optional: overrides Energy-Charts when set (request API access by email after registering) |
 | [Electricity Maps](https://www.electricitymaps.com/data-portal) | Any zone in `pipeline/config.py` | Live carbon intensity, overrides the free values | `ELECTRICITYMAPS_API_KEY` | Paid, optional upgrade |
 
@@ -113,13 +117,10 @@ EIA_API_KEY=... python -m pipeline.run
 pip install pytest && python -m pytest tests
 ```
 
-Alternative energy prices stay sample values in this phase.
-
 ## Next steps
 
-1. Replace the sample site list with a maintained site database.
-2. Add free tariff sources (Eurostat, EIA retail prices) and water stress from WRI Aqueduct.
-3. Phase 2: move the data into a database with an API when hourly history, email alerts or user accounts are needed.
+1. Replace the curated site list with a maintained site database.
+2. Phase 2: move the data into a database with an API when hourly history, email alerts or user accounts are needed.
 
 ## Trends licences
 

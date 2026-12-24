@@ -2,7 +2,7 @@ name: Refresh grid data
 
 # Runs the free-source data jobs every hour, commits the refreshed zone table,
 # then redeploys the site. Providers whose API key secret is missing are skipped,
-# so the site keeps working on sample or last-good values.
+# so the site keeps working on last-good values.
 on:
   schedule:
     - cron: "17 * * * *"

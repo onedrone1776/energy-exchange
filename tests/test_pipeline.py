@@ -99,8 +99,8 @@ def test_merge_applies_updates_and_keeps_last_good():
     assert applied == 1
     va = rows[0]
     assert va["carbon_g_kwh"] == "310" and va["carbon_g_kwh_label"] == "estimated"
-    assert va["renewable_pct_label"] == "sample"
-    # next run with no updates keeps the refreshed value, not the sample
+    assert va["renewable_pct"] == va["renewable_pct_label"] == ""  # nothing fetched: blank, never invented
+    # next run with no updates keeps the refreshed value
     again, _ = build.merge(base, build.read_rows(build.to_csv(rows, list(base[0]))), [])
     assert again[0]["carbon_g_kwh"] == "310" and again[0]["carbon_g_kwh_source"] == "EIA"
 
@@ -162,9 +162,9 @@ def test_tariff_follows_live_wholesale_price():
     rows, _ = build.merge(base, [], [Update("DE", "wholesale_usd_mwh", 263.4, "Energy-Charts day-ahead DE-LU (30 days)", "2026-12-11", "live")],
                           now=pd.Timestamp("2026-12-11T12:00Z").to_pydatetime())
     de, va = rows
-    assert de["tariff_usd_mwh"] == "348.4" and de["tariff_usd_mwh_label"] == "estimated"
+    assert de["tariff_usd_mwh"] == "376.3" and de["tariff_usd_mwh_label"] == "estimated"
     assert float(de["tariff_usd_mwh"]) > float(de["wholesale_usd_mwh"])
-    assert va["tariff_usd_mwh"] == "85" and va["tariff_usd_mwh_label"] == "sample"
+    assert va["tariff_usd_mwh"] == va["tariff_usd_mwh_label"] == ""
 
 
 def test_old_live_values_become_stale():
@@ -401,7 +401,7 @@ def test_merge_survives_a_zone_table_without_a_newer_column():
     base = [{"zone": "DE", "wholesale_usd_mwh": "90", "tariff_usd_mwh": "160"}]
     prev = [{"zone": "DE", "wholesale_same_period_usd_mwh_label": "reported"}]
     rows, _ = build.merge(base, prev, [])
-    assert rows[0]["wholesale_same_period_usd_mwh_label"] == "sample"
+    assert rows[0]["wholesale_same_period_usd_mwh_label"] == ""
 
 
 def test_published_zone_table_has_each_zone_once():

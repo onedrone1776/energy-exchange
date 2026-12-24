@@ -2,13 +2,13 @@
 (async function () {
   const body = document.getElementById('published-rows');
   let rows;
-  try { rows = await d3.csv('data/baseline/published_prices.csv'); } catch (e) { return; }
-  const zones = new Map((await d3.csv('data/baseline/zones_sample.csv').catch(() => [])).map((z) => [z.zone, z.zone_name]));
+  try { rows = await d3.csv(EE.dataUrl('data/baseline/published_prices.csv')); } catch (e) { return; }
+  const zones = new Map((await d3.csv(EE.dataUrl('data/baseline/zone_list.csv')).catch(() => [])).map((z) => [z.zone, z.zone_name]));
   rows.forEach((r) => {
     const tr = document.createElement('tr'), link = document.createElement('a');
     link.href = r.source_url;
     link.textContent = r.source;
-    const kind = r.field === 'tariff_usd_mwh' ? 'tariff' : 'wholesale';
+    const kind = { tariff_usd_mwh: 'tariff', wholesale_usd_mwh: 'wholesale', wholesale_same_period_usd_mwh: "wholesale in the tariff's period" }[r.field];
     [zones.get(r.zone) || r.zone, `${d3.format(',')(+r.value_per_mwh)} ${r.currency}/MWh, ${kind}`, link, r.as_of, r.note].forEach((v) => {
       const td = document.createElement('td');
       td.className = 't-left';
@@ -32,7 +32,7 @@
   const f = EE.freshness(data.zones);
   const run = status && status.run_at ? new Date(status.run_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : null;
   summary.textContent = (run ? `Last data run ${run}. ` : 'The data job has not run yet. ') +
-    `${f.refreshed} of ${f.total} grid values come from public sources; the rest are sample values.`;
+    `${f.refreshed} of ${f.total} grid values come from public sources${f.refreshed < f.total ? '; the rest have not refreshed lately' : ''}.`;
 
   const box = document.getElementById('providers');
   const words = { ok: 'Working', partial: 'Partly working', failed: 'Failed', skipped: 'Not set up' };
@@ -50,7 +50,7 @@
     box.append(card);
   });
 
-  const units = { wholesale_usd_mwh: (v) => `$${v}/MWh`, tariff_usd_mwh: (v) => `$${v}/MWh`, carbon_g_kwh: (v) => `${v} g/kWh`, renewable_pct: (v) => `${v}%`, grid_water_l_kwh: (v) => `${v} L/kWh` };
+  const units = { wholesale_usd_mwh: (v) => `$${v}/MWh`, tariff_usd_mwh: (v) => `$${v}/MWh`, carbon_g_kwh: (v) => `${v} g/kWh`, renewable_pct: (v) => `${v}%`, grid_water_l_kwh: (v) => `${v} L/kWh`, solar_ppa_usd_mwh: (v) => `$${v}/MWh`, wind_ppa_usd_mwh: (v) => `$${v}/MWh`, firm_clean_usd_mwh: (v) => `$${v}/MWh` };
   const cell = (text, sub) => {
     const td = document.createElement('td');
     td.className = 't-left';

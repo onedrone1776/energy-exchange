@@ -16,11 +16,11 @@ from pathlib import Path
 
 from . import build, water
 from .history import mix_zones, read_table
-from .providers import canada, eia, eia_retail, eia_wholesale, electricitymaps, ember, ember_prices, energy_charts, entsoe_eu, eurostat, fx, published
+from .providers import canada, clean_costs, eia, eia_retail, eia_wholesale, electricitymaps, ember, ember_prices, energy_charts, entsoe_eu, eurostat, fx, history_prices, market_months, published
 from .redact import redact
 
 ROOT = Path(__file__).resolve().parent.parent
-BASELINE = ROOT / "data" / "baseline" / "zones_sample.csv"
+BASELINE = ROOT / "data" / "baseline" / "zone_list.csv"
 ZONES = ROOT / "data" / "zones.csv"
 STATUS = ROOT / "data" / "status.json"
 
@@ -74,7 +74,7 @@ def main():
         print(f"{name}: finished in {time.monotonic() - began:.0f} s", flush=True)
         status["providers"].append({
             "name": name,
-            "status": "ok" if got and not errors else ("partial" if got else "failed"),
+            "status": "ok" if not errors else ("partial" if got else "failed"),
             "values": len(got),
             "errors": errors[:20],
         })
@@ -103,6 +103,9 @@ def main():
         return published.run(ecb_rates)
 
     record("Published prices", None, run_published)
+    record("Clean power costs", None, lambda _: clean_costs.run())
+    stored = {r.get("zone"): r for r in build.read_rows(ZONES.read_text())} if ZONES.exists() else {}
+    record("JEPX, EMI and AEMO", None, lambda _: market_months.run(stored, ecb_rates, now))
 
     def run_energy_charts(_):
         try:
@@ -132,6 +135,12 @@ def main():
     retail_start = (now - timedelta(days=550)).strftime("%Y-%m")
     record("EIA retail prices", "EIA_API_KEY", lambda k: eia_retail.run(k, retail_start))
 
+    # Wholesale prices from the history the trends page shows, over the last 30
+    # days and over the months each reported tariff covers.
+    record("Price history", None, lambda _: history_prices.run(
+        read_table(history / "prices.csv"),
+        {u.zone: u.as_of for u in updates if u.field == "tariff_usd_mwh"}, now))
+
     def run_eurostat(_):
         try:
             rate = eur_rate()
@@ -159,7 +168,6 @@ def main():
     # publishes every price zone, so countries with several zones get a
     # national average. Energy-Charts, limited to about 2 calls a minute, then
     # fills only the zones ENTSO-E did not. Both stop at the time budget.
-    stored = {r.get("zone"): r for r in build.read_rows(ZONES.read_text())} if ZONES.exists() else {}
     deadline = started + SAME_PERIOD_BUDGET
     entsoe_zones = set()
 

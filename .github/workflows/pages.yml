@@ -34,10 +34,11 @@ jobs:
           if [ -n "$ARCGIS_API_KEY" ]; then
             printf 'window.EE_CONFIG = { arcgisApiKey: %s };\n' "$(jq -Rn --arg k "$ARCGIS_API_KEY" '$k')" > assets/js/config.js
           fi
-      - name: Give scripts and styles a new address on every deploy
+      - name: Give scripts, styles and data a new address on every deploy
         # Cloudflare and browsers keep these files for hours, so without this a
-        # new map key or script would not reach visitors straight away.
-        run: sed -i -E "s#(src|href)=\"(assets/[^\"?]+\.(js|css))\"#\1=\"\2?v=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}\"#g" *.html
+        # new map key, script or price would not reach visitors straight away. The
+        # scripts pass their own ?v= on to the data files they load (EE.dataUrl).
+        run: sed -i -E "s#(src|href)=\"((assets|data)/[^\"?]+\.(js|css|csv|json))\"#\1=\"\2?v=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}\"#g" *.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
