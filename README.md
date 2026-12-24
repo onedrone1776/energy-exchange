@@ -9,7 +9,7 @@ A prototype website and portal that shows how data centers use electricity and w
 | Page | What it shows |
 | --- | --- |
 | `index.html` | Home: what the project measures and headline totals |
-| `portal.html` | Portal: region filter, search, totals, site map, power premium by grid zone, top savings, sortable site table, CSV download |
+| `portal.html` | Portal: region filter, search, totals, site map with region on/off switches, power premium by grid zone, top savings, sortable site table, CSV download |
 | `trends.html` | Trends and price alerts: daily price, carbon and water history per grid zone, comparison of two zones, current and past price spikes, a personal price alert (kept in the browser) and an RSS alert feed |
 | `methodology.html` | How every estimate and the alternative score are calculated |
 | `data.html` | Data downloads, field guide and the sources for the live version |

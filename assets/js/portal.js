@@ -1,8 +1,10 @@
 (async function () {
   const { fmt, fmt1, color } = EE;
-  const state = { region: '', search: '', sort: { col: 'cost_musd', dir: 'descending' } };
+  const state = { region: '', off: new Set(), search: '', sort: { col: 'cost_musd', dir: 'descending' } };
   const params = new URLSearchParams(location.search);
   if (EE.REGIONS.includes(params.get('region'))) state.region = params.get('region');
+  // Regions switched off on the map, kept in the address so a reload or a shared link shows the same map.
+  (params.get('off') || '').split(',').filter((r) => EE.REGIONS.includes(r) && r !== state.region).forEach((r) => state.off.add(r));
 
   let data, world;
   try {
@@ -13,9 +15,19 @@
     return;
   }
 
-  // Legends
-  const regionLegend = document.getElementById('map-legend');
-  EE.REGIONS.forEach((r, i) => regionLegend.insertAdjacentHTML('beforeend', `<span><i class="sw" style="background:var(--c${i})"></i>${r}</span>`));
+  // Legends. The map's legend doubles as its region switches; they change the map only.
+  const regionSwitches = document.getElementById('map-regions');
+  const allSwitch = document.getElementById('map-regions-all');
+  EE.REGIONS.forEach((r, i) => {
+    regionSwitches.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-region="${r}"><i class="sw" style="background:var(--c${i})"></i>${r} <span class="n"></span></button>`);
+    regionSwitches.lastElementChild.addEventListener('click', () => { if (!state.off.delete(r)) state.off.add(r); regionsChanged(); });
+  });
+  regionSwitches.append(allSwitch);
+  allSwitch.addEventListener('click', () => {
+    if (state.off.size) state.off.clear(); else EE.REGIONS.forEach((r) => state.off.add(r));
+    regionsChanged();
+  });
+  const onMap = (r) => !state.off.has(r) && state.off.size < EE.REGIONS.length;
   const altLegend = document.getElementById('alt-legend');
   Object.values(EE.ALTERNATIVES).forEach((a) => altLegend.insertAdjacentHTML('beforeend', `<span><i class="sw" style="background:var(--c${a.color})"></i>${a.label}</span>`));
 
@@ -24,11 +36,17 @@
   regionSel.value = state.region;
   regionSel.addEventListener('change', () => {
     state.region = regionSel.value;
-    const u = new URL(location.href);
-    if (state.region) u.searchParams.set('region', state.region); else u.searchParams.delete('region');
-    history.replaceState(null, '', u);
+    state.off.delete(state.region); // picking a region always shows it
+    saveRegions();
     render();
   });
+  function saveRegions() {
+    const u = new URL(location.href);
+    if (state.region) u.searchParams.set('region', state.region); else u.searchParams.delete('region');
+    if (state.off.size) u.searchParams.set('off', [...state.off].join(',')); else u.searchParams.delete('off');
+    history.replaceState(null, '', u);
+  }
+  function regionsChanged() { saveRegions(); drawMap(document.getElementById('map'), current); }
   search.addEventListener('input', () => { state.search = search.value.trim().toLowerCase(); render(); });
 
   document.querySelectorAll('#sites th').forEach((th) => {
@@ -104,12 +122,27 @@
     EEArcMap.load().then(() => { arcReady = true; render(); }).catch((e) => console.warn('ArcGIS map off:', e.message));
   }
 
-  function drawMap(el, rows) {
+  function drawSwitches(rows) {
+    regionSwitches.querySelectorAll('[data-region]').forEach((b) => {
+      const r = b.dataset.region;
+      b.setAttribute('aria-pressed', !state.off.has(r));
+      b.disabled = !!state.region && r !== state.region; // the page's region filter already leaves it out
+      b.querySelector('.n').textContent = rows.filter((d) => d.region === r).length;
+    });
+    allSwitch.hidden = !!state.region;
+    allSwitch.textContent = state.off.size ? 'Show all' : 'Hide all';
+  }
+
+  // matching: the sites that pass the page's filters. The map draws those whose region is switched on.
+  function drawMap(el, matching) {
+    drawSwitches(matching);
+    const rows = matching.filter((d) => onMap(d.region));
+    const dotShown = (d) => onMap(d.region) && (!state.region || d.region === state.region);
     dotsLabel.hidden = arcReady || !registry; // the dots are drawn on the built-in map only
-    if (registry) document.getElementById('registry-count').textContent = fmt(registry.filter((d) => !state.region || d.region === state.region).length);
+    if (registry) document.getElementById('registry-count').textContent = fmt(registry.filter(dotShown).length);
     if (arcReady) {
-      EEArcMap.draw(el, rows, { region: state.region, colorOf: regionColor, linesOf: siteLines, makeTip })
-        .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, rows); });
+      EEArcMap.draw(el, rows, { region: state.region, focus: matching, colorOf: regionColor, linesOf: siteLines, makeTip })
+        .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, matching); });
       return;
     }
     el.replaceChildren();
@@ -118,8 +151,8 @@
     const hosts = world.countries.filter((f) => rows.some((d) => d3.geoContains(f, [+d.lon, +d.lat])));
     // Whole world by default; with a region filter, zoom to that region's sites plus a margin.
     let focus = { type: 'FeatureCollection', features: world.countries };
-    if (state.region && rows.length) {
-      const lon = d3.extent(rows, (d) => +d.lon), lat = d3.extent(rows, (d) => +d.lat);
+    if (state.region && matching.length) {
+      const lon = d3.extent(matching, (d) => +d.lon), lat = d3.extent(matching, (d) => +d.lat);
       const pad = Math.max(6, (lon[1] - lon[0]) * 0.12);
       focus = { type: 'MultiPoint', coordinates: [
         [Math.max(-180, lon[0] - pad), Math.min(85, lat[1] + pad)],
@@ -140,7 +173,7 @@
       .style('fill', (f) => hostSet.has(f) ? 'var(--land-host)' : 'var(--land)');
     g.append('path').datum(world.borders).attr('d', path).style('fill', 'none').style('stroke', 'var(--border)').style('stroke-width', 0.5);
     if (registry && dotsOn.checked) {
-      const dots = registry.filter((d) => !state.region || d.region === state.region)
+      const dots = registry.filter(dotShown)
         .map((d) => proj([d.lon, d.lat])).filter(([x, y]) => x >= 0 && x <= width && y >= 0 && y <= height);
       // one path of zero-length round-capped strokes: thousands of dots, one element
       g.append('path').attr('id', 'registry-layer').attr('d', dots.map(([x, y]) => `M${x.toFixed(1)},${y.toFixed(1)}h0`).join(''))
