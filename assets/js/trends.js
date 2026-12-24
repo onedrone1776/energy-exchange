@@ -14,8 +14,8 @@
   try {
     const names = ['prices', 'carbon', 'water', 'carbon_monthly', 'water_monthly'];
     const [z, s, a, ...t] = await Promise.all([
-      d3.csv('data/zones.csv'), d3.json('data/history/series.json'), d3.json('data/history/alerts.json'),
-      ...names.map((n) => d3.csv(`data/history/${n}.csv`))
+      d3.csv(EE.dataUrl('data/zones.csv')), d3.json(EE.dataUrl('data/history/series.json')), d3.json(EE.dataUrl('data/history/alerts.json')),
+      ...names.map((n) => d3.csv(EE.dataUrl(`data/history/${n}.csv`)))
     ]);
     info = s; alertDoc = a;
     const seen = new Set();

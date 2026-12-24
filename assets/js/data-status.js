@@ -2,8 +2,8 @@
 (async function () {
   const body = document.getElementById('published-rows');
   let rows;
-  try { rows = await d3.csv('data/baseline/published_prices.csv'); } catch (e) { return; }
-  const zones = new Map((await d3.csv('data/baseline/zone_list.csv').catch(() => [])).map((z) => [z.zone, z.zone_name]));
+  try { rows = await d3.csv(EE.dataUrl('data/baseline/published_prices.csv')); } catch (e) { return; }
+  const zones = new Map((await d3.csv(EE.dataUrl('data/baseline/zone_list.csv')).catch(() => [])).map((z) => [z.zone, z.zone_name]));
   rows.forEach((r) => {
     const tr = document.createElement('tr'), link = document.createElement('a');
     link.href = r.source_url;

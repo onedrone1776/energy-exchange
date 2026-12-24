@@ -54,11 +54,16 @@
   };
 
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
+  // Cloudflare and browsers keep data files for hours. Each deploy gives this
+  // script a new ?v=, so asking for data with the same one always gets the
+  // files that were published with the page.
+  const version = new URL(document.currentScript.src).search;
+  const dataUrl = (path) => path + version;
 
   async function loadData() {
     const [sites, zones] = await Promise.all([
-      d3.csv(base + 'sites.csv'),
-      d3.csv(base + 'zones.csv')
+      d3.csv(dataUrl(base + 'sites.csv')),
+      d3.csv(dataUrl(base + 'zones.csv'))
     ]);
     // A zone just added has no figures until the next data run: leave it and its sites out until then.
     const ready = zones.filter((z) => hasValue(z.tariff_usd_mwh) && hasValue(z.carbon_g_kwh) && hasValue(z.grid_water_l_kwh));
@@ -67,7 +72,7 @@
 
   // Run report written by the hourly data job; null when it is missing.
   async function loadStatus() {
-    try { return await d3.json(base + 'status.json'); } catch (e) { return null; }
+    try { return await d3.json(dataUrl(base + 'status.json')); } catch (e) { return null; }
   }
 
   const TRACKED = [
@@ -225,5 +230,5 @@
   const fmt = d3.format(',');
   const fmt1 = d3.format(',.1f');
 
-  window.EE = { PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  window.EE = { dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();

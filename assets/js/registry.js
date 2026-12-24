@@ -41,8 +41,8 @@
   async function main() {
     let recs, world, summary = null;
     try {
-      [recs, world] = await Promise.all([d3.csv(base + 'registry/datacenters.csv', row), EE.loadWorld()]);
-      summary = await d3.json(base + 'registry/summary.json').catch(() => null);
+      [recs, world] = await Promise.all([d3.csv(EE.dataUrl(base + 'registry/datacenters.csv'), row), EE.loadWorld()]);
+      summary = await d3.json(EE.dataUrl(base + 'registry/summary.json')).catch(() => null);
     } catch (e) {
       const t = document.getElementById('takeaway');
       t.textContent = 'The registry could not be loaded. It is built by the weekly registry job; if you opened this file directly, serve the folder over HTTP instead.';

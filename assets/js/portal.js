@@ -96,7 +96,7 @@
   dotsOn.addEventListener('change', render);
   async function loadRegistry() {
     try {
-      registry = await d3.csv('data/registry/datacenters.csv', (d) => (d.status === 'operating' && d.lat && d.lon ? { lat: +d.lat, lon: +d.lon, region: d.region } : null));
+      registry = await d3.csv(EE.dataUrl('data/registry/datacenters.csv'), (d) => (d.status === 'operating' && d.lat && d.lon ? { lat: +d.lat, lon: +d.lon, region: d.region } : null));
     } catch (e) { return; } // the portal works without it
     render();
   }
@@ -269,7 +269,7 @@
   // One line linking to the trends page while any price spike is current.
   async function showAlerts() {
     let doc;
-    try { doc = await d3.json('data/history/alerts.json'); } catch (e) { return; }
+    try { doc = await d3.json(EE.dataUrl('data/history/alerts.json')); } catch (e) { return; }
     const active = doc.alerts.filter((a) => a.active);
     if (!active.length) return;
     const el = document.getElementById('alert-line'), a = document.createElement('a');
