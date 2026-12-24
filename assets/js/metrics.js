@@ -16,7 +16,8 @@
   const PREMIUM_NOT_COMPARABLE = {
     NO: 'Not comparable: the tariff is a Norwegian national average, but open price data covers only the southern NO2 zone.',
     'JP-TKY': 'Not comparable: the tariff is a Japanese national average, but the wholesale price is for the Tokyo area.',
-    'JP-KSI': 'Not comparable: the tariff is a Japanese national average, but the wholesale price is for the Kansai area.'
+    'JP-KSI': 'Not comparable: the tariff is a Japanese national average, but the wholesale price is for the Kansai area.',
+    TR: 'Not comparable: the tariff is a half-year average, but the only open wholesale price found is for one later month.'
   };
   const NO_WHOLESALE = 'No premium: this zone has no published wholesale market price that the tariff can be compared with.';
   const TARIFF_FROM_WHOLESALE = 'No premium: no large-customer tariff was found for this zone, so its tariff is itself worked out from the wholesale price.';
