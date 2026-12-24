@@ -17,6 +17,13 @@
   };
   const notComparable = (z) => (PREMIUM_NOT_COMPARABLE[z.zone] &&
     !/national average/.test(z.wholesale_same_period_usd_mwh_source || '')) ? PREMIUM_NOT_COMPARABLE[z.zone] : '';
+  // Zones whose premium is comparable but needs context to read correctly.
+  // Source: Statistics Norway, electricity prices, 3rd quarter 2026
+  // (https://www.ssb.no/en/energi-og-industri/energi/statistikk/elektrisitetspriser).
+  const PREMIUM_CONTEXT = {
+    NO: 'Likely reason for a negative premium: large Norwegian users buy mostly on fixed and long-term contracts. Statistics Norway reports energy-intensive industry paid 46.3 øre/kWh on average in Q3 2026, against 102.0 øre on spot-linked contracts.'
+  };
+  const premiumNote = (z) => notComparable(z) || PREMIUM_CONTEXT[z.zone] || '';
   const pctText = (v) => (v == null ? 'n/a' : `${v}%`);
 
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa'];
@@ -140,7 +147,7 @@
         energy_gwh: r1(mwh / 1000),
         cost_musd: r1(mwh * tariff / 1e6),
         premium_pct: notComparable(z) ? null : Math.round((tariff - ref) / ref * 100),
-        premium_note: notComparable(z),
+        premium_note: premiumNote(z),
         water_km3: Math.round(onsite + gridWater),
         water_onsite_km3: r1(onsite), water_grid_km3: r1(gridWater),
         wue_l_kwh: wue, wue_basis: wueKnown ? s.wue_basis : 'default', wue_source: s.wue_source || '',
@@ -181,7 +188,7 @@
     return zones.filter((z) => used.has(z.zone)).map((z) => {
       const same = Boolean(z.wholesale_same_period_usd_mwh);
       const w = same ? +z.wholesale_same_period_usd_mwh : +z.wholesale_usd_mwh, t = +z.tariff_usd_mwh;
-      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: notComparable(z) ? null : Math.round((t - w) / w * 100), premium_note: notComparable(z), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
+      return { zone: z.zone, zone_name: z.zone_name, region: z.region, wholesale: w, tariff: t, premium_pct: notComparable(z) ? null : Math.round((t - w) / w * 100), premium_note: premiumNote(z), wholesale_note: provenance(z, same ? 'wholesale_same_period_usd_mwh' : 'wholesale_usd_mwh'), tariff_note: provenance(z, 'tariff_usd_mwh') };
     }).sort((a, b) => (b.premium_pct ?? -Infinity) - (a.premium_pct ?? -Infinity));
   }
 
