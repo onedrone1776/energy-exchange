@@ -137,7 +137,7 @@ def half_year_bounds(period):
 NATIONAL_AVERAGE_BZN = {"NO": ["NO1", "NO2", "NO3", "NO4", "NO5"]}
 
 
-def same_period_prices(tariff_periods, usd_per_eur, session=None, sleep=time.sleep):
+def same_period_prices(tariff_periods, usd_per_eur, session=None, sleep=time.sleep, deadline=None, clock=time.monotonic):
     """Average day-ahead price over each zone's tariff period.
 
     tariff_periods: {zone: '2026-S1'}. Returns Updates for
@@ -147,6 +147,10 @@ def same_period_prices(tariff_periods, usd_per_eur, session=None, sleep=time.sle
     if not usd_per_eur:
         return updates, ["ECB rate unavailable, same-period prices skipped"]
     for zone, period in sorted(tariff_periods.items()):
+        if deadline is not None and clock() > deadline:
+            left = [z for z in sorted(tariff_periods) if z >= zone]
+            errors.append(f"time budget reached, {', '.join(left)} left for the next run")
+            break
         bzn = (ENERGY_CHARTS.get(zone) or (None, None))[1]
         bounds = half_year_bounds(period)
         if not bzn or not bounds:

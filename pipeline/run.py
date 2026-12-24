@@ -25,7 +25,34 @@ ZONES = ROOT / "data" / "zones.csv"
 STATUS = ROOT / "data" / "status.json"
 
 
+# Seconds into the run after which the slow same-period steps stop asking for
+# more zones. The job is cancelled at 45 minutes, which loses everything, so the
+# run stops early and saves what it has; the rest follows on the next run.
+SAME_PERIOD_BUDGET = 30 * 60
+
+# The same for ENTSO-E's 30-day prices and generation mix, which come earlier.
+LIVE_BUDGET = 25 * 60
+
+# Name of the stored field a same-period price is kept in.
+SAME_PERIOD = "wholesale_same_period_usd_mwh"
+
+
+def same_period_done(row, period):
+    """True when the zone already has a same-period price for this half-year.
+
+    A finished half-year's average never changes, so it is fetched once and
+    then kept, which saves ENTSO-E's slow six-month queries on every run. A
+    country priced as a national average of several zones only counts once
+    it has that average, not an older single-zone value."""
+    if not row or not row.get(SAME_PERIOD) or row.get(f"{SAME_PERIOD}_as_of") != period:
+        return False
+    if row.get("zone") in entsoe_eu.NATIONAL_AREAS:
+        return entsoe_eu.NATIONAL_LABEL in (row.get(f"{SAME_PERIOD}_source") or "")
+    return True
+
+
 def main():
+    started = time.monotonic()
     now = datetime.now(timezone.utc)
     env = os.environ.get
     status = {"run_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "providers": []}
@@ -73,7 +100,7 @@ def main():
         return got, errors + ([] if rate else ["ECB rate unavailable, prices skipped"])
 
     def run_entsoe(k):
-        return entsoe_eu.run(k, eur_rate())
+        return entsoe_eu.run(k, eur_rate(), deadline=started + LIVE_BUDGET)
 
     # Free and keyless: covers Europe without an ENTSO-E key.
     record("Energy-Charts", None, run_energy_charts)
@@ -105,15 +132,21 @@ def main():
     record("Eurostat", None, run_eurostat)
 
     # The wholesale price over the period each Eurostat tariff covers, so the
-    # premium is not distorted by a recent price spike or slump. ENTSO-E goes
-    # first: it is quick and publishes every price zone, so countries with
-    # several zones get a national average. Energy-Charts, slow at about 2
-    # calls a minute, then fills only the zones ENTSO-E did not, which keeps
-    # the run inside its time limit.
+    # premium is not distorted by a recent price spike or slump. Zones that
+    # already have this half-year's average keep it. ENTSO-E goes first: it
+    # publishes every price zone, so countries with several zones get a
+    # national average. Energy-Charts, limited to about 2 calls a minute, then
+    # fills only the zones ENTSO-E did not. Both stop at the time budget.
+    stored = {r.get("zone"): r for r in build.read_rows(ZONES.read_text())} if ZONES.exists() else {}
+    deadline = started + SAME_PERIOD_BUDGET
     entsoe_zones = set()
 
+    def to_fetch():
+        return {z: p for z, p in tariff_periods.items()
+                if z not in entsoe_zones and not same_period_done(stored.get(z), p)}
+
     def run_entsoe_same_period(k):
-        got, errors = entsoe_eu.same_period_prices(k, tariff_periods, eur_rate())
+        got, errors = entsoe_eu.same_period_prices(k, to_fetch(), eur_rate(), deadline=deadline)
         entsoe_zones.update(u.zone for u in got)
         return got, errors
 
@@ -124,8 +157,7 @@ def main():
             rate = eur_rate()
         except Exception:
             rate = None
-        rest = {z: p for z, p in tariff_periods.items() if z not in entsoe_zones}
-        return energy_charts.same_period_prices(rest, rate)
+        return energy_charts.same_period_prices(to_fetch(), rate, deadline=deadline)
 
     record("Energy-Charts (tariff period)", None, run_same_period)
     record("Electricity Maps", "ELECTRICITYMAPS_API_KEY", electricitymaps.run)
