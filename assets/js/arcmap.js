@@ -55,7 +55,8 @@
     return [c.r, c.g, c.b, alpha];
   }
 
-  // el: the map box; rows: sites to show; opts: { region, colorOf, linesOf, makeTip }
+  // el: the map box; rows: sites to show; opts: { region, focus, colorOf, linesOf, makeTip }
+  // focus: the sites to frame. The view moves only when they change, not when a region is switched on or off.
   async function draw(el, rows, opts) {
     const m = await load();
     if (!state || !el.contains(state.container)) {
@@ -104,8 +105,11 @@
       });
     }));
     await state.view.when();
-    if (opts.region && rows.length) {
-      const lon = d3.extent(rows, (d) => +d.lon), lat = d3.extent(rows, (d) => +d.lat);
+    const focus = opts.focus, focusKey = opts.region + '|' + focus.map((d) => d.site_id).join();
+    if (state.focusKey === focusKey) return;
+    state.focusKey = focusKey;
+    if (opts.region && focus.length) {
+      const lon = d3.extent(focus, (d) => +d.lon), lat = d3.extent(focus, (d) => +d.lat);
       const pad = Math.max(6, (lon[1] - lon[0]) * 0.12);
       const ext = new m.Extent({
         xmin: Math.max(-180, lon[0] - pad), xmax: Math.min(180, lon[1] + pad),
