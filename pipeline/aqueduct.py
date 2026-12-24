@@ -63,7 +63,7 @@ def write_sites(text, found):
             r[idx["water_stress"]] = f"{score:g}"
             r[idx["water_stress_label"]] = label
     buf = io.StringIO()
-    csv.writer(buf, lineterminator="\n").writerows(rows)
+    csv.writer(buf, lineterminator="\r\n").writerows(rows)
     return buf.getvalue()
 
 
