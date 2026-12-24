@@ -17,6 +17,7 @@
   --c1: #e0782f;
   --c2: #1f9e8a;
   --c3: #8d5bd6;
+  --c4: #c2417c;
   --radius: 10px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
@@ -25,7 +26,7 @@
   :root {
     --bg: #141413; --panel: #1e1e1c; --fg: #f1f0ea; --muted: #a9a8a1; --line: #33332f;
     --grid: #2a2a27; --axis: #55554f; --land: #2c2c29; --land-host: #3a3a36; --sea: #171a1d; --border: #1e1e1c; --graticule: #22262a; --accent: #6ea2ff;
-    --c0: #6ea2ff; --c1: #f0a066; --c2: #4cc7b0; --c3: #b693f0;
+    --c0: #6ea2ff; --c1: #f0a066; --c2: #4cc7b0; --c3: #b693f0; --c4: #ef86b4;
   }
 }
 * { box-sizing: border-box; }
@@ -74,6 +75,9 @@ select, input[type="search"] { font: inherit; font-size: 14px; padding: 7px 10px
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
 .legend span { display: inline-flex; gap: 6px; align-items: center; }
 .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.dot { width: 4px; height: 4px; background: var(--muted); }
+.map-option { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.map-option[hidden] { display: none; }
 .sw.ring { border: 2px solid var(--muted); width: 8px; height: 8px; background: transparent; }
 
 .chart { position: relative; min-height: 240px; }

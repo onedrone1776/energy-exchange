@@ -40,6 +40,8 @@
       <li>Norway and Sweden have several price zones but one national tariff. With an ENTSO-E key, the premium for each compares the tariff with the plain average of all its price zones over the same half-year. Without one, Norway's premium is shown as n/a, because the only Norwegian prices that may be published from Energy-Charts are for the southern NO2 zone, which costs much more than the north where most industry sits. Norway's premium can be negative: large Norwegian users buy mostly on fixed and long-term contracts, and <a href="https://www.ssb.no/en/energi-og-industri/energi/statistikk/elektrisitetspriser">Statistics Norway</a> reports that energy-intensive industry paid 46.3 øre/kWh on average in the third quarter of 2026, against 102.0 øre on spot-linked contracts.</li>
       <li>The business tariff is a reported average where one exists: EIA's industrial retail price by state over the latest 12 months (US), and Eurostat's half-yearly non-household price for the largest consumption band, excluding VAT (Europe). In Europe the premium compares the tariff with the average day-ahead price over the same half-year, so a recent price spike or slump does not distort it. US premiums still use the current 30-day hub price.</li>
       <li>Where no tariff is reported but the wholesale price is live, the tariff is that price plus the zone's sample margin (network charges, taxes and supplier margin), labelled Estimated.</li>
+      <li>In countries without a free price feed, mostly in Asia-Pacific and Africa, prices are ones a regulator, utility, market operator or news report has published. The <a href="data.html#published">list of published prices</a> gives the source, period and limits of each. Some are averages over all customers, so they can overstate what a large data center pays, and some are from 2024 or 2025.</li>
+      <li>No premium is shown (n/a) where power is not sold on an open wholesale market (such as China, Taiwan, Malaysia and Russia), where the tariff and the wholesale price cover different areas (Japan) or periods (Turkey), or where no tariff was found (Australia and the Philippines). In the last case the tariff is the wholesale price ÷ (1 − <b data-a="deliveryShare">30%</b>), labelled Estimated: about 30% of the tariff is network charges, taxes and margin in the middle one of the US and European zones that report both prices.</li>
     </ul>
 
     <h2>Water and carbon</h2>
@@ -48,7 +50,7 @@
     <ul>
       <li>On-site water use effectiveness (WUE) is the litres of cooling water used per kWh of IT energy. An operator's published figure is used where there is one. It is usually an average over all of that operator's sites, or over a world region for Microsoft, so a single site can differ a lot. Operators also differ in whether they count water withdrawn or water consumed. The table below lists every figure.</li>
       <li>Other sites use <b data-a="wueOnsite">0.36</b> litres per kWh, the modelled US average for 2023 from <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf">Lawrence Berkeley National Laboratory</a>. No comparable world average was found, so it is also used outside the US. The often-quoted 1.8 to 1.9 is not used: it <a href="https://www.datacenterdynamics.com/en/opinions/three-water-numbers-none-of-them-comparable/">traces back to water used by power plants</a>, not data centers.</li>
-      <li>Grid water intensity is the water consumed to generate the zone's electricity: the average of the latest 12 months on the <a href="trends.html">trends page</a>, worked out from the generation mix as described under Trends below. Quebec's average covers only the days collected so far, because Hydro-Québec keeps two days online. The UAE, Saudi Arabia and Ghana use Ember's latest yearly mix.</li>
+      <li>Grid water intensity is the water consumed to generate the zone's electricity: the average of the latest 12 months on the <a href="trends.html">trends page</a>, worked out from the generation mix as described under Trends below. Quebec's average covers only the days collected so far, because Hydro-Québec keeps two days online. The UAE, Saudi Arabia, Ghana, Ethiopia, Hong Kong and Indonesia use Ember's latest yearly mix.</li>
       <li>The alternatives use the same water factors: solar and wind close to 0. Hydro or geothermal gets no credit for saving water, because reservoir evaporation is not counted.</li>
       <li>CO₂ = energy use × the zone's average carbon intensity.</li>
       <li>Carbon intensity is on a lifecycle basis everywhere, in gCO₂e/kWh. US, Canadian and European zones apply the lifecycle factors Ember uses (IPCC AR5, 2014) to the live generation mix: coal 820, gas 490, oil and other fossil 700, biomass 230, solar 48, geothermal 38, hydro 24, nuclear 12, wind 11. Storage discharge is left out. Other zones use Ember's reported intensity, worked out the same way (<a href="https://files.ember-energy.org/public-downloads/ember_subnational_data_methodology.pdf">Ember methodology</a>). The alternatives use the same factors (solar plus battery 55 to allow for storage losses).</li>
@@ -87,7 +89,7 @@
     </ul>
 
     <h2>Alternative energy score</h2>
-    <p>Each site is compared with up to four alternatives: a solar power purchase agreement (PPA), a wind PPA, hydro or geothermal where the zone has it, and solar plus battery. Each alternative still pays the zone's network charge, taken as the tariff minus the wholesale price.</p>
+    <p>Each site is compared with up to four alternatives: a solar power purchase agreement (PPA), a wind PPA, hydro or geothermal where the zone has it, and solar plus battery. Each alternative still pays the zone's network charge, taken as the tariff minus the wholesale price, or 30% of the tariff where there is no wholesale price.</p>
     <pre>Alternative price = new-build energy cost + (tariff − wholesale price)</pre>
     <div class="table-wrap">
       <table>
@@ -122,6 +124,7 @@
       set('[data-a="utilisation"]', Math.round(A.utilisation * 100) + '%');
       set('[data-a="pueDefault"]', String(A.pueDefault));
       set('[data-a="wueOnsite"]', String(A.wueOnsite));
+      set('[data-a="deliveryShare"]', Math.round(A.deliveryShare * 100) + '%');
       document.querySelectorAll('[data-w]').forEach((td) => { td.textContent = Math.round(A.weights[td.dataset.w] * 100) + '%'; });
     })();
   </script>

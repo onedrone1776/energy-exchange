@@ -441,14 +441,17 @@ def add_up(mixes):
 
 def monthly_ember(session, start, key, zones):
     """({zone: {month: g/kWh}}, {zone: {month: L/kWh}}, errors)"""
-    codes = {EMBER_COUNTRY[z]: z for z in zones}
+    codes = defaultdict(list)  # several zones can share a country
+    for z in zones:
+        codes[EMBER_COUNTRY[z]].append(z)
     params = {"entity_code": ",".join(sorted(codes)), "start_date": start.strftime("%Y-%m")}
     carbon, water, errors = defaultdict(dict), defaultdict(dict), []
     try:
         for row in ember._get(session, key, "carbon-intensity/monthly", params):
             v = ember.carbon_value(row)
             if row.get("entity_code") in codes and v is not None:
-                carbon[codes[row["entity_code"]]][str(row["date"])[:7]] = v
+                for z in codes[row["entity_code"]]:
+                    carbon[z][str(row["date"])[:7]] = v
     except Exception as e:
         errors.append(f"carbon: {type(e).__name__}: {e}"[:300])
     try:
@@ -457,7 +460,8 @@ def monthly_ember(session, start, key, zones):
             if code in codes:
                 w = water_intensity(mix)
                 if w is not None:
-                    water[codes[code]][month] = w
+                    for z in codes[code]:
+                        water[z][month] = w
     except Exception as e:
         errors.append(f"generation: {type(e).__name__}: {e}"[:300])
     return dict(carbon), dict(water), errors

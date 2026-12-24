@@ -38,6 +38,14 @@ EIA_STATE = {
 EUROSTAT_GEO = {
     "IE": "IE", "NL": "NL", "DE": "DE", "FR": "FR",
     "SE": "SE", "NO": "NO", "ES": "ES", "IT": "IT",
+    "AT": "AT", "DK": "DK", "FI": "FI", "GR": "EL", "PL": "PL", "PT": "PT",
+    "TR": "TR",
+}
+
+# European zones whose wholesale price comes from Ember's monthly price file
+# instead of ENTSO-E or Energy-Charts, which take minutes per zone.
+EMBER_PRICE_COUNTRY = {
+    "AT": "AUT", "DK": "DNK", "FI": "FIN", "GR": "GRC", "PL": "POL", "PT": "PRT",
 }
 
 # Energy-Charts (Fraunhofer ISE, free, no key): zone -> (country, bidding zone).
@@ -68,7 +76,9 @@ ENTSOE_AREA = {
 }
 
 # Ember country codes (ISO 3166 alpha-3). Country level only, so zones that
-# are a small part of a large country (Quebec, Ontario) are left out.
+# are a small part of a large country (Quebec, Ontario) are left out. Chinese,
+# Japanese, Indian and Australian zones differ in price only: no free feed gives
+# their carbon by province or state, so they share their country's figures.
 EMBER_COUNTRY = {
     "MX-QRO": "MEX",
     "GB": "GBR",
@@ -91,6 +101,33 @@ EMBER_COUNTRY = {
     "KE": "KEN",
     "EG": "EGY",
     "GH": "GHA",
+    "AU-NSW": "AUS", "AU-VIC": "AUS",
+    "CN-HE": "CHN", "CN-NM": "CHN", "CN-AH": "CHN",
+    "HK": "HKG",
+    "IN-MH": "IND",
+    "ID": "IDN",
+    "JP-TKY": "JPN", "JP-KSI": "JPN",
+    "MY": "MYS",
+    "NZ": "NZL",
+    "PK": "PAK",
+    "PH": "PHL",
+    "SG": "SGP",
+    "KR": "KOR",
+    "TW": "TWN",
+    "TH": "THA",
+    "VN": "VNM",
+    "AT": "AUT",
+    "DK": "DNK",
+    "FI": "FIN",
+    "GR": "GRC",
+    "IS": "ISL",
+    "PL": "POL",
+    "PT": "PRT",
+    "RU": "RUS",
+    "TR": "TUR",
+    "ET": "ETH",
+    "MA": "MAR",
+    "PE": "PER",
 }
 
 # Electricity Maps zone ids (paid upgrade; used only when a key is set)

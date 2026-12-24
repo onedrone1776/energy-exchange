@@ -18,9 +18,14 @@ def parse(xml_text):
     return date, rates
 
 
-def usd_per_eur(session=None):
+def reference_rates(session=None):
+    """(date, {currency: units per euro})"""
     s = session or requests.Session()
     r = s.get(ECB_URL, timeout=30)
     r.raise_for_status()
-    date, rates = parse(r.text)
+    return parse(r.text)
+
+
+def usd_per_eur(session=None):
+    date, rates = reference_rates(session)
     return date, rates["USD"]

@@ -74,15 +74,29 @@
   }
 
   const WUE_WORDS = { reported: "operator's figure", derived: 'worked out from operator totals', default: 'US average' };
+  const CAPACITY_WORDS = { estimate: 'estimated', design: 'planned full size' };
+  const CAPACITY_MARK = { estimate: '*', design: '†' };
   const siteLines = (d) => [
     [`${d.operator}: ${d.site}`, ''],
     [`${d.city} · ${d.zone_name}`, 'm'],
-    [`${fmt(d.it_mw)} MW IT (${d.capacity_basis === 'estimate' ? 'estimated' : d.capacity_basis}) · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
+    [`${fmt(d.it_mw)} MW IT (${CAPACITY_WORDS[d.capacity_basis] || d.capacity_basis}) · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
     [`${fmt1(d.energy_gwh)} GWh/yr · $${fmt1(d.cost_musd)}M/yr`, ''],
     [`Premium ${EE.pctText(d.premium_pct)} · water ${fmt(d.water_km3)}k m³/yr`, ''],
     [`Water: ${fmt1(d.water_onsite_km3)}k cooling (${WUE_WORDS[d.wue_basis] || d.wue_basis}), ${fmt1(d.water_grid_km3)}k power generation`, 'm'],
     [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
   ];
+
+  // Every operating data center in the registry, as small dots under the sites
+  // that have estimates. The file is large, so it loads after the first draw.
+  const dotsOn = document.getElementById('registry-on'), dotsLabel = document.getElementById('registry-label');
+  let registry = null;
+  dotsOn.addEventListener('change', render);
+  async function loadRegistry() {
+    try {
+      registry = await d3.csv('data/registry/datacenters.csv', (d) => (d.status === 'operating' && d.lat && d.lon ? { lat: +d.lat, lon: +d.lon, region: d.region } : null));
+    } catch (e) { return; } // the portal works without it
+    render();
+  }
 
   // Esri basemap when an ArcGIS key is configured, else the built-in Natural Earth map.
   let arcReady = false;
@@ -91,6 +105,8 @@
   }
 
   function drawMap(el, rows) {
+    dotsLabel.hidden = arcReady || !registry; // the dots are drawn on the built-in map only
+    if (registry) document.getElementById('registry-count').textContent = fmt(registry.filter((d) => !state.region || d.region === state.region).length);
     if (arcReady) {
       EEArcMap.draw(el, rows, { region: state.region, colorOf: regionColor, linesOf: siteLines, makeTip })
         .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, rows); });
@@ -123,6 +139,13 @@
     g.append('g').selectAll('path').data(world.countries).join('path').attr('d', path)
       .style('fill', (f) => hostSet.has(f) ? 'var(--land-host)' : 'var(--land)');
     g.append('path').datum(world.borders).attr('d', path).style('fill', 'none').style('stroke', 'var(--border)').style('stroke-width', 0.5);
+    if (registry && dotsOn.checked) {
+      const dots = registry.filter((d) => !state.region || d.region === state.region)
+        .map((d) => proj([d.lon, d.lat])).filter(([x, y]) => x >= 0 && x <= width && y >= 0 && y <= height);
+      // one path of zero-length round-capped strokes: thousands of dots, one element
+      g.append('path').attr('id', 'registry-layer').attr('d', dots.map(([x, y]) => `M${x.toFixed(1)},${y.toFixed(1)}h0`).join(''))
+        .style('fill', 'none').style('stroke', 'var(--muted)').style('stroke-opacity', 0.6).style('stroke-width', 2.5).style('stroke-linecap', 'round');
+    }
     const r = d3.scaleSqrt().domain([0, 600]).range([0, Math.max(10, width / 40)]);
     const tip = makeTip(el);
     g.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
@@ -151,17 +174,20 @@
     return { svg, x, y, rowH, width };
   }
 
+  const PREMIUM_ROWS = 30;
   function drawPremium(el, zrows) {
     if (!zrows.length) { el.replaceChildren(); return; }
-    const { svg, x, y, rowH, width } = barFrame(el, zrows, (d) => d.zone_name, d3.max(zrows, (d) => d.tariff) * 1.05, (t) => '$' + t, 'Wholesale price and business tariff per grid zone, sorted by premium');
+    const { svg, x, y, rowH, width } = barFrame(el, zrows, (d) => d.zone_name, d3.max(zrows, (d) => Math.max(d.tariff, d.wholesale || 0)) * 1.05, (t) => '$' + t, 'Wholesale price and business tariff per grid zone, sorted by premium');
     const g = svg.append('g').selectAll('g').data(zrows).join('g');
-    g.append('line').attr('x1', (d) => x(d.wholesale)).attr('x2', (d) => x(d.tariff)).attr('y1', (d, i) => y(i)).attr('y2', (d, i) => y(i)).style('stroke', 'var(--axis)').style('stroke-width', 2);
-    g.append('circle').attr('cx', (d) => x(d.wholesale)).attr('cy', (d, i) => y(i)).attr('r', 4.5).style('fill', 'var(--panel)').style('stroke', 'var(--muted)').style('stroke-width', 2);
+    // Zones without a wholesale price show the tariff alone.
+    const priced = g.filter((d) => d.wholesale != null), rowY = (d) => y(zrows.indexOf(d));
+    priced.append('line').attr('x1', (d) => x(d.wholesale)).attr('x2', (d) => x(d.tariff)).attr('y1', rowY).attr('y2', rowY).style('stroke', 'var(--axis)').style('stroke-width', 2);
+    priced.append('circle').attr('cx', (d) => x(d.wholesale)).attr('cy', rowY).attr('r', 4.5).style('fill', 'var(--panel)').style('stroke', 'var(--muted)').style('stroke-width', 2);
     g.append('circle').attr('cx', (d) => x(d.tariff)).attr('cy', (d, i) => y(i)).attr('r', 5).style('fill', 'var(--c0)');
-    g.append('text').attr('x', (d) => x(d.tariff) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? 'n/a' : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
+    g.append('text').attr('x', (d) => x(Math.max(d.tariff, d.wholesale || 0)) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? 'n/a' : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
     const tip = makeTip(el);
     g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
-      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], [`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm'], [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${EE.pctText(d.premium_pct)}`, ''], ...(d.premium_note ? [[d.premium_note, 'm']] : [])]))
+      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], ...(d.wholesale == null ? [] : [[`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm']]), [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${EE.pctText(d.premium_pct)}`, ''], ...(d.premium_note ? [[d.premium_note, 'm']] : [])]))
       .on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
   }
 
@@ -191,11 +217,11 @@
     const tbody = document.querySelector('#sites tbody');
     tbody.replaceChildren(...sorted.map((d) => {
       const tr = document.createElement('tr');
-      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw) + (d.capacity_basis === 'estimate' ? '*' : '')], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [d.premium_pct == null ? 'n/a' : String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
+      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw) + (CAPACITY_MARK[d.capacity_basis] || '')], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [d.premium_pct == null ? 'n/a' : String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
         .forEach(([v, left]) => { const td = document.createElement('td'); td.textContent = v; if (left) td.className = 't-left'; tr.appendChild(td); });
       return tr;
     }));
-    document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort. * IT capacity is an estimate: most operators do not publish it per site.`;
+    document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort. * IT capacity is an estimate: most operators do not publish it per site. † Planned full size: the site may be running below it, so its figures are upper estimates.`;
   }
 
   function showFreshness(zones, status) {
@@ -219,7 +245,7 @@
     current = rows;
     const t = EE.totals(rows);
     const z = EE.zonePremium(rows, data.zones);
-    const f = { sites: fmt, it_mw: fmt, energy_twh: fmt1, cost_musd: fmt, premium_pct: fmt, water_mm3: fmt1, saving_musd: fmt };
+    const f = { sites: fmt, it_mw: fmt, energy_twh: fmt1, cost_musd: fmt, premium_pct: (v) => (v == null ? 'n/a' : fmt(v)), water_mm3: fmt1, saving_musd: fmt };
     document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = rows.length ? f[el.dataset.k](t[el.dataset.k]) : '—'; });
 
     const take = document.getElementById('takeaway');
@@ -227,10 +253,11 @@
       take.textContent = 'No sites match this filter.';
     } else {
       take.textContent = `Across ${fmt(t.sites)} sites, estimated energy use is ${fmt1(t.energy_twh)} TWh a year, costing about $${fmt(t.cost_musd)}M. ` +
-        `${z[0].zone_name} has the highest power premium at ${z[0].premium_pct}%, and moving every site to its best alternative could save about $${fmt(t.saving_musd)}M a year.`;
+        (z[0].premium_pct == null ? 'Moving' : `${z[0].zone_name} has the highest power premium at ${z[0].premium_pct}%, and moving`) + ` every site to its best alternative could save about $${fmt(t.saving_musd)}M a year.`;
     }
     drawMap(document.getElementById('map'), rows);
-    drawPremium(document.getElementById('premium'), z);
+    drawPremium(document.getElementById('premium'), z.slice(0, PREMIUM_ROWS));
+    document.getElementById('premium-more').textContent = z.length > PREMIUM_ROWS ? `Showing ${PREMIUM_ROWS} of ${z.length} zones. Pick a region to see the rest.` : '';
     drawSavings(document.getElementById('savings'), rows);
     drawTable(rows);
   }
@@ -249,6 +276,7 @@
   }
 
   render();
+  loadRegistry();
   showAlerts();
   showFreshness(data.zones, await EE.loadStatus());
   let lastW = window.innerWidth;

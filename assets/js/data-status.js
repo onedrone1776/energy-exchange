@@ -1,3 +1,24 @@
+// The hand-kept price list. Separate from the rest so neither waits on the other.
+(async function () {
+  const body = document.getElementById('published-rows');
+  let rows;
+  try { rows = await d3.csv('data/baseline/published_prices.csv'); } catch (e) { return; }
+  const zones = new Map((await d3.csv('data/baseline/zones_sample.csv').catch(() => [])).map((z) => [z.zone, z.zone_name]));
+  rows.forEach((r) => {
+    const tr = document.createElement('tr'), link = document.createElement('a');
+    link.href = r.source_url;
+    link.textContent = r.source;
+    const kind = r.field === 'tariff_usd_mwh' ? 'tariff' : 'wholesale';
+    [zones.get(r.zone) || r.zone, `${d3.format(',')(+r.value_per_mwh)} ${r.currency}/MWh, ${kind}`, link, r.as_of, r.note].forEach((v) => {
+      const td = document.createElement('td');
+      td.className = 't-left';
+      td.append(v);
+      tr.append(td);
+    });
+    body.append(tr);
+  });
+})();
+
 // Data page: latest run of the hourly data job and the source of every grid value.
 (async function () {
   const summary = document.getElementById('run-summary');
@@ -47,7 +68,7 @@
   data.zones.forEach((z) => {
     const tr = document.createElement('tr');
     tr.append(cell(z.zone_name), cell(z.region));
-    EE.TRACKED.forEach(([field]) => tr.append(cell(units[field](z[field]), EE.provenance(z, field))));
+    EE.TRACKED.forEach(([field]) => tr.append(cell(z[field] ? units[field](z[field]) : '—', EE.provenance(z, field))));
     body.append(tr);
   });
 })();
