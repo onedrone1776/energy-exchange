@@ -127,6 +127,8 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8p
 .chip[aria-pressed="false"] .sw { background: transparent !important; border: 1.5px solid var(--muted); width: 8px; height: 8px; }
 .chip:disabled { cursor: default; opacity: .35; }
 .map-regions { align-items: center; margin: 8px 0 12px; }
+.map-zoom { margin: 0 0 10px; }
+.map-zoom label[hidden] { display: none; }
 .map-regions .link { font-size: 13px; padding: 6px 4px; }
 .map-regions .link[hidden] { display: none; }
 .chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }

@@ -136,6 +136,73 @@
     allSwitch.textContent = state.off.size ? 'Show all' : 'Hide all';
   }
 
+  // Map zoom. The view (a d3 zoom transform) outlives redraws, so switching a region
+  // or searching does not move the map; only the page's region filter starts it over.
+  const MAX_ZOOM = 200;
+  const zoomTo = document.getElementById('zoom-to'), zoomToLabel = document.getElementById('zoom-to-label');
+  EE.REGIONS.forEach((r) => zoomTo.add(new Option(r, r)));
+  const allSites = EE.computeSites(data.sites, data.zones, '');
+  const view = { t: d3.zoomIdentity, target: null, width: 0, region: null, jump: null };
+  const zoomMs = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500);
+  zoomTo.addEventListener('change', () => {
+    if (state.off.delete(zoomTo.value)) saveRegions(); // zooming to a region always shows it
+    drawMap(document.getElementById('map'), current);
+    if (view.jump) view.jump(zoomTo.value);
+  });
+
+  // Corners of the box around some sites, plus a margin.
+  function siteBox(sites) {
+    const lon = d3.extent(sites, (d) => +d.lon), lat = d3.extent(sites, (d) => +d.lat);
+    const pad = Math.max(6, (lon[1] - lon[0]) * 0.12);
+    return [
+      [Math.max(-180, lon[0] - pad), Math.min(85, lat[1] + pad)],
+      [Math.min(180, lon[1] + pad), Math.max(-60, lat[0] - pad)]];
+  }
+
+  // Zoom buttons, scroll or pinch, and drag for the built-in map. paint(k) resizes what must keep its size on screen.
+  function addZoom(el, svg, layer, { width, height, proj, tip, paint }) {
+    const zoom = d3.zoom().scaleExtent([1, MAX_ZOOM]).extent([[0, 0], [width, height]]).translateExtent([[0, 0], [width, height]])
+      // One finger scrolls the page until the map is zoomed in; then it moves the map.
+      .filter((e) => (e.touches ? e.touches.length > 1 || view.t.k > 1 : (!e.ctrlKey || e.type === 'wheel') && !e.button))
+      .on('zoom', (e) => {
+        view.t = e.transform;
+        layer.attr('transform', e.transform);
+        svg.style('touch-action', e.transform.k > 1 ? 'none' : 'pan-x pan-y').style('cursor', e.transform.k > 1 ? 'grab' : null);
+        paint(e.transform.k);
+        tip.hide();
+        if (e.sourceEvent) { view.target = null; zoomTo.value = e.transform.k > 1 ? 'custom' : ''; }
+      });
+    const go = (t) => {
+      view.target = t;
+      svg.transition().duration(zoomMs()).call(zoom.transform, t).on('end', () => { view.target = null; });
+    };
+    const by = (f) => {
+      const from = view.target || view.t, k = Math.max(1, Math.min(MAX_ZOOM, from.k * f));
+      const [x, y] = from.invert([width / 2, height / 2]);
+      zoomTo.value = k > 1 ? 'custom' : '';
+      go(zoom.constrain()(d3.zoomIdentity.translate(width / 2 - k * x, height / 2 - k * y).scale(k), [[0, 0], [width, height]], zoom.translateExtent()));
+    };
+    view.jump = (region) => {
+      const sites = region ? allSites.filter((d) => d.region === region) : [];
+      if (!sites.length) { go(d3.zoomIdentity); return; }
+      const [[w, n], [e, s]] = siteBox(sites), pts = [[w, n], [e, n], [w, s], [e, s]].map(proj);
+      const [x0, x1] = d3.extent(pts, (p) => p[0]), [y0, y1] = d3.extent(pts, (p) => p[1]);
+      const k = Math.max(1, Math.min(MAX_ZOOM, 1 / Math.max((x1 - x0) / width, (y1 - y0) / height)));
+      const t = d3.zoomIdentity.translate(width / 2 - k * (x0 + x1) / 2, height / 2 - k * (y0 + y1) / 2).scale(k);
+      go(zoom.constrain()(t, [[0, 0], [width, height]], zoom.translateExtent()));
+    };
+    const ctl = document.createElement('div');
+    ctl.className = 'map-ctl';
+    [['+', 'Zoom in', () => by(2)], ['−', 'Zoom out', () => by(0.5)], ['⟲', 'Reset view', () => { zoomTo.value = ''; go(d3.zoomIdentity); }]].forEach(([text, label, run]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = text; b.title = label; b.setAttribute('aria-label', label);
+      b.addEventListener('click', run);
+      ctl.appendChild(b);
+    });
+    el.appendChild(ctl);
+    svg.call(zoom).call(zoom.transform, view.t);
+  }
+
   // matching: the sites that pass the page's filters. The map draws those whose region is switched on.
   function drawMap(el, matching) {
     drawSwitches(matching);
@@ -143,24 +210,25 @@
     const dotShown = (d) => onMap(d.region) && (!state.region || d.region === state.region);
     dotsLabel.hidden = arcReady || !registry; // the dots are drawn on the built-in map only
     if (registry) document.getElementById('registry-count').textContent = fmt(registry.filter(dotShown).length);
+    zoomToLabel.hidden = !!state.region; // the page's region filter already zooms to its region
     if (arcReady) {
-      EEArcMap.draw(el, rows, { region: state.region, focus: matching, colorOf: regionColor, linesOf: siteLines, makeTip })
+      view.jump = null;
+      const jump = !state.region && EE.REGIONS.includes(zoomTo.value) ? zoomTo.value : '';
+      EEArcMap.draw(el, rows, { region: state.region || jump, focus: jump ? allSites.filter((d) => d.region === jump) : matching, colorOf: regionColor, linesOf: siteLines, makeTip })
         .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, matching); });
       return;
     }
+    d3.select(el).select('svg').interrupt();
     el.replaceChildren();
     const width = el.clientWidth || 800;
+    if (view.region !== state.region) { view.t = d3.zoomIdentity; view.target = null; zoomTo.value = ''; }
+    const t = view.target || view.t, ratio = view.width ? width / view.width : 1;
+    Object.assign(view, { t: d3.zoomIdentity.translate(t.x * ratio, t.y * ratio).scale(t.k), target: null, width, region: state.region });
     // Countries that hold at least one of the sites shown get a darker fill.
     const hosts = world.countries.filter((f) => rows.some((d) => d3.geoContains(f, [+d.lon, +d.lat])));
     // Whole world by default; with a region filter, zoom to that region's sites plus a margin.
     let focus = { type: 'FeatureCollection', features: world.countries };
-    if (state.region && matching.length) {
-      const lon = d3.extent(matching, (d) => +d.lon), lat = d3.extent(matching, (d) => +d.lat);
-      const pad = Math.max(6, (lon[1] - lon[0]) * 0.12);
-      focus = { type: 'MultiPoint', coordinates: [
-        [Math.max(-180, lon[0] - pad), Math.min(85, lat[1] + pad)],
-        [Math.min(180, lon[1] + pad), Math.max(-60, lat[0] - pad)]] };
-    }
+    if (state.region && matching.length) focus = { type: 'MultiPoint', coordinates: siteBox(matching) };
     const height = Math.round(width * (state.region ? 0.56 : 0.5));
     const proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [width - 8, height - 8]], focus);
     const path = d3.geoPath(proj);
@@ -168,28 +236,36 @@
       .attr('role', 'img').attr('aria-label', 'World map of tracked data center sites, sized by IT capacity and coloured by region');
     const clip = 'map-clip';
     svg.append('clipPath').attr('id', clip).append('rect').attr('width', width).attr('height', height);
-    const g = svg.append('g').attr('clip-path', `url(#${clip})`);
-    g.append('rect').attr('width', width).attr('height', height).style('fill', 'var(--sea)');
-    g.append('path').datum(d3.geoGraticule10()).attr('d', path).style('fill', 'none').style('stroke', 'var(--graticule)').style('stroke-width', 0.5);
+    const frame = svg.append('g').attr('clip-path', `url(#${clip})`);
+    frame.append('rect').attr('width', width).attr('height', height).style('fill', 'var(--sea)');
+    const g = frame.append('g'); // everything that zooms
+    const graticule = g.append('path').datum(d3.geoGraticule10()).attr('d', path).style('fill', 'none').style('stroke', 'var(--graticule)').style('stroke-width', 0.5);
     const hostSet = new Set(hosts);
     g.append('g').selectAll('path').data(world.countries).join('path').attr('d', path)
       .style('fill', (f) => hostSet.has(f) ? 'var(--land-host)' : 'var(--land)');
-    g.append('path').datum(world.borders).attr('d', path).style('fill', 'none').style('stroke', 'var(--border)').style('stroke-width', 0.5);
+    const borders = g.append('path').datum(world.borders).attr('d', path).style('fill', 'none').style('stroke', 'var(--border)').style('stroke-width', 0.5);
+    let dotLayer = null;
     if (registry && dotsOn.checked) {
       const dots = registry.filter(dotShown)
         .map((d) => proj([d.lon, d.lat])).filter(([x, y]) => x >= 0 && x <= width && y >= 0 && y <= height);
       // one path of zero-length round-capped strokes: thousands of dots, one element
-      g.append('path').attr('id', 'registry-layer').attr('d', dots.map(([x, y]) => `M${x.toFixed(1)},${y.toFixed(1)}h0`).join(''))
+      dotLayer = g.append('path').attr('id', 'registry-layer').attr('d', dots.map(([x, y]) => `M${x.toFixed(3)},${y.toFixed(3)}h0`).join(''))
         .style('fill', 'none').style('stroke', 'var(--muted)').style('stroke-opacity', 0.6).style('stroke-width', 2.5).style('stroke-linecap', 'round');
     }
     const r = d3.scaleSqrt().domain([0, 600]).range([0, Math.max(10, width / 40)]);
     const tip = makeTip(el);
-    g.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
+    const circles = g.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
       .attr('cx', (d) => proj([d.lon, d.lat])[0]).attr('cy', (d) => proj([d.lon, d.lat])[1])
-      .attr('r', (d) => Math.max(3, r(d.it_mw)))
       .style('fill', (d) => regionColor(d.region)).style('fill-opacity', 0.55)
       .style('stroke', (d) => regionColor(d.region))
       .on('pointerenter', (e, d) => tip.show(e, siteLines(d))).on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
+    // Lines, dots and circles keep their size on screen, so zooming in pulls crowded sites apart.
+    addZoom(el, svg, g, { width, height, proj, tip, paint(k) {
+      graticule.style('stroke-width', 0.5 / k);
+      borders.style('stroke-width', 0.5 / k);
+      if (dotLayer) dotLayer.style('stroke-width', Math.min(6, 2.5 + Math.log2(k) * 0.7) / k);
+      circles.attr('r', (d) => Math.max(3, r(d.it_mw)) / k).style('stroke-width', 1 / k);
+    } });
   }
 
   function barFrame(el, rows, labelOf, maxVal, tickFmt, ariaLabel, right = 56) {
