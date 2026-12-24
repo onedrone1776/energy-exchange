@@ -10,6 +10,7 @@ A prototype website and portal that shows how data centers use electricity and w
 | --- | --- |
 | `index.html` | Home: what the project measures and headline totals |
 | `portal.html` | Portal: region filter, search, totals, site map with region on/off switches and zoom, power premium by grid zone, top savings, sortable site table, CSV download |
+| `calculator.html` | Savings calculator: enter a location, size and power price to estimate yearly cost, energy, water and CO₂, and compare the price of new clean supply. Inputs are kept in the page address, so a result can be shared as a link |
 | `trends.html` | Trends and price alerts: daily price, carbon and water history per grid zone, comparison of two zones, current and past price spikes, a personal price alert (kept in the browser) and an RSS alert feed |
 | `methodology.html` | How every estimate and the alternative score are calculated |
 | `data.html` | Data downloads, field guide and the sources for the live version |
@@ -70,7 +71,7 @@ All logic is in `assets/js/metrics.js`.
 - **Cost** = energy × the zone's business tariff. **Power premium** = (tariff − wholesale) ÷ wholesale.
 - **Water** (m³/yr) = IT energy × the operator's published WUE (else 0.36 L/kWh, LBNL's US average) + total energy × the zone's grid water intensity (12-month average of generation mix × Macknick 2012, `pipeline/water.py`).
 - **CO₂** = energy × the zone's average carbon intensity.
-- **Alternatives**: new solar, new wind, hydro or geothermal where available, and solar plus battery. Each pays the zone's network charge (tariff − wholesale) on top of its energy price.
+- **Alternatives**: new solar, new wind, hydro or geothermal where available, and solar plus battery. Each pays the zone's network charge (tariff − wholesale, or 30% of the tariff where that gap is missing or not above zero) on top of its energy price.
 - **Score** = 60% cost saving + 20% carbon reduction + 15% water reduction (scaled by water stress) + 5% share of hours supplied.
 
 ## Sources for the live version

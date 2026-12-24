@@ -13,6 +13,7 @@
       <nav class="nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="portal.html">Portal</a>
+        <a href="calculator.html">Calculator</a>
         <a href="trends.html">Trends</a>
         <a href="methodology.html" aria-current="page">Methodology</a>
         <a href="registry.html">Registry</a>
@@ -90,7 +91,7 @@
     </ul>
 
     <h2>Alternative energy score</h2>
-    <p>Each site is compared with up to four alternatives: new solar, new wind, hydro or geothermal where the zone has it, and solar plus battery. The energy cost is the levelized cost of new plants without subsidies: what a plant must earn per MWh over its life to pay for itself. It is not a quoted contract price. Country figures come from IRENA's <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf">Renewable Power Generation Costs in 2025</a> (© IRENA), and US regional ones from Berkeley Lab's <a href="https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition">solar</a> and <a href="https://emp.lbl.gov/publications/land-based-wind-energy-technology-0">wind</a> reports. Where IRENA has no figure for a country, the average of its region is used and labelled Estimated. A battery adds US$35/MWh, Berkeley Lab's 2025 US figure. Each alternative still pays the zone's network charge, taken as the tariff minus the wholesale price, or 30% of the tariff where there is no wholesale price.</p>
+    <p>Each site is compared with up to four alternatives: new solar, new wind, hydro or geothermal where the zone has it, and solar plus battery. The energy cost is the levelized cost of new plants without subsidies: what a plant must earn per MWh over its life to pay for itself. It is not a quoted contract price. Country figures come from IRENA's <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf">Renewable Power Generation Costs in 2025</a> (© IRENA), and US regional ones from Berkeley Lab's <a href="https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition">solar</a> and <a href="https://emp.lbl.gov/publications/land-based-wind-energy-technology-0">wind</a> reports. Where IRENA has no figure for a country, the average of its region is used and labelled Estimated. A battery adds US$35/MWh, Berkeley Lab's 2025 US figure. Each alternative still pays the zone's network charge, taken as the tariff minus the wholesale price. Where there is no wholesale price, or it is above the tariff (Norway and Turkey), that gap says nothing about the charge, so <b data-a="deliveryShare">30%</b> of the tariff is used.</p>
     <pre>Alternative price = new-build energy cost + (tariff − wholesale price)</pre>
     <div class="table-wrap">
       <table>
@@ -103,6 +104,16 @@
         </tbody>
       </table>
     </div>
+
+    <h2 id="calculator">Savings calculator</h2>
+    <p>The <a href="calculator.html">calculator</a> uses the formulas and grid values on this page for a data center you describe. Your own figures replace the defaults.</p>
+    <pre>Yearly saving = energy use × share of hours supplied × (your price − alternative price)</pre>
+    <ul>
+      <li>It counts a saving only on the hours an option can supply by itself; the rest is bought at your current price. The assumed shares are <b data-h="solar">25%</b> for solar, <b data-h="wind">35%</b> for wind, <b data-h="storage">60%</b> for solar plus battery and <b data-h="firm">90%</b> for hydro or geothermal. They are round planning assumptions, not local forecasts. The portal instead shows the saving if the option replaced all of a site's power, so its savings are larger.</li>
+      <li>The option it names is the one with the lowest price including network charges, among those with lower lifecycle carbon than the local grid. It does not use the score above.</li>
+      <li>Network charges stay the same when you enter your own price. Change them under "More details" if your bill lists them.</li>
+      <li>New-build costs are national or regional averages and exclude subsidies, land and grid connection delays. Get quotes before you decide anything.</li>
+    </ul>
 
     <h2>Data quality labels</h2>
     <ul>
@@ -126,6 +137,7 @@
       set('[data-a="pueDefault"]', String(A.pueDefault));
       set('[data-a="wueOnsite"]', String(A.wueOnsite));
       set('[data-a="deliveryShare"]', Math.round(A.deliveryShare * 100) + '%');
+      document.querySelectorAll('[data-h]').forEach((el) => { el.textContent = Math.round(EE.ALTERNATIVES[el.dataset.h].hours * 100) + '%'; });
       document.querySelectorAll('[data-w]').forEach((td) => { td.textContent = Math.round(A.weights[td.dataset.w] * 100) + '%'; });
     })();
   </script>

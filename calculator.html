@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savings calculator · Energy Exchange</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Energy<span>Exchange</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portal.html">Portal</a>
+        <a href="calculator.html" aria-current="page">Calculator</a>
+        <a href="trends.html">Trends</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="registry.html">Registry</a>
+        <a href="data.html">Data</a>
+      </nav>
+    </div>
+  </header>
+  <div class="banner"><div class="wrap">Prototype: results are estimates, not quotes. All costs in US dollars.</div></div>
+
+  <main class="wrap">
+    <h1>Data center savings calculator</h1>
+    <p class="lead">Describe a data center to estimate what its power costs, how much water and carbon it uses, and whether new clean supply could cost less.</p>
+
+    <div class="calc">
+      <form class="card calc-form" id="form" novalidate>
+        <div class="field">
+          <label for="zone">Location</label>
+          <select id="zone"></select>
+          <p class="sub">Only places with a published power price are listed.</p>
+        </div>
+        <div class="field">
+          <label for="mw">IT capacity (MW)</label>
+          <input type="number" id="mw" min="0.01" max="10000" step="any" inputmode="decimal" aria-describedby="mw-err">
+          <p class="field-err" id="mw-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="price">Your power price (US$ per MWh)</label>
+          <input type="number" id="price" min="1" max="2000" step="any" inputmode="decimal" aria-describedby="price-err price-note">
+          <p class="field-err" id="price-err" hidden></p>
+          <p class="sub" id="price-note"></p>
+        </div>
+        <details id="more">
+          <summary>More details</summary>
+          <div class="field">
+            <label for="util">Average share of IT capacity in use (%)</label>
+            <input type="number" id="util" min="1" max="100" step="any" inputmode="decimal" aria-describedby="util-err">
+            <p class="field-err" id="util-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="pue">PUE (total power ÷ IT power)</label>
+            <input type="number" id="pue" min="1" max="4" step="any" inputmode="decimal" aria-describedby="pue-err">
+            <p class="field-err" id="pue-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="wue">Cooling water, WUE (litres per kWh of IT energy)</label>
+            <input type="number" id="wue" min="0" max="20" step="any" inputmode="decimal" aria-describedby="wue-err">
+            <p class="field-err" id="wue-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="delivery">Network charges, tax and margin (US$ per MWh)</label>
+            <input type="number" id="delivery" min="0" max="2000" step="any" inputmode="decimal" aria-describedby="delivery-err delivery-note">
+            <p class="field-err" id="delivery-err" hidden></p>
+            <p class="sub" id="delivery-note"></p>
+          </div>
+        </details>
+        <div class="btn-row calc-actions">
+          <button class="btn secondary" type="button" id="reset">Reset</button>
+          <button class="btn secondary" type="button" id="copy">Copy link</button>
+          <span class="sub" id="copied" role="status"></span>
+        </div>
+      </form>
+
+      <div class="calc-results">
+        <section class="card answer" aria-live="polite">
+          <h2 id="answer-title">Loading the data…</h2>
+          <p id="answer-text"></p>
+        </section>
+        <div id="results" hidden>
+          <section class="grid kpis" aria-label="Yearly estimates today">
+            <div class="card"><div class="kpi-label">Power cost</div><div class="kpi-value"><span data-k="cost"></span><span class="kpi-unit">/ yr</span></div></div>
+            <div class="card"><div class="kpi-label">Energy use</div><div class="kpi-value"><span data-k="energy"></span><span class="kpi-unit">GWh / yr</span></div></div>
+            <div class="card"><div class="kpi-label">Water use</div><div class="kpi-value"><span data-k="water"></span><span class="kpi-unit">m³ / yr</span></div><p class="sub" id="water-note"></p></div>
+            <div class="card"><div class="kpi-label">CO₂</div><div class="kpi-value"><span data-k="co2"></span><span class="kpi-unit">t / yr</span></div></div>
+          </section>
+
+          <section class="card section" aria-labelledby="chart-title">
+            <h2 id="chart-title">Price per MWh, including network charges</h2>
+            <div class="legend"><span><i class="sw" style="background:var(--c0)"></i>New-build energy cost</span><span><i class="sw" style="background:var(--axis)"></i>Network charges, tax and margin</span><span><i class="key-v"></i>Your price today</span></div>
+            <div class="chart calc-chart" id="chart"></div>
+          </section>
+
+          <section class="card section" aria-labelledby="options-title">
+            <h2 id="options-title">What each option could save in a year</h2>
+            <div class="table-wrap">
+              <table id="options">
+                <thead><tr><th class="t-left">Option</th><th>Cost saving</th><th>US$/MWh</th><th>Hours it can supply</th><th>CO₂ saving, t</th><th>Water saving, m³</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="sub">Savings count only the hours each option can supply by itself, which are planning assumptions. The rest is bought at your price today. A minus sign means it would cost, emit or use more. n/a: water lost from hydro reservoirs and geothermal plants is not known well enough to compare.</p>
+          </section>
+
+          <section class="card section" aria-labelledby="sources-title">
+            <h2 id="sources-title">Where these numbers come from</h2>
+            <div class="table-wrap">
+              <table id="sources">
+                <thead><tr><th class="t-left">Value</th><th>Used here</th><th class="t-left">Source</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="sub">New-build costs are averages without subsidies, not offers. Get quotes before you decide anything. See the <a href="methodology.html#calculator">method</a>.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Results are estimates · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0 · Business prices: EIA and <a href="https://ec.europa.eu/eurostat">Eurostat</a> · Canada: IESO and Hydro-Québec · Clean power costs: © <a href="https://www.irena.org">IRENA</a> and <a href="https://emp.lbl.gov">Berkeley Lab</a> · Other countries: <a href="data.html#published">published prices</a></div></footer>
+
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/metrics.js"></script>
+  <script src="assets/js/calculator.js"></script>
+</body>
+</html>
