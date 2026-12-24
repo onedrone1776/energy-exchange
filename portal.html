@@ -57,9 +57,15 @@
     <section class="card section" aria-labelledby="map-title">
       <h2 id="map-title">Sites by region, sized by IT capacity</h2>
       <div class="chips map-regions" id="map-regions" role="group" aria-label="Regions shown on the map"><button type="button" class="link" id="map-regions-all"></button></div>
+      <div class="toolbar map-zoom"><label id="zoom-to-label">Zoom to
+        <select id="zoom-to">
+          <option value="">Whole world</option>
+          <option value="custom" hidden>Your own view</option>
+        </select>
+      </label></div>
       <div class="chart" id="map"></div>
       <label class="map-option" id="registry-label" hidden><input type="checkbox" id="registry-on" checked><i class="sw dot"></i><span>Show every operating data center in the registry (<span id="registry-count"></span>)</span></label>
-      <p class="sub">Simplified outline map. Click a region above the map to switch its sites on or off; this changes the map only, not the totals, charts or table. Point at or tap a site for its estimates and best alternative. The large circles are major sites with energy, cost and water estimates. The small dots are the other operating data centers found in open sources, without estimates; look them up, with planned and cancelled projects, in the <a href="registry.html">registry</a>.</p>
+      <p class="sub">Simplified outline map. Click a region above the map to switch its sites on or off; this changes the map only, not the totals, charts or table. Zoom with the buttons, by scrolling or by pinching, and drag to move around. Point at or tap a site for its estimates and best alternative. The large circles are major sites with energy, cost and water estimates. The small dots are the other operating data centers found in open sources, without estimates; look them up, with planned and cancelled projects, in the <a href="registry.html">registry</a>.</p>
     </section>
 
     <div class="grid two section">
