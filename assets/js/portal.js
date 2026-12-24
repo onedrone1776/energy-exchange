@@ -107,6 +107,18 @@
     [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
   ];
 
+  // What the registry holds for a small dot; more: how many others share its spot.
+  const PLACE_WORDS = { town: 'Location is approximate (town level)', region: 'Location is approximate (region level)' };
+  const dotLines = (d, more) => [
+    [d.name || '(unnamed data center)', ''],
+    [d.operator ? `Operator: ${d.operator}` : 'Operator not given in the source', 'm'],
+    [['Operating', d.country].filter(Boolean).join(' · '), ''],
+    [d.it_mw !== '' ? `${fmt1(+d.it_mw)} MW IT` : d.power_mw !== '' ? `${fmt1(+d.power_mw)} MW total power` : 'Capacity not given in the source', d.it_mw !== '' || d.power_mw !== '' ? '' : 'm'],
+    [PLACE_WORDS[d.location_precision] || '', 'm'],
+    [`Source: ${EE.REGISTRY_SOURCES[d.source] || d.source}`, 'm'],
+    [more ? `${more} more at this spot. Zoom in or see the registry.` : '', 'm']
+  ].filter(([t]) => t);
+
   // Every operating data center in the registry, as small dots under the sites
   // that have estimates. The file is large, so it loads after the first draw.
   const dotsOn = document.getElementById('registry-on'), dotsLabel = document.getElementById('registry-label');
@@ -114,7 +126,7 @@
   dotsOn.addEventListener('change', render);
   async function loadRegistry() {
     try {
-      registry = await d3.csv(EE.dataUrl('data/registry/datacenters.csv'), (d) => (d.status === 'operating' && d.lat && d.lon ? { lat: +d.lat, lon: +d.lon, region: d.region } : null));
+      registry = await d3.csv(EE.dataUrl('data/registry/datacenters.csv'), (d) => (d.status === 'operating' && d.lat && d.lon ? Object.assign(d, { lat: +d.lat, lon: +d.lon }) : null));
     } catch (e) { return; } // the portal works without it
     render();
   }
@@ -159,19 +171,51 @@
       [Math.min(180, lon[1] + pad), Math.max(-60, lat[0] - pad)]];
   }
 
+  // Details of the site or dot under the mouse, or tapped. Circles win over the dots beneath them.
+  function addHover(svg, tip, dots) {
+    const tree = d3.quadtree(dots, (p) => p[0], (p) => p[1]);
+    let mouse = null; // last mouse event over the map
+    const show = (e, target, reach) => {
+      if (target && target.tagName === 'circle') { tip.show(e, siteLines(d3.select(target).datum())); return; }
+      const [x, y] = view.t.invert(d3.pointer(e, svg.node())), k = view.t.k;
+      const p = tree.find(x, y, reach / k);
+      if (!p) { tip.hide(); return; }
+      const more = dots.filter((o) => Math.hypot(o[0] - p[0], o[1] - p[1]) * k < 2).length - 1;
+      tip.show(e, dotLines(p[2], more));
+    };
+    svg.on('pointermove.tip', (e) => {
+      if (e.pointerType === 'touch') return;
+      mouse = e;
+      if (e.buttons) tip.hide(); else show(e, e.target, 6);
+    }).on('pointerleave.tip', (e) => {
+      if (e.pointerType === 'touch') return;
+      mouse = null; tip.hide();
+    }).on('click.tip', (e) => show(e, e.target, e.pointerType === 'touch' ? 14 : 6));
+    return {
+      hide: () => tip.hide(),
+      refresh() {
+        const at = mouse && document.elementFromPoint(mouse.clientX, mouse.clientY);
+        if (at && svg.node().contains(at)) show(mouse, at, 6);
+      }
+    };
+  }
+
   // Zoom buttons, scroll or pinch, and drag for the built-in map. paint(k) resizes what must keep its size on screen.
-  function addZoom(el, svg, layer, { width, height, proj, tip, paint }) {
+  function addZoom(el, svg, layer, { width, height, proj, paint, hover }) {
     const zoom = d3.zoom().scaleExtent([1, MAX_ZOOM]).extent([[0, 0], [width, height]]).translateExtent([[0, 0], [width, height]])
       // One finger scrolls the page until the map is zoomed in; then it moves the map.
       .filter((e) => (e.touches ? e.touches.length > 1 || view.t.k > 1 : (!e.ctrlKey || e.type === 'wheel') && !e.button))
       .on('zoom', (e) => {
         view.t = e.transform;
         layer.attr('transform', e.transform);
-        svg.style('touch-action', e.transform.k > 1 ? 'none' : 'pan-x pan-y').style('cursor', e.transform.k > 1 ? 'grab' : null);
+        svg.style('touch-action', e.transform.k > 1 ? 'none' : 'pan-x pan-y');
         paint(e.transform.k);
-        tip.hide();
+        hover.hide();
+        if (e.sourceEvent && e.sourceEvent.type === 'mousemove') svg.style('cursor', 'grabbing');
         if (e.sourceEvent) { view.target = null; zoomTo.value = e.transform.k > 1 ? 'custom' : ''; }
-      });
+      })
+      // The hand shows only during a drag. When the map stops, show what is now under the pointer.
+      .on('end', () => { svg.style('cursor', null); hover.refresh(); });
     const go = (t) => {
       view.target = t;
       svg.transition().duration(zoomMs()).call(zoom.transform, t).on('end', () => { view.target = null; });
@@ -244,10 +288,10 @@
     g.append('g').selectAll('path').data(world.countries).join('path').attr('d', path)
       .style('fill', (f) => hostSet.has(f) ? 'var(--land-host)' : 'var(--land)');
     const borders = g.append('path').datum(world.borders).attr('d', path).style('fill', 'none').style('stroke', 'var(--border)').style('stroke-width', 0.5);
-    let dotLayer = null;
+    let dotLayer = null, dots = [];
     if (registry && dotsOn.checked) {
-      const dots = registry.filter(dotShown)
-        .map((d) => proj([d.lon, d.lat])).filter(([x, y]) => x >= 0 && x <= width && y >= 0 && y <= height);
+      dots = registry.filter(dotShown)
+        .map((d) => [...proj([d.lon, d.lat]), d]).filter(([x, y]) => x >= 0 && x <= width && y >= 0 && y <= height);
       // one path of zero-length round-capped strokes: thousands of dots, one element
       dotLayer = g.append('path').attr('id', 'registry-layer').attr('d', dots.map(([x, y]) => `M${x.toFixed(3)},${y.toFixed(3)}h0`).join(''))
         .style('fill', 'none').style('stroke', 'var(--muted)').style('stroke-opacity', 0.6).style('stroke-width', 2.5).style('stroke-linecap', 'round');
@@ -257,10 +301,10 @@
     const circles = g.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
       .attr('cx', (d) => proj([d.lon, d.lat])[0]).attr('cy', (d) => proj([d.lon, d.lat])[1])
       .style('fill', (d) => regionColor(d.region)).style('fill-opacity', 0.55)
-      .style('stroke', (d) => regionColor(d.region))
-      .on('pointerenter', (e, d) => tip.show(e, siteLines(d))).on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
+      .style('stroke', (d) => regionColor(d.region));
+    const hover = addHover(svg, tip, dots);
     // Lines, dots and circles keep their size on screen, so zooming in pulls crowded sites apart.
-    addZoom(el, svg, g, { width, height, proj, tip, paint(k) {
+    addZoom(el, svg, g, { width, height, proj, hover, paint(k) {
       graticule.style('stroke-width', 0.5 / k);
       borders.style('stroke-width', 0.5 / k);
       if (dotLayer) dotLayer.style('stroke-width', Math.min(6, 2.5 + Math.log2(k) * 0.7) / k);
