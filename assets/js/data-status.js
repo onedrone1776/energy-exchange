@@ -32,7 +32,7 @@
   const f = EE.freshness(data.zones);
   const run = status && status.run_at ? new Date(status.run_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : null;
   summary.textContent = (run ? `Last data run ${run}. ` : 'The data job has not run yet. ') +
-    `${f.refreshed} of ${f.total} grid values come from public sources; the rest have not refreshed lately.`;
+    `${f.refreshed} of ${f.total} grid values come from public sources${f.refreshed < f.total ? '; the rest have not refreshed lately' : ''}.`;
 
   const box = document.getElementById('providers');
   const words = { ok: 'Working', partial: 'Partly working', failed: 'Failed', skipped: 'Not set up' };

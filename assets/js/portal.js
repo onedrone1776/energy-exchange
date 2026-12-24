@@ -180,14 +180,15 @@
   const PREMIUM_ROWS = 30;
   function drawPremium(el, zrows) {
     if (!zrows.length) { el.replaceChildren(); return; }
-    const { svg, x, y, rowH, width } = barFrame(el, zrows, (d) => d.zone_name, d3.max(zrows, (d) => Math.max(d.tariff, d.wholesale || 0)) * 1.05, (t) => '$' + t, 'Wholesale price and business tariff per grid zone, sorted by premium', 130);
+    const wide = el.clientWidth >= 480; // a phone has no room for the median next to n/a; the tooltip gives it
+    const { svg, x, y, rowH, width } = barFrame(el, zrows, (d) => d.zone_name, d3.max(zrows, (d) => Math.max(d.tariff, d.wholesale || 0)) * 1.05, (t) => '$' + t, 'Wholesale price and business tariff per grid zone, sorted by premium', wide ? 130 : 56);
     const g = svg.append('g').selectAll('g').data(zrows).join('g');
     // Zones without a wholesale price show the tariff alone.
     const priced = g.filter((d) => d.wholesale != null), rowY = (d) => y(zrows.indexOf(d));
     priced.append('line').attr('x1', (d) => x(d.wholesale)).attr('x2', (d) => x(d.tariff)).attr('y1', rowY).attr('y2', rowY).style('stroke', 'var(--axis)').style('stroke-width', 2);
     priced.append('circle').attr('cx', (d) => x(d.wholesale)).attr('cy', rowY).attr('r', 4.5).style('fill', 'var(--panel)').style('stroke', 'var(--muted)').style('stroke-width', 2);
     g.append('circle').attr('cx', (d) => x(d.tariff)).attr('cy', (d, i) => y(i)).attr('r', 5).style('fill', 'var(--c0)');
-    g.append('text').attr('x', (d) => x(Math.max(d.tariff, d.wholesale || 0)) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? `n/a (${d.vs_median_pct > 0 ? '+' : ''}${d.vs_median_pct}% vs median)` : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
+    g.append('text').attr('x', (d) => x(Math.max(d.tariff, d.wholesale || 0)) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? (wide ? `n/a (${d.vs_median_pct > 0 ? '+' : ''}${d.vs_median_pct}% vs median)` : 'n/a') : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
     const tip = makeTip(el);
     g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
       .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], ...(d.wholesale == null ? [] : [[`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm']]), [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${EE.pctText(d.premium_pct)}`, ''], [`Tariff ${EE.vsMedianText(d.vs_median_pct)} of all zones ($${d.median}/MWh)`, 'm'], ...(d.premium_note ? [[d.premium_note, 'm']] : [])]))
@@ -197,7 +198,7 @@
   function drawSavings(el, rows) {
     const top = rows.slice().sort((a, b) => b.saving_musd - a.saving_musd).slice(0, 12);
     if (!top.length) { el.replaceChildren(); return; }
-    const { svg, x, y, rowH } = barFrame(el, top, (d) => { const t = `${d.operator} ${d.site}`; return t.length > 34 ? t.slice(0, 33) + '…' : t; }, d3.max(top, (d) => d.saving_musd), (t) => '$' + t + 'M', 'Top 12 sites by estimated yearly saving from their best alternative');
+    const { svg, x, y, rowH } = barFrame(el, top, (d) => { const t = `${d.operator} ${d.site}`; return t.length > 34 ? t.slice(0, 33) + '…' : t; }, d3.max(top, (d) => d.saving_musd), (t) => '$' + t + 'M', 'Top 12 sites by estimated yearly saving from their best alternative', 70);
     const tip = makeTip(el);
     svg.append('g').selectAll('rect').data(top).join('rect')
       .attr('x', x(0)).attr('y', (d, i) => y(i) - (rowH - 10) / 2).attr('height', rowH - 10).attr('rx', 2)
@@ -205,7 +206,7 @@
       .style('fill', (d) => color(EE.ALTERNATIVES[d.best_key].color))
       .on('pointerenter', (e, d) => tip.show(e, siteLines(d))).on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
     svg.append('g').selectAll('text').data(top).join('text')
-      .attr('x', (d) => x(Math.max(0, d.saving_musd)) + 6).attr('y', (d, i) => y(i) + 4).text((d) => '$' + fmt1(d.saving_musd) + 'M');
+      .attr('x', (d) => x(Math.max(0, d.saving_musd)) + 6).attr('y', (d, i) => y(i) + 4).text((d) => `${upTo(d)}$${fmt1(d.saving_musd)}M`);
   }
 
   function drawTable(rows) {
@@ -232,7 +233,7 @@
     const el = document.getElementById('freshness');
     const when = status && status.run_at ? ` Last data run ${new Date(status.run_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.` : '';
     el.textContent = f.refreshed
-      ? `${f.refreshed} of ${f.total} grid values come from public sources (${f.sources.join(', ')}); the rest have not refreshed lately.${when} `
+      ? `${f.refreshed} of ${f.total} grid values come from public sources (${f.sources.join(', ')})${f.refreshed < f.total ? '; the rest have not refreshed lately' : ''}.${when} `
       : `No grid values yet: the hourly data job has not run.${when} `;
     const a = document.createElement('a');
     a.href = 'data.html#freshness';
