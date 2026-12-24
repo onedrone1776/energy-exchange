@@ -3,8 +3,8 @@ from ICE, republished free by EIA (no key), updated about every two weeks.
 https://www.eia.gov/electricity/wholesale/
 
 These are peak-hour prices (weekday daytime), so they run above an
-all-hours average. The site labels them as peak prices. The zone keeps its
-sample price where no hub fits (the Southeast has no traded hub).
+all-hours average. The site labels them as peak prices. Zones
+without a hub get no price (the Southeast has no traded hub).
 """
 import io
 from datetime import datetime, timedelta, timezone

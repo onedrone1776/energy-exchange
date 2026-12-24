@@ -41,7 +41,7 @@
 
   let current = [];
   document.getElementById('download').addEventListener('click', () => {
-    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'capacity_basis', 'capacity_source', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'water_km3', 'water_onsite_km3', 'water_grid_km3', 'wue_l_kwh', 'wue_basis', 'wue_source', 'grid_water_l_kwh', 'grid_water_source', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
+    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'capacity_basis', 'capacity_source', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'tariff_vs_median_pct', 'water_km3', 'water_onsite_km3', 'water_grid_km3', 'wue_l_kwh', 'wue_basis', 'wue_source', 'grid_water_l_kwh', 'grid_water_source', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
     const blob = new Blob([d3.csvFormat(current, cols)], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -74,14 +74,17 @@
   }
 
   const WUE_WORDS = { reported: "operator's figure", derived: 'worked out from operator totals', default: 'US average' };
-  const CAPACITY_WORDS = { estimate: 'estimated', design: 'planned full size' };
+  const CAPACITY_WORDS = { estimate: 'estimated', design: 'at most: planned or largest size' };
   const CAPACITY_MARK = { estimate: '*', design: '†' };
+  // A site known only by its planned or largest size gets "up to" figures.
+  const upTo = (d) => (d.capacity_basis === 'design' ? '≤ ' : '');
   const siteLines = (d) => [
     [`${d.operator}: ${d.site}`, ''],
     [`${d.city} · ${d.zone_name}`, 'm'],
-    [`${fmt(d.it_mw)} MW IT (${CAPACITY_WORDS[d.capacity_basis] || d.capacity_basis}) · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
-    [`${fmt1(d.energy_gwh)} GWh/yr · $${fmt1(d.cost_musd)}M/yr`, ''],
-    [`Premium ${EE.pctText(d.premium_pct)} · water ${fmt(d.water_km3)}k m³/yr`, ''],
+    [`${upTo(d)}${fmt(d.it_mw)} MW IT (${CAPACITY_WORDS[d.capacity_basis] || d.capacity_basis}) · PUE ${d.pue}${d.pue_reported ? ' (reported)' : ' (default)'}`, ''],
+    [`${upTo(d)}${fmt1(d.energy_gwh)} GWh/yr · ${upTo(d)}$${fmt1(d.cost_musd)}M/yr`, ''],
+    [`Premium ${EE.pctText(d.premium_pct)} · tariff ${EE.vsMedianText(d.tariff_vs_median_pct)}`, ''],
+    [`Water ${upTo(d)}${fmt(d.water_km3)}k m³/yr`, ''],
     [`Water: ${fmt1(d.water_onsite_km3)}k cooling (${WUE_WORDS[d.wue_basis] || d.wue_basis}), ${fmt1(d.water_grid_km3)}k power generation`, 'm'],
     [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
   ];
@@ -156,13 +159,13 @@
       .on('pointerenter', (e, d) => tip.show(e, siteLines(d))).on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
   }
 
-  function barFrame(el, rows, labelOf, maxVal, tickFmt, ariaLabel) {
+  function barFrame(el, rows, labelOf, maxVal, tickFmt, ariaLabel, right = 56) {
     el.replaceChildren();
     const width = el.clientWidth || 400, rowH = 24, topPad = 22;
     const svg = d3.select(el).append('svg').attr('width', width).attr('role', 'img').attr('aria-label', ariaLabel);
     const names = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'strong').text(labelOf);
     const left = Math.min(width * 0.48, (d3.max(names.nodes(), (n) => n.getComputedTextLength()) || 0) + 14);
-    const right = 56, height = topPad + rows.length * rowH + 8;
+    const height = topPad + rows.length * rowH + 8;
     svg.attr('height', height);
     const x = d3.scaleLinear().domain([0, Math.max(1, maxVal)]).nice().range([left, width - right]);
     const ticks = x.ticks(Math.max(2, Math.floor((width - left - right) / 70)));
@@ -177,17 +180,17 @@
   const PREMIUM_ROWS = 30;
   function drawPremium(el, zrows) {
     if (!zrows.length) { el.replaceChildren(); return; }
-    const { svg, x, y, rowH, width } = barFrame(el, zrows, (d) => d.zone_name, d3.max(zrows, (d) => Math.max(d.tariff, d.wholesale || 0)) * 1.05, (t) => '$' + t, 'Wholesale price and business tariff per grid zone, sorted by premium');
+    const { svg, x, y, rowH, width } = barFrame(el, zrows, (d) => d.zone_name, d3.max(zrows, (d) => Math.max(d.tariff, d.wholesale || 0)) * 1.05, (t) => '$' + t, 'Wholesale price and business tariff per grid zone, sorted by premium', 130);
     const g = svg.append('g').selectAll('g').data(zrows).join('g');
     // Zones without a wholesale price show the tariff alone.
     const priced = g.filter((d) => d.wholesale != null), rowY = (d) => y(zrows.indexOf(d));
     priced.append('line').attr('x1', (d) => x(d.wholesale)).attr('x2', (d) => x(d.tariff)).attr('y1', rowY).attr('y2', rowY).style('stroke', 'var(--axis)').style('stroke-width', 2);
     priced.append('circle').attr('cx', (d) => x(d.wholesale)).attr('cy', rowY).attr('r', 4.5).style('fill', 'var(--panel)').style('stroke', 'var(--muted)').style('stroke-width', 2);
     g.append('circle').attr('cx', (d) => x(d.tariff)).attr('cy', (d, i) => y(i)).attr('r', 5).style('fill', 'var(--c0)');
-    g.append('text').attr('x', (d) => x(Math.max(d.tariff, d.wholesale || 0)) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? 'n/a' : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
+    g.append('text').attr('x', (d) => x(Math.max(d.tariff, d.wholesale || 0)) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? `n/a (${d.vs_median_pct > 0 ? '+' : ''}${d.vs_median_pct}% vs median)` : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
     const tip = makeTip(el);
     g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
-      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], ...(d.wholesale == null ? [] : [[`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm']]), [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${EE.pctText(d.premium_pct)}`, ''], ...(d.premium_note ? [[d.premium_note, 'm']] : [])]))
+      .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], ...(d.wholesale == null ? [] : [[`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm']]), [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${EE.pctText(d.premium_pct)}`, ''], [`Tariff ${EE.vsMedianText(d.vs_median_pct)} of all zones ($${d.median}/MWh)`, 'm'], ...(d.premium_note ? [[d.premium_note, 'm']] : [])]))
       .on('pointermove', (e) => tip.move(e)).on('pointerleave', () => tip.hide());
   }
 
@@ -217,11 +220,11 @@
     const tbody = document.querySelector('#sites tbody');
     tbody.replaceChildren(...sorted.map((d) => {
       const tr = document.createElement('tr');
-      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [fmt(d.it_mw) + (CAPACITY_MARK[d.capacity_basis] || '')], [fmt1(d.energy_gwh)], [fmt1(d.cost_musd)], [d.premium_pct == null ? 'n/a' : String(d.premium_pct)], [fmt(d.water_km3)], [fmt1(d.co2_kt)], [d.best_alt, 1], [fmt1(d.saving_musd)], [String(d.score)]]
+      [[d.site, 1], [d.operator, 1], [d.zone_name, 1], [upTo(d) + fmt(d.it_mw) + (CAPACITY_MARK[d.capacity_basis] || '')], [upTo(d) + fmt1(d.energy_gwh)], [upTo(d) + fmt1(d.cost_musd)], [d.premium_pct == null ? 'n/a' : String(d.premium_pct)], [String(d.tariff_vs_median_pct)], [upTo(d) + fmt(d.water_km3)], [upTo(d) + fmt1(d.co2_kt)], [d.best_alt, 1], [(d.saving_musd > 0 ? upTo(d) : '') + fmt1(d.saving_musd)], [String(d.score)]]
         .forEach(([v, left]) => { const td = document.createElement('td'); td.textContent = v; if (left) td.className = 't-left'; tr.appendChild(td); });
       return tr;
     }));
-    document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort. * IT capacity is an estimate: most operators do not publish it per site. † Planned full size: the site may be running below it, so its figures are upper estimates.`;
+    document.getElementById('table-count').textContent = `${sorted.length} site${sorted.length === 1 ? '' : 's'} shown. Click a column to sort. * IT capacity is an estimate: most operators do not publish it per site. † Only the planned or largest size is published, so the site may run below it: read its figures as at most (≤) this much.`;
   }
 
   function showFreshness(zones, status) {
@@ -229,13 +232,13 @@
     const el = document.getElementById('freshness');
     const when = status && status.run_at ? ` Last data run ${new Date(status.run_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.` : '';
     el.textContent = f.refreshed
-      ? `${f.refreshed} of ${f.total} grid values come from public sources (${f.sources.join(', ')}); the rest are sample values.${when} `
-      : `All grid values are sample values until the hourly data job runs with its API keys.${when} `;
+      ? `${f.refreshed} of ${f.total} grid values come from public sources (${f.sources.join(', ')}); the rest have not refreshed lately.${when} `
+      : `No grid values yet: the hourly data job has not run.${when} `;
     const a = document.createElement('a');
     a.href = 'data.html#freshness';
     a.textContent = 'See sources and dates';
     el.append(a);
-    if (f.refreshed) document.querySelector('.banner .wrap').textContent = 'Grid prices, carbon, water and renewable share refresh automatically from free public sources where available; site figures are estimates. All costs in US dollars.';
+    if (f.refreshed) document.querySelector('.banner .wrap').textContent = 'Grid values come from free public sources, each with its date on the data page; site figures are estimates. All costs in US dollars.';
   }
 
   function render() {

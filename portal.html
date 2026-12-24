@@ -20,7 +20,7 @@
       </nav>
     </div>
   </header>
-  <div class="banner"><div class="wrap">Prototype: figures use sample data and estimates, not measurements. All costs in US dollars.</div></div>
+  <div class="banner"><div class="wrap">Prototype: site figures are estimates, not measurements. All costs in US dollars.</div></div>
 
   <main class="wrap">
     <h1>Data center energy portal</h1>
@@ -67,7 +67,7 @@
         <h2 id="premium-title">Power premium by grid zone</h2>
         <div class="legend"><span><i class="sw ring"></i>Wholesale price</span><span><i class="sw" style="background:var(--c0)"></i>Business tariff</span></div>
         <div class="chart" id="premium"></div>
-        <p class="sub">US$ per MWh. The label is the tariff's premium over the wholesale price. n/a: no wholesale price that can be compared with the tariff; point at a row for the reason. <span id="premium-more"></span></p>
+        <p class="sub">US$ per MWh. The label is the tariff's premium over the wholesale price. n/a: no wholesale price that can be compared with the tariff; point at a row for the reason. Those rows show a different measure instead: how far the tariff is above or below the median tariff of all the portal's zones. <span id="premium-more"></span></p>
       </section>
       <section class="card" aria-labelledby="savings-title">
         <h2 id="savings-title">Largest yearly savings from each site's best alternative</h2>
@@ -90,6 +90,7 @@
             <th data-col="energy_gwh">Energy GWh/yr</th>
             <th data-col="cost_musd">Cost $M/yr</th>
             <th data-col="premium_pct">Premium %</th>
+            <th data-col="tariff_vs_median_pct">Tariff vs median %</th>
             <th data-col="water_km3">Water 1,000 m³/yr</th>
             <th data-col="co2_kt">CO₂ kt/yr</th>
             <th class="t-left" data-col="best_alt">Best alternative</th>
@@ -102,7 +103,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Sample data for demonstration · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0 · Business prices: EIA and <a href="https://ec.europa.eu/eurostat">Eurostat</a> · Canada: IESO and Hydro-Québec · Other countries: <a href="data.html#published">published prices</a> · Small map dots: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and the other <a href="registry.html">registry sources</a></div></footer>
+  <footer class="site-footer"><div class="wrap">Energy Exchange prototype · Site figures are estimates · <a href="methodology.html">Methodology</a> · <a href="data.html">Data and sources</a> · Grid data: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA</a>, <a href="https://energy-charts.info">Energy-Charts (Fraunhofer ISE)</a> and <a href="https://ember-energy.org">Ember</a>, CC BY 4.0 · Business prices: EIA and <a href="https://ec.europa.eu/eurostat">Eurostat</a> · Canada: IESO and Hydro-Québec · Other countries: <a href="data.html#published">published prices</a> · Small map dots: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and the other <a href="registry.html">registry sources</a></div></footer>
 
   <script src="assets/js/d3.v7.min.js"></script>
   <script src="assets/js/topojson-client.min.js"></script>

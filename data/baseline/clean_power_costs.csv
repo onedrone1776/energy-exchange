@@ -1,0 +1,134 @@
+zone,technology,usd_per_mwh,covers,period,source,source_url
+US-VA,solar,84,own: PJM,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-VA,wind,93.7,own: PJM,2024-2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/land-based-wind-energy-technology-0
+US-TX,solar,61,region: US average,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-TX,wind,44.4,own: ERCOT,2024-2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/land-based-wind-energy-technology-0
+US-OR,solar,52,own: West outside California,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-OR,wind,49.5,own: West,2024-2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/land-based-wind-energy-technology-0
+US-OR,firm,161,"region: North America average, large hydro",2018-2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+US-AZ,solar,52,own: West outside California,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-AZ,wind,49.5,own: West,2024-2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/land-based-wind-energy-technology-0
+US-CA,solar,61,region: US average,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-CA,wind,40,region: US average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+US-IL,solar,84,own: PJM,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-IL,wind,93.7,own: PJM,2024-2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/land-based-wind-energy-technology-0
+US-OH,solar,84,own: PJM,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-OH,wind,93.7,own: PJM,2024-2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/land-based-wind-energy-technology-0
+US-GA,solar,61,region: US average,2025,Berkeley Lab levelized cost,https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition
+US-GA,wind,40,region: US average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CA-QC,solar,46,region: Other North America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CA-QC,wind,41,own: Canada,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CA-QC,firm,161,"region: North America average, large hydro",2018-2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CA-ON,solar,46,region: Other North America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CA-ON,wind,41,own: Canada,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+MX-QRO,solar,46,region: Other North America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+MX-QRO,wind,46,region: Other North America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IE,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IE,wind,54,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+GB,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+GB,wind,41,own: United Kingdom,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NL,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NL,wind,54,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+DE,solar,65,own: Germany,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+DE,wind,52,own: Germany,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+FR,solar,57,own: France,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+FR,wind,67,own: France,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+SE,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+SE,wind,47,own: Sweden,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+SE,firm,64,"region: Europe average, large hydro",2018-2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NO,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NO,wind,54,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NO,firm,64,"region: Europe average, large hydro",2018-2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ES,solar,44,own: Spain,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ES,wind,45,own: Spain,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IT,solar,63,own: Italy,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IT,wind,57,own: Italy,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AE,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AE,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+SA,solar,40,own: Saudi Arabia,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+SA,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+BR,solar,37,own: Brazil,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+BR,wind,31,own: Brazil,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+BR,firm,41,"own: Brazil, large hydro",2018-2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CL,solar,61,region: Other South America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CL,wind,46,own: Chile,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CO,solar,61,region: Other South America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CO,wind,51,region: Other South America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CO,firm,57,"region: Other South America average, large hydro",2018-2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AR,solar,61,region: Other South America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AR,wind,51,region: Other South America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ZA,solar,52,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ZA,wind,58,own: South Africa,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NG,solar,52,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NG,wind,59,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+KE,solar,52,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+KE,wind,59,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+KE,firm,89,"region: world average, geothermal",2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+EG,solar,52,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+EG,wind,55,own: Egypt,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+GH,solar,52,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+GH,wind,59,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AU-NSW,solar,40,own: Australia,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AU-NSW,wind,48,own: Australia,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AU-VIC,solar,40,own: Australia,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AU-VIC,wind,48,own: Australia,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CN-HE,solar,36,own: China,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CN-HE,wind,27,own: China,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CN-NM,solar,36,own: China,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CN-NM,wind,27,own: China,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CN-AH,solar,36,own: China,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+CN-AH,wind,27,own: China,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+HK,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+HK,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IN-MH,solar,35,own: India,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IN-MH,wind,43,own: India,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ID,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ID,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+JP-TKY,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+JP-TKY,wind,109,own: Japan,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+JP-KSI,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+JP-KSI,wind,109,own: Japan,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+MY,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+MY,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NZ,solar,41,region: Oceania average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NZ,wind,48,region: Oceania average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+NZ,firm,89,"region: world average, geothermal",2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PK,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PK,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PH,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PH,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+SG,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+SG,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+KR,solar,54,own: South Korea,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+KR,wind,70,own: South Korea,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+TW,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+TW,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+TH,solar,75,own: Thailand,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+TH,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+VN,solar,57,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+VN,wind,83,region: Other Asia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AT,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+AT,wind,62,own: Austria,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+DK,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+DK,wind,54,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+FI,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+FI,wind,44,own: Finland,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+GR,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+GR,wind,62,own: Greece,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IS,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IS,wind,54,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+IS,firm,64,"region: Europe average, large hydro",2018-2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PL,solar,107,own: Poland,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PL,wind,60,own: Poland,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PT,solar,59,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PT,wind,54,region: Europe average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+RU,solar,91,region: Eurasia average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+RU,wind,85,own: Russia,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+TR,solar,86,own: Turkey,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+TR,wind,61,own: Turkey,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ET,solar,52,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+ET,wind,59,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+MA,solar,52,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+MA,wind,59,region: Africa average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PE,solar,61,region: Other South America average,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
+PE,wind,34,own: Peru,2025,IRENA levelized cost,https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
