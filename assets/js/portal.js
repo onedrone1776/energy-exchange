@@ -184,7 +184,7 @@
     priced.append('line').attr('x1', (d) => x(d.wholesale)).attr('x2', (d) => x(d.tariff)).attr('y1', rowY).attr('y2', rowY).style('stroke', 'var(--axis)').style('stroke-width', 2);
     priced.append('circle').attr('cx', (d) => x(d.wholesale)).attr('cy', rowY).attr('r', 4.5).style('fill', 'var(--panel)').style('stroke', 'var(--muted)').style('stroke-width', 2);
     g.append('circle').attr('cx', (d) => x(d.tariff)).attr('cy', (d, i) => y(i)).attr('r', 5).style('fill', 'var(--c0)');
-    g.append('text').attr('x', (d) => x(d.tariff) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? 'n/a' : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
+    g.append('text').attr('x', (d) => x(Math.max(d.tariff, d.wholesale || 0)) + 9).attr('y', (d, i) => y(i) + 4).text((d) => (d.premium_pct == null ? 'n/a' : (d.premium_pct >= 0 ? '+' : '') + d.premium_pct + '%'));
     const tip = makeTip(el);
     g.append('rect').attr('width', width).attr('y', (d, i) => y(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
       .on('pointerenter', (e, d) => tip.show(e, [[d.zone_name, ''], ...(d.wholesale == null ? [] : [[`Wholesale $${d.wholesale}/MWh`, 'm'], [d.wholesale_note, 'm']]), [`Business tariff $${d.tariff}/MWh`, 'm'], [d.tariff_note, 'm'], [`Premium ${EE.pctText(d.premium_pct)}`, ''], ...(d.premium_note ? [[d.premium_note, 'm']] : [])]))

@@ -72,6 +72,9 @@
   ];
   const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', stale: 'Stale (not refreshed for 48 hours)', sample: 'Sample' };
 
+  // First word of each automatic feed's source text; anything else is a hand-kept published price.
+  const FEEDS = ['EIA', 'EIA-930', 'ICE', 'Energy-Charts', 'ENTSO-E', 'Ember', 'Eurostat', 'IESO', 'Hydro-Quebec', 'Electricity'];
+
   // How many zone values come from a refreshed source rather than the sample.
   function freshness(zones) {
     let refreshed = 0, total = 0;
@@ -82,7 +85,8 @@
       const label = z[f + '_label'] || 'sample';
       if (label !== 'sample' && label !== 'stale') {
         refreshed++;
-        if (z[f + '_source']) sources.add(z[f + '_source'].split(' ')[0]);
+        const name = (z[f + '_source'] || '').split(' ')[0];
+        if (name && name !== 'Wholesale') sources.add(FEEDS.includes(name) ? name.replace('Electricity', 'Electricity Maps') : 'published prices');
       }
     }));
     return { refreshed, total, sources: [...sources].sort() };
