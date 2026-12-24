@@ -49,48 +49,48 @@ S47,Ikeja campus,21st Century Technologies,Lagos,NG,6.6,3.35,36,,estimate,,,,,3.
 S48,Nairobi,iXAfrica,Nairobi,KE,-1.29,36.82,18,,estimate,,,,,0.9,Low (<10%)
 S49,Ramses Exchange,Telecom Egypt,Cairo,EG,30.06,31.25,0.6,,reported,https://baxtel.com/data-center/cairo,,,,5,Extremely High (>80%)
 S50,Accra facility,PAIX Data Centres,Accra,GH,5.6,-0.19,1.2,,reported,https://www.graphic.com.gh/tech-news/paix-data-centres-expands-capacity-in-ghana-to-1-2-mw.html,,,,0,Low (<10%)
-S51,SYD1 Huntingwood,AirTrunk,Sydney,AU-NSW,-33.7995,150.8819,130,,design,https://mlq.ai/data-centers/australia/,,,,,
-S52,SYD2 Lane Cove West,AirTrunk,Sydney,AU-NSW,-33.8078,151.1447,158,,design,https://mlq.ai/data-centers/australia/,,,,,
-S53,S3 Artarmon,NEXTDC,Sydney,AU-NSW,-33.8191,151.1846,80,,design,https://mlq.ai/data-centers/australia/,,,,,
-S54,MEL1 Derrimut,AirTrunk,Melbourne,AU-VIC,-37.8,144.7737,185,,design,https://mlq.ai/data-centers/australia/,,,,,
-S55,TOK1 Inzai,AirTrunk,Inzai,JP-TKY,35.8323,140.1453,300,,design,https://airtrunk.com/?p=6399,,,,,
-S56,Osaka campus,MC Digital Realty,Osaka,JP-KSI,34.8614,135.5159,70,,reported,https://www.mingtiandi.com/real-estate/data-centres/mitsubishi-digital-realty-jv-opens-osaka-data-centre/,0.59,reported,https://investor.digitalrealty.com/node/30251/pdf,,
-S57,NM1 Panvel,Yotta,Navi Mumbai,IN-MH,18.9119,73.2009,52,,reported,https://www.mordorintelligence.com/dci/india-data-center-list,,,,,
-S58,Rabale Tower 5,Sify,Navi Mumbai,IN-MH,19.148,73.0139,43.2,,reported,https://www.mordorintelligence.com/dci/india-data-center-list,,,,,
-S59,MB3 Chandivali,Equinix,Mumbai,IN-MH,19.1106,72.9018,48,,reported,https://www.mordorintelligence.com/dci/india-data-center-list,0.95,reported,https://www.equinix.com/resources/data-sheets/sustainability-data-summary,,
-S60,SGP1 Loyang,AirTrunk,Singapore,SG,1.3774,103.9683,60,,design,https://datacenterdynamics.com/en/news/airtrunk-opens-singapore-hong-kong-data-centers,,,,,
-S61,HKG1,AirTrunk,Hong Kong,HK,22.37,114.11,20,,design,https://datacenterdynamics.com/en/news/airtrunk-opens-singapore-hong-kong-data-centers,,,,,
-S62,Kempas Tech Park,DayOne,Johor Bahru,MY,1.5598,103.7149,272.1,,derived,https://epoch.ai/data/data-centers,,,,,
-S63,MY06 Sedenak,Bridge Data Centres,Kulai,MY,1.7137,103.5248,156.8,,derived,https://epoch.ai/data/data-centers,,,,,
-S64,Green Data Center Park,YTL,Kulai,MY,1.6667,103.6,72.9,,derived,https://epoch.ai/data/data-centers,,,,,
-S65,JK6 Cibitung,DCI Indonesia,Bekasi,ID,-6.29,107.09,36,,reported,https://dci-indonesia.com/news/dci-indonesia-launches-ai-ready-jk6-with-36-mw-capacity,,,,,
-S66,Gak Sejong,Naver,Sejong,KR,36.49,127.31,270,,design,https://datacenterdynamics.com/en/news/naver-launches-270mw-data-center-campus-in-sejong-south-korea,,,,,
-S67,Changhua County,Google,Changhua,TW,24.13,120.43,250,1.09,reported,https://baxtel.com/data-center/taiwan,1.02,derived,https://theuptimereport.com/data-center-water-usage/,,
-S68,Vitro Santa Rosa,ePLDT,"Santa Rosa, Laguna",PH,14.25,121.06,50,,design,https://datacenterdynamics.com/en/news/pldt-launches-sta-rosa-data-center,,,,,
-S69,Bangkok 1,STT GDC,Bangkok,TH,13.76,100.64,20,,reported,https://datacenterdynamics.com/en/news/stt-gdc-opens-hyperscale-data-center-in-bangkok,,,,,
-S70,Hoa Lac,Viettel,Hanoi,VN,21.01,105.53,30,,reported,https://datacenterdynamics.com/en/news/viettel-powers-up-data-center-in-hanoi-vietnam,,,,,
-S71,Hobsonville campuses,CDC,Auckland,NZ,-36.8,174.65,76,,reported,https://cdc.com/nz/auckland,,,,,
-S72,Silverdale campus,CDC,Auckland,NZ,-36.62,174.67,22,,reported,https://cdc.com/nz/auckland,,,,,
-S73,Zhangbei,Alibaba,"Zhangbei, Hebei",CN-HE,41.2878,114.7693,109,,derived,https://epoch.ai/data/data-centers,,,,,
-S74,Horinger (China Mobile),China Mobile,"Horinger, Inner Mongolia",CN-NM,40.54,111.83,46.5,,derived,https://epoch.ai/data/data-centers,,,,,
-S75,Horinger (Huawei),Huawei,"Horinger, Inner Mongolia",CN-NM,40.5335,111.8029,139.6,,derived,https://epoch.ai/data/data-centers,,,,,
-S76,Bayin Ulanqab,VNET (ByteDance),"Ulanqab, Inner Mongolia",CN-NM,41.6242,112.6325,142.6,,derived,https://epoch.ai/data/data-centers,,,,,
-S77,Wuhu,Huawei,"Wuhu, Anhui",CN-AH,31.1801,118.2142,127.1,,derived,https://epoch.ai/data/data-centers,,,,,
-S78,Islamabad,Sky47,Islamabad,PK,33.46,72.85,8.5,,reported,https://www.datacenterdynamics.com/en/news/pakistani-operator-sky47-inaugurates-85mw-data-center-in-islamabad/,,,,,
-S79,Moscow South MOS5,IXcellerate,Moscow,RU,55.603,37.644,64,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,,
-S80,Kaluga,Yandex,Kaluga,RU,54.5769,36.3497,63,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,,
-S81,Kalininsky,Rosatom (Atomdata),"Udomlya, Tver region",RU,57.9,35.06,48,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,,
-S82,Vladimir (new building),Yandex,Vladimir,RU,56.1018,40.1894,40,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,,
-S83,Izmir,Damac and Vodafone,Izmir,TR,38.42,27.14,4,,reported,https://www.datacenterdynamics.com/en/news/damac-and-vodafone-launch-turkish-data-center/,,,,,
-S84,Keflavik,Nscale,Reykjanesbaer,IS,63.977,-22.5755,3.3,,derived,https://epoch.ai/data/data-centers,,,,,
-S85,DEN01 Ballerup,atNorth,Copenhagen,DK,55.73,12.36,30,,reported,https://www.atnorth.com/uploads/data-center-specs-2023/DEN01-site-specification-2310.pdf,,,,,
-S86,Mantsala,Nebius,Mantsala,FI,60.6289,25.264,75,,reported,https://epoch.ai/data/ai-data-centers/directory/nebius-mantsala,,,,,
-S87,WAW-3 Duchnice,Atman,Warsaw,PL,52.2036,20.807,14.4,,reported,https://www.datacentermap.com/poland/warsaw/atman-warsaw3/,,,,,
-S88,ATH3 Koropi,Digital Realty,Athens,GR,37.8716,23.8706,6.8,,reported,https://www.tovima.com/finance/greeces-largest-data-center-ath3-officially-delivered,0.59,reported,https://investor.digitalrealty.com/node/30251/pdf,,
-S89,Sines Data Campus,Start Campus (Nscale),Sines,PT,37.9566,-8.869,21.3,,derived,https://epoch.ai/data/data-centers,,,,,
-S90,VIE1 Floridsdorf,Digital Realty,Vienna,AT,48.2696,16.4102,4.3,,reported,https://www.datacentermap.com/austria/vienna/interxion-vienna/,0.59,reported,https://investor.digitalrealty.com/node/30251/pdf,,
-S91,Settat DC-II,N+ONE,Settat,MA,33.0024,-7.6199,4,,reported,https://www.datacenterdynamics.com/en/news/none-datacenters-opens-159m-facility-in-morocco/,,,,,
-S92,African Supercomputing Center,UM6P,Benguerir,MA,32.237,-7.954,5,,reported,https://www.datacenterdynamics.com/en/news/university-morocco-africa-supercomputer-toubkal/,,,,,
-S93,Addis Ababa ET1,Raxio,Addis Ababa,ET,9.0272,38.7894,3,,reported,https://www.raxiogroup.com/data-centres/ethiopia/,,,,,
-S94,Addis Ababa ETH1,Wingu Africa,Addis Ababa,ET,9.0268,38.7889,10,,reported,https://www.wingu.africa/latest-news/wingu-inaugurates-world-class-data-centre-advancing-ethiopias-digital-economy,,,,,
-S95,LIM2 Lurin,Cirion,Lima,PE,-12.2581,-76.8258,20,,reported,https://gestion.pe/economia/empresas/cirion-activa-data-center-en-lurin-y-apuesta-por-mercado-con-potencial-de-us-310-mlls-noticia/,,,,,
+S51,SYD1 Huntingwood,AirTrunk,Sydney,AU-NSW,-33.7995,150.8819,130,,design,https://mlq.ai/data-centers/australia/,,,,3.31,High (40-80%)
+S52,SYD2 Lane Cove West,AirTrunk,Sydney,AU-NSW,-33.8078,151.1447,158,,design,https://mlq.ai/data-centers/australia/,,,,3.65,High (40-80%)
+S53,S3 Artarmon,NEXTDC,Sydney,AU-NSW,-33.8191,151.1846,80,,design,https://mlq.ai/data-centers/australia/,,,,3.65,High (40-80%)
+S54,MEL1 Derrimut,AirTrunk,Melbourne,AU-VIC,-37.8,144.7737,185,,design,https://mlq.ai/data-centers/australia/,,,,3.41,High (40-80%)
+S55,TOK1 Inzai,AirTrunk,Inzai,JP-TKY,35.8323,140.1453,300,,design,https://airtrunk.com/?p=6399,,,,2.98,Medium - High (20-40%)
+S56,Osaka campus,MC Digital Realty,Osaka,JP-KSI,34.8614,135.5159,70,,reported,https://www.mingtiandi.com/real-estate/data-centres/mitsubishi-digital-realty-jv-opens-osaka-data-centre/,0.59,reported,https://investor.digitalrealty.com/node/30251/pdf,2,Low - Medium (10-20%)
+S57,NM1 Panvel,Yotta,Navi Mumbai,IN-MH,18.9119,73.2009,52,,reported,https://www.mordorintelligence.com/dci/india-data-center-list,,,,1.37,Low - Medium (10-20%)
+S58,Rabale Tower 5,Sify,Navi Mumbai,IN-MH,19.148,73.0139,43.2,,reported,https://www.mordorintelligence.com/dci/india-data-center-list,,,,1.37,Low - Medium (10-20%)
+S59,MB3 Chandivali,Equinix,Mumbai,IN-MH,19.1106,72.9018,48,,reported,https://www.mordorintelligence.com/dci/india-data-center-list,0.95,reported,https://www.equinix.com/resources/data-sheets/sustainability-data-summary,1.37,Low - Medium (10-20%)
+S60,SGP1 Loyang,AirTrunk,Singapore,SG,1.3774,103.9683,60,,design,https://datacenterdynamics.com/en/news/airtrunk-opens-singapore-hong-kong-data-centers,,,,0,Low (<10%)
+S61,HKG1,AirTrunk,Hong Kong,HK,22.37,114.11,20,,design,https://datacenterdynamics.com/en/news/airtrunk-opens-singapore-hong-kong-data-centers,,,,1.84,Low - Medium (10-20%)
+S62,Kempas Tech Park,DayOne,Johor Bahru,MY,1.5598,103.7149,272.1,,derived,https://epoch.ai/data/data-centers,,,,0,Low (<10%)
+S63,MY06 Sedenak,Bridge Data Centres,Kulai,MY,1.7137,103.5248,156.8,,derived,https://epoch.ai/data/data-centers,,,,0,Low (<10%)
+S64,Green Data Center Park,YTL,Kulai,MY,1.6667,103.6,72.9,,derived,https://epoch.ai/data/data-centers,,,,0,Low (<10%)
+S65,JK6 Cibitung,DCI Indonesia,Bekasi,ID,-6.29,107.09,36,,reported,https://dci-indonesia.com/news/dci-indonesia-launches-ai-ready-jk6-with-36-mw-capacity,,,,3.18,High (40-80%)
+S66,Gak Sejong,Naver,Sejong,KR,36.49,127.31,270,,design,https://datacenterdynamics.com/en/news/naver-launches-270mw-data-center-campus-in-sejong-south-korea,,,,3.04,High (40-80%)
+S67,Changhua County,Google,Changhua,TW,24.13,120.43,250,1.09,reported,https://baxtel.com/data-center/taiwan,1.02,derived,https://theuptimereport.com/data-center-water-usage/,1.36,Low - Medium (10-20%)
+S68,Vitro Santa Rosa,ePLDT,"Santa Rosa, Laguna",PH,14.25,121.06,50,,design,https://datacenterdynamics.com/en/news/pldt-launches-sta-rosa-data-center,,,,2.25,Medium - High (20-40%)
+S69,Bangkok 1,STT GDC,Bangkok,TH,13.76,100.64,20,,reported,https://datacenterdynamics.com/en/news/stt-gdc-opens-hyperscale-data-center-in-bangkok,,,,5,Extremely High (>80%)
+S70,Hoa Lac,Viettel,Hanoi,VN,21.01,105.53,30,,reported,https://datacenterdynamics.com/en/news/viettel-powers-up-data-center-in-hanoi-vietnam,,,,1.43,Low - Medium (10-20%)
+S71,Hobsonville campuses,CDC,Auckland,NZ,-36.8,174.65,76,,reported,https://cdc.com/nz/auckland,,,,0,Low (<10%)
+S72,Silverdale campus,CDC,Auckland,NZ,-36.62,174.67,22,,reported,https://cdc.com/nz/auckland,,,,0,Low (<10%)
+S73,Zhangbei,Alibaba,"Zhangbei, Hebei",CN-HE,41.2878,114.7693,109,,derived,https://epoch.ai/data/data-centers,,,,5,Extremely High (>80%)
+S74,Horinger (China Mobile),China Mobile,"Horinger, Inner Mongolia",CN-NM,40.54,111.83,46.5,,derived,https://epoch.ai/data/data-centers,,,,5,Extremely High (>80%)
+S75,Horinger (Huawei),Huawei,"Horinger, Inner Mongolia",CN-NM,40.5335,111.8029,139.6,,derived,https://epoch.ai/data/data-centers,,,,5,Extremely High (>80%)
+S76,Bayin Ulanqab,VNET (ByteDance),"Ulanqab, Inner Mongolia",CN-NM,41.6242,112.6325,142.6,,derived,https://epoch.ai/data/data-centers,,,,5,Arid and Low Water Use
+S77,Wuhu,Huawei,"Wuhu, Anhui",CN-AH,31.1801,118.2142,127.1,,derived,https://epoch.ai/data/data-centers,,,,1.02,Low - Medium (10-20%)
+S78,Islamabad,Sky47,Islamabad,PK,33.46,72.85,8.5,,reported,https://www.datacenterdynamics.com/en/news/pakistani-operator-sky47-inaugurates-85mw-data-center-in-islamabad/,,,,0.2,Low (<10%)
+S79,Moscow South MOS5,IXcellerate,Moscow,RU,55.603,37.644,64,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,4.56,Extremely High (>80%)
+S80,Kaluga,Yandex,Kaluga,RU,54.5769,36.3497,63,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,0.92,Low (<10%)
+S81,Kalininsky,Rosatom (Atomdata),"Udomlya, Tver region",RU,57.9,35.06,48,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,0,Low (<10%)
+S82,Vladimir (new building),Yandex,Vladimir,RU,56.1018,40.1894,40,,design,https://www.securitylab.ru/blog/personal/Bitshield/363035.php,,,,3.31,High (40-80%)
+S83,Izmir,Damac and Vodafone,Izmir,TR,38.42,27.14,4,,reported,https://www.datacenterdynamics.com/en/news/damac-and-vodafone-launch-turkish-data-center/,,,,4.31,Extremely High (>80%)
+S84,Keflavik,Nscale,Reykjanesbaer,IS,63.977,-22.5755,3.3,,derived,https://epoch.ai/data/data-centers,,,,0,Low (<10%)
+S85,DEN01 Ballerup,atNorth,Copenhagen,DK,55.73,12.36,30,,reported,https://www.atnorth.com/uploads/data-center-specs-2023/DEN01-site-specification-2310.pdf,,,,1.11,Low - Medium (10-20%)
+S86,Mantsala,Nebius,Mantsala,FI,60.6289,25.264,75,,reported,https://epoch.ai/data/ai-data-centers/directory/nebius-mantsala,,,,1.22,Low - Medium (10-20%)
+S87,WAW-3 Duchnice,Atman,Warsaw,PL,52.2036,20.807,14.4,,reported,https://www.datacentermap.com/poland/warsaw/atman-warsaw3/,,,,0,Low (<10%)
+S88,ATH3 Koropi,Digital Realty,Athens,GR,37.8716,23.8706,6.8,,reported,https://www.tovima.com/finance/greeces-largest-data-center-ath3-officially-delivered,0.59,reported,https://investor.digitalrealty.com/node/30251/pdf,4.53,Extremely High (>80%)
+S89,Sines Data Campus,Start Campus (Nscale),Sines,PT,37.9566,-8.869,21.3,,derived,https://epoch.ai/data/data-centers,,,,4.72,Extremely High (>80%)
+S90,VIE1 Floridsdorf,Digital Realty,Vienna,AT,48.2696,16.4102,4.3,,reported,https://www.datacentermap.com/austria/vienna/interxion-vienna/,0.59,reported,https://investor.digitalrealty.com/node/30251/pdf,0,Low (<10%)
+S91,Settat DC-II,N+ONE,Settat,MA,33.0024,-7.6199,4,,reported,https://www.datacenterdynamics.com/en/news/none-datacenters-opens-159m-facility-in-morocco/,,,,4.86,Extremely High (>80%)
+S92,African Supercomputing Center,UM6P,Benguerir,MA,32.237,-7.954,5,,reported,https://www.datacenterdynamics.com/en/news/university-morocco-africa-supercomputer-toubkal/,,,,5,Extremely High (>80%)
+S93,Addis Ababa ET1,Raxio,Addis Ababa,ET,9.0272,38.7894,3,,reported,https://www.raxiogroup.com/data-centres/ethiopia/,,,,2.08,Medium - High (20-40%)
+S94,Addis Ababa ETH1,Wingu Africa,Addis Ababa,ET,9.0268,38.7889,10,,reported,https://www.wingu.africa/latest-news/wingu-inaugurates-world-class-data-centre-advancing-ethiopias-digital-economy,,,,2.08,Medium - High (20-40%)
+S95,LIM2 Lurin,Cirion,Lima,PE,-12.2581,-76.8258,20,,reported,https://gestion.pe/economia/empresas/cirion-activa-data-center-en-lurin-y-apuesta-por-mercado-con-potencial-de-us-310-mlls-noticia/,,,,5,Extremely High (>80%)
