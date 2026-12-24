@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:54:55Z",
+ "generated_at": "2026-12-24T07:21:33Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -1280,7 +1280,7 @@
     "SE1 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-14&end=2026-12-25",
     "NO2 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-14&end=2026-12-25",
     "ES 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-14&end=2026-12-25",
-    "IT-North 2026-12-14: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+    "IT-North 2026-12-14: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-14&end=2026-12-25"
    ]
   },
   {
