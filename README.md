@@ -56,6 +56,7 @@ The key ends up in the published page, as with any browser map key, which is why
 | `data/status.json` | Report of the last data run: which providers worked and how many values they refreshed |
 | `data/baseline/zone_list.csv` | The grid zones the portal covers, and which have hydro or geothermal supply |
 | `data/baseline/clean_power_costs.csv` | Levelized cost of new solar, wind, hydro and geothermal power per zone (IRENA and Berkeley Lab), updated by hand once a year |
+| `data/baseline/capacity_factors.csv` | Share of a site's power that new solar, wind, hydro and geothermal can supply: published capacity factors per zone (IRENA and Berkeley Lab), updated by hand once a year |
 | `data/baseline/published_prices.csv` | Hand-kept prices for countries without a free price feed, in the currency published, each with its source, period and limits. Edit a line to update a price |
 | `data/registry/datacenters.csv` | World registry, rebuilt weekly by `registry.yml` (`python -m pipeline.registry`): one row per facility or project with status, location, operator and capacity where the source gives them, source URL and licence |
 | `data/registry/curated.csv` | Hand-added projects that the open datasets miss, mostly cancelled, proposed or in South America; every row needs a public `source_url` |
@@ -72,7 +73,8 @@ All logic is in `assets/js/metrics.js`.
 - **Water** (m³/yr) = IT energy × the operator's published WUE (else 0.36 L/kWh, LBNL's US average) + total energy × the zone's grid water intensity (12-month average of generation mix × Macknick 2012, `pipeline/water.py`).
 - **CO₂** = energy × the zone's average carbon intensity.
 - **Alternatives**: new solar, new wind, hydro or geothermal where available, and solar plus battery. Each pays the zone's network charge (tariff − wholesale, or 30% of the tariff where that gap is missing or not above zero) on top of its energy price.
-- **Score** = 60% cost saving + 20% carbon reduction + 15% water reduction (scaled by water stress) + 5% share of hours supplied.
+- **Score** = 60% cost saving + 20% carbon reduction + 15% water reduction (scaled by water stress) + 5% share supplied.
+- **Saving** = energy × share supplied × (tariff − alternative price). The share is a published capacity factor; solar plus battery uses an assumed 60%.
 
 ## Sources for the live version
 
