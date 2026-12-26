@@ -434,7 +434,7 @@
     const pct1 = (v) => `${(+v).toFixed(1)}%`;
     const parts = demand.filter((d) => d.kind === 'interconnection');
     document.getElementById('us-grid-demand').textContent = parts.length
-      ? `Average demand over the latest 24 hours: ${parts.map((d) => `${d.area} Interconnection ${fmt1(+d.avg_gw_24h)} GW`).join(', ')}. Data to ${EE.asOf(d3.min(parts, (d) => d.as_of))} UTC.` : '';
+      ? `Average demand over the latest 24 hours: ${parts.map((d) => `${d.area} Interconnection ${fmt1(+d.avg_gw_24h)} GW`).join(', ')}. Data to ${d3.min(parts, (d) => d.as_of).replace('T', ' ')}:00 UTC.` : '';
     document.getElementById('us-grid-rows').replaceChildren(...rows.map((d) => {
       const use = byArea.get(d.operator_code), tr = document.createElement('tr');
       [[names.get(d.zone) || d.zone, 1], [d.operator, 1], [d.interconnection, 1], [use ? fmt1(+use.avg_gw_24h) : 'n/a'], [d.nerc_winter_risk, 1], [d.nerc_long_term_risk.replace(/(\d{4})-(\d{4})/g, '$1–$2'), 1],
