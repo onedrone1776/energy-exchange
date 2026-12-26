@@ -1,0 +1,232 @@
+{
+ "model": "amazon/chronos-3-small",
+ "from": "2026-01-01",
+ "simple_methods": [
+  "latest day",
+  "same day last week",
+  "average of last week",
+  "median of last 30 days"
+ ],
+ "to": "2026-12-23",
+ "price": {
+  "days": 3497,
+  "miss": {
+   "model": 23.81,
+   "latest day": 28.27,
+   "same day last week": 32.21,
+   "average of last week": 29.3,
+   "median of last 30 days": 27.24
+  },
+  "miss_vs_best_simple_pct": -9.3,
+  "range_widening": 1.045,
+  "range_held_unwidened": 0.781,
+  "range_held_on_later_half": 0.74,
+  "series": {
+   "Brazil SE": {
+    "days": 345,
+    "model_miss": 8.2,
+    "best_simple": "average of last week",
+    "best_simple_miss": 10.46,
+    "shown": true
+   },
+   "DE-LU": {
+    "days": 357,
+    "model_miss": 37.95,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 39.69,
+    "shown": true
+   },
+   "ERCOT North": {
+    "days": 357,
+    "model_miss": 11.41,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 12.12,
+    "shown": true
+   },
+   "FR": {
+    "days": 357,
+    "model_miss": 36.61,
+    "best_simple": "latest day",
+    "best_simple_miss": 39.39,
+    "shown": true
+   },
+   "GB": {
+    "days": 357,
+    "model_miss": 27.72,
+    "best_simple": "latest day",
+    "best_simple_miss": 29.08,
+    "shown": true
+   },
+   "IT-North": {
+    "days": 357,
+    "model_miss": 15.78,
+    "best_simple": "latest day",
+    "best_simple_miss": 18.69,
+    "shown": true
+   },
+   "Mid-C": {
+    "days": 216,
+    "model_miss": 11.24,
+    "best_simple": "average of last week",
+    "best_simple_miss": 12.2,
+    "shown": true
+   },
+   "NL": {
+    "days": 356,
+    "model_miss": 34.56,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 36.01,
+    "shown": true
+   },
+   "NO2": {
+    "days": 357,
+    "model_miss": 24.54,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 26.62,
+    "shown": true
+   },
+   "PJM West": {
+    "days": 222,
+    "model_miss": 38.04,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 43.85,
+    "shown": true
+   },
+   "Palo Verde": {
+    "days": 216,
+    "model_miss": 10.5,
+    "best_simple": "average of last week",
+    "best_simple_miss": 11.71,
+    "shown": true
+   }
+  }
+ },
+ "carbon": {
+  "days": 5582,
+  "miss": {
+   "model": 32.2,
+   "latest day": 39.9,
+   "same day last week": 43.4,
+   "average of last week": 36.4,
+   "median of last 30 days": 36.2
+  },
+  "miss_vs_best_simple_pct": -8.0,
+  "range_widening": 0.966,
+  "range_held_unwidened": 0.844,
+  "range_held_on_later_half": 0.792,
+  "series": {
+   "AZPS": {
+    "days": 355,
+    "model_miss": 37.7,
+    "best_simple": "average of last week",
+    "best_simple_miss": 40.8,
+    "shown": true
+   },
+   "BPAT": {
+    "days": 357,
+    "model_miss": 6.0,
+    "best_simple": "average of last week",
+    "best_simple_miss": 6.2,
+    "shown": true
+   },
+   "CA-ON": {
+    "days": 357,
+    "model_miss": 19.2,
+    "best_simple": "average of last week",
+    "best_simple_miss": 22.6,
+    "shown": true
+   },
+   "CISO": {
+    "days": 357,
+    "model_miss": 28.8,
+    "best_simple": "average of last week",
+    "best_simple_miss": 32.3,
+    "shown": true
+   },
+   "DE": {
+    "days": 350,
+    "model_miss": 67.1,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 70.0,
+    "shown": true
+   },
+   "ERCO": {
+    "days": 357,
+    "model_miss": 39.3,
+    "best_simple": "average of last week",
+    "best_simple_miss": 42.4,
+    "shown": true
+   },
+   "ES": {
+    "days": 350,
+    "model_miss": 21.6,
+    "best_simple": "average of last week",
+    "best_simple_miss": 25.0,
+    "shown": true
+   },
+   "FR": {
+    "days": 349,
+    "model_miss": 7.8,
+    "best_simple": "latest day",
+    "best_simple_miss": 7.7,
+    "shown": false
+   },
+   "GB": {
+    "days": 310,
+    "model_miss": 72.7,
+    "best_simple": "average of last week",
+    "best_simple_miss": 74.9,
+    "shown": true
+   },
+   "IE": {
+    "days": 342,
+    "model_miss": 92.5,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 92.8,
+    "shown": true
+   },
+   "IT": {
+    "days": 349,
+    "model_miss": 26.3,
+    "best_simple": "latest day",
+    "best_simple_miss": 34.0,
+    "shown": true
+   },
+   "NL": {
+    "days": 335,
+    "model_miss": 65.1,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 68.2,
+    "shown": true
+   },
+   "NO": {
+    "days": 350,
+    "model_miss": 0.8,
+    "best_simple": "latest day",
+    "best_simple_miss": 0.8,
+    "shown": false
+   },
+   "PJM": {
+    "days": 357,
+    "model_miss": 17.0,
+    "best_simple": "latest day",
+    "best_simple_miss": 21.0,
+    "shown": true
+   },
+   "SE": {
+    "days": 350,
+    "model_miss": 5.8,
+    "best_simple": "average of last week",
+    "best_simple_miss": 6.1,
+    "shown": true
+   },
+   "SOCO": {
+    "days": 357,
+    "model_miss": 16.6,
+    "best_simple": "average of last week",
+    "best_simple_miss": 19.2,
+    "shown": true
+   }
+  }
+ }
+}

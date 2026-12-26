@@ -9,15 +9,16 @@
     water: { table: 'water', unit: 'L/kWh', fmt: d3.format(',.2f'), none: 'No water history for this zone yet.' }
   };
 
-  let zones, info, alertDoc;
+  let zones, info, alertDoc, outlookDoc;
   const tables = {};
   try {
     const names = ['prices', 'carbon', 'water', 'carbon_monthly', 'water_monthly'];
-    const [z, s, a, ...t] = await Promise.all([
+    const [z, s, a, o, ...t] = await Promise.all([
       d3.csv(EE.dataUrl('data/zones.csv')), d3.json(EE.dataUrl('data/history/series.json')), d3.json(EE.dataUrl('data/history/alerts.json')),
+      d3.json(EE.dataUrl('data/history/outlook.json')).catch(() => null),
       ...names.map((n) => d3.csv(EE.dataUrl(`data/history/${n}.csv`)))
     ]);
-    info = s; alertDoc = a;
+    info = s; alertDoc = a; outlookDoc = o;
     const seen = new Set();
     zones = z.filter((d) => EE.REGIONS.includes(d.region) && !seen.has(d.zone) && seen.add(d.zone));
     names.forEach((n, i) => { tables[n] = t[i]; });
@@ -28,7 +29,7 @@
   }
   const zoneName = new Map(zones.map((z) => [z.zone, z.zone_name]));
   const parse = d3.utcParse('%Y-%m-%d');
-  const dayText = d3.utcFormat('%-d %b %Y'), monthText = d3.utcFormat('%b %Y');
+  const dayText = d3.utcFormat('%-d %b %Y'), monthText = d3.utcFormat('%b %Y'), shortDay = d3.utcFormat('%-d %b');
 
   // [{ t: Date, v: number }] for one zone and metric, or null when there is none.
   const cache = new Map();
@@ -47,6 +48,15 @@
     return out;
   }
   const isMonthly = (metric, zone) => info[metric].zones[zone]?.every === 'month';
+
+  // The 7-day outlook for one zone, or null. It must start right after the last
+  // value on the chart: an outlook made before newer data came in is not shown.
+  function outlook(metric, zone) {
+    const meta = info[metric].zones[zone], got = meta && meta.every === 'day' && outlookDoc?.[metric]?.[meta.series];
+    const last = metric === 'price' ? info.price.series[meta.series].last : meta?.last;
+    if (!got || got.after !== last) return null;
+    return got.days.map((d) => ({ t: parse(d.date), v: d.mid, low: d.low, high: d.high }));
+  }
 
   // The median of the 30 days before the last point: the same rule as the alerts.
   function usual(pts, i = pts.length - 1) {
@@ -102,18 +112,18 @@
     const start = from(!anyDaily);
     const series = zs.map((z) => ({
       zone: z, name: zoneName.get(z), color: `var(--c${z === state.zone ? 0 : 1})`, monthly: isMonthly(metric, z),
-      pts: (points(metric, z) || []).filter((p) => p.t >= start)
+      pts: (points(metric, z) || []).filter((p) => p.t >= start), next: outlook(metric, z) || []
     })).filter((s) => s.pts.length);
     if (!series.length) { box.append(el('p', zs.some((z) => points(metric, z)) ? 'No values in this period. Choose a longer one.' : M.none, 'empty')); return; }
 
     const width = box.clientWidth || 600, height = metric === 'price' ? 320 : 240;
     const m = { t: 14, r: 14, b: 26, l: 46 };
-    const all = series.flatMap((s) => s.pts);
+    const all = series.flatMap((s) => [...s.pts, ...s.next]);
     const x = d3.scaleUtc().domain([start, Math.max(Date.now(), +d3.max(all, (p) => p.t))]).range([m.l, width - m.r]);
-    const hi = d3.max(all, (p) => p.v);
+    const hi = d3.max(all, (p) => p.high ?? p.v);
     // Round only the top of the scale, so a brief negative price does not open a large empty band below zero.
     const top = d3.nice(0, Math.max(target && target < hi * 2 ? target * 1.05 : 0, hi) || 1, 5)[1];
-    const y = d3.scaleLinear().domain([Math.min(0, d3.min(all, (p) => p.v) * 1.1), top]).range([height - m.b, m.t]);
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(all, (p) => p.low ?? p.v) * 1.1), top]).range([height - m.b, m.t]);
     const svg = d3.select(box).append('svg').attr('width', width).attr('height', height).attr('tabindex', 0).attr('role', 'img')
       .attr('aria-label', `${series.map((s) => s.name).join(' and ')}: ${metric} in ${M.unit}, ${dayText(d3.min(all, (p) => p.t))} to ${dayText(d3.max(all, (p) => p.t))}. Use the arrow keys to read values.`);
 
@@ -135,6 +145,12 @@
       const line = d3.line().x((p) => x(p.t)).y((p) => y(p.v));
       svg.append('g').selectAll('path').data(parts).join('path').attr('d', line)
         .style('fill', 'none').style('stroke', s.color).style('stroke-width', 2).style('stroke-linejoin', 'round').style('stroke-linecap', 'round');
+      if (s.next.length) {
+        // Dashed from the last real value on, with the likely range shaded.
+        const last = s.pts[s.pts.length - 1], ahead = [{ ...last, low: last.v, high: last.v }, ...s.next];
+        svg.append('path').attr('class', 'outlook-range').attr('d', d3.area().x((p) => x(p.t)).y0((p) => y(p.low)).y1((p) => y(p.high))(ahead)).style('fill', s.color).style('opacity', .18);
+        svg.append('path').attr('class', 'outlook-line').attr('d', line(ahead)).style('fill', 'none').style('stroke', s.color).style('stroke-width', 2).style('stroke-dasharray', '4 3');
+      }
       if (s.monthly || s.pts.length === 1) svg.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p.v)).attr('r', 4).style('fill', s.color).style('stroke', 'var(--panel)').style('stroke-width', 2);
     }
     if (runs) {
@@ -160,12 +176,13 @@
       at = Math.max(0, Math.min(stops.length - 1, i));
       const t = stops[at], px = x(t);
       cross.style('display', null); rule.attr('x1', px).attr('x2', px);
-      const values = series.map((s) => s.pts.find((p) => s.monthly ? monthText(p.t) === monthText(t) : +p.t === t));
+      const values = series.map((s) => [...s.pts, ...s.next].find((p) => s.monthly ? monthText(p.t) === monthText(t) : +p.t === t));
       dots.style('display', (s, k) => values[k] ? null : 'none').attr('cx', (s, k) => values[k] ? x(values[k].t) : 0).attr('cy', (s, k) => values[k] ? y(values[k].v) : 0);
       const rows = series.map((s, k) => {
         const row = el('div', null, 'row'), key = el('i', null, 'key');
         key.style.background = s.color;
-        row.append(key, el('b', values[k] ? `${M.fmt(values[k].v)}` : 'No value'), el('span', s.name + (s.monthly ? ' (month)' : ''), 'm'));
+        row.append(key, el('b', values[k] ? `${M.fmt(values[k].v)}` : 'No value'),
+          el('span', s.name + (s.monthly ? ' (month)' : '') + (values[k]?.high != null ? `, outlook (${M.fmt(values[k].low)} to ${M.fmt(values[k].high)})` : ''), 'm'));
         return row;
       });
       const run = runs?.find((r) => +parse(r.peak_day) === t);
@@ -200,6 +217,8 @@
       let text = `${zs.length > 1 ? zoneName.get(z) + ', ' : ''}${monthly ? monthText(last.t) : dayText(last.t)}`;
       if (u > 0) { const p = Math.round((last.v / u - 1) * 100); text += p ? ` · ${Math.abs(p)}% ${p > 0 ? 'above' : 'below'} the usual ${M.fmt(u)}` : ` · at the usual ${M.fmt(u)}`; }
       d.append(el('div', text, 'sub'));
+      const next = outlook(metric, z);
+      if (next) d.append(el('div', `Outlook ${shortDay(next[0].t)} to ${shortDay(next[next.length - 1].t)}: about ${M.fmt(d3.mean(next, (p) => p.v))} a day on average`, 'sub'));
       return [d];
     }));
   }
@@ -212,6 +231,10 @@
     });
     if (!parts.length) return '';
     if (metric === 'price') parts.push(`Red dots mark the peak of each price spike${zs.length > 1 ? ' in ' + zoneName.get(state.zone) : ''}.`);
+    if (metric !== 'water') {
+      const held = outlookDoc?.range_held_in_test?.[metric];
+      if (zs.some((z) => outlook(metric, z))) parts.push(`The dashed line is a computer forecast, not a published ${metric === 'price' ? 'price' : 'figure'}.` + (held ? ` In tests on past weeks, ${Math.round(held * 100)}% of days fell inside the shaded range.` : '') + (metric === 'price' ? ' It does not predict price spikes.' : ''));
+    }
     if (metric === 'carbon') parts.push('Lifecycle emissions per kWh generated.');
     if (metric === 'water') parts.push('Water evaporated at power plants, from typical rates per fuel. Hydropower reservoirs are left out. No grid publishes live water use.');
     return parts.join(' ');

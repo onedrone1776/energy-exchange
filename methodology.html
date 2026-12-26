@@ -90,6 +90,15 @@
       <li>The portal's site estimates use the 12-month average of these values.</li>
     </ul>
 
+    <h2 id="outlook">7-day outlook</h2>
+    <ul>
+      <li>The dashed line on the price and carbon charts is a forecast by <a href="https://github.com/amazon-science/chronos-forecasting">Chronos</a>, an open model from Amazon trained on many kinds of time series. It sees only the past daily values of that market. It does not know the weather, demand or planned outages. US hubs priced on weekdays get the next five weekdays.</li>
+      <li>We test the model by forecasting every week since January 2026 from the days before it, and comparing with what happened. A market gets an outlook only if the model came closer, on average, than each of four simple guesses: the latest day repeated, the same day last week, last week's average, and the median of the last 30 days. The <a href="data/baseline/outlook_test.json">test results</a> list every market.</li>
+      <li>The shaded range is the model's own range, adjusted until it held 80% of the real values in the test. The share shown under each chart is a stricter check: the range is tuned on the earlier half of the test and measured on the later half.</li>
+      <li>There is no outlook for markets with less than a year of history, data more than four days old, or monthly data. There is none for water.</li>
+      <li>The outlook does not predict price spikes, and price alerts do not use it. Do not base contracts or trades on it.</li>
+    </ul>
+
     <h2>Alternative energy score</h2>
     <p>Each site is compared with up to four alternatives: new solar, new wind, hydro or geothermal where the zone has it, and solar plus battery. The energy cost is the levelized cost of new plants without subsidies: what a plant must earn per MWh over its life to pay for itself. It is not a quoted contract price. Country figures come from IRENA's <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf">Renewable Power Generation Costs in 2025</a> (© IRENA), and US regional ones from Berkeley Lab's <a href="https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition">solar</a> and <a href="https://emp.lbl.gov/publications/land-based-wind-energy-technology-0">wind</a> reports. Where IRENA has no figure for a country, the average of its region is used and labelled Estimated. A battery adds US$35/MWh, Berkeley Lab's 2025 US figure. Each alternative still pays the zone's network charge, taken as the tariff minus the wholesale price. Where there is no wholesale price, or it is above the tariff (Norway and Turkey), that gap says nothing about the charge, so <b data-a="deliveryShare">30%</b> of the tariff is used.</p>
     <pre>Alternative price = new-build energy cost + (tariff − wholesale price)</pre>

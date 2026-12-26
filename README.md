@@ -11,7 +11,7 @@ A prototype website and portal that shows how data centers use electricity and w
 | `index.html` | Home: what the project measures and headline totals |
 | `portal.html` | Portal: region filter, search, totals, site map with region on/off switches and zoom, power premium by grid zone, top savings, sortable site table, CSV download |
 | `calculator.html` | Savings calculator: enter a location, size and power price to estimate yearly cost, energy, water and CO₂, and compare the price of new clean supply. Inputs are kept in the page address, so a result can be shared as a link |
-| `trends.html` | Trends and price alerts: daily price, carbon and water history per grid zone, comparison of two zones, current and past price spikes, a personal price alert (kept in the browser) and an RSS alert feed |
+| `trends.html` | Trends and price alerts: daily price, carbon and water history per grid zone, a 7-day outlook, comparison of two zones, current and past price spikes, a personal price alert (kept in the browser) and an RSS alert feed |
 | `methodology.html` | How every estimate and the alternative score are calculated |
 | `data.html` | Data downloads, field guide and the sources for the live version |
 | `registry.html` | World data center registry: every data center and project found in open sources, filterable by status (operating, under construction, planned, proposed or feasibility, cancelled, past), region and source |
@@ -61,6 +61,8 @@ The key ends up in the published page, as with any browser map key, which is why
 | `data/registry/datacenters.csv` | World registry, rebuilt weekly by `registry.yml` (`python -m pipeline.registry`): one row per facility or project with status, location, operator and capacity where the source gives them, source URL and licence |
 | `data/registry/curated.csv` | Hand-added projects that the open datasets miss, mostly cancelled, proposed or in South America; every row needs a public `source_url` |
 | `data/registry/duplicates.csv` | Pairs of records confirmed by hand to be one facility. The builder folds the second into the first; general rules in `pipeline/registry.py` handle the rest |
+| `data/history/outlook.json` | 7-day price and carbon outlook, written after each trends refresh by `python -m pipeline.forecast` with Amazon's open Chronos model (Apache 2.0, runs on the GitHub runner, no key) |
+| `data/baseline/outlook_test.json` | How that model did on every week of 2026 against simple guesses. Decides which markets get an outlook and how wide the range is. Re-run with `python -m pipeline.forecast --test` after changing the model |
 | `data/history/` | Trends since January 2025, refreshed twice a day by `history.yml` (`python -m pipeline.history`; add `--backfill` to rebuild): `prices.csv`, `carbon.csv`, `water.csv` (daily), `carbon_monthly.csv`, `water_monthly.csv` (Ember zones), `series.json` (source, licence and zones of each series), `alerts.json` and `alerts.xml` (price spikes, as data and as an RSS feed) |
 | `data/geo/countries-50m.json` | Country boundaries from Natural Earth 1:50m (public domain), as TopoJSON from the world-atlas package (ISC licence); drawn in the Natural Earth projection |
 
