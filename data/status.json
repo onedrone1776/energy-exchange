@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-25T23:02:15Z",
+  "run_at": "2026-12-26T03:06:32Z",
   "providers": [
     {
       "name": "Ember",
@@ -36,23 +36,23 @@
       "status": "failed",
       "values": 0,
       "errors": [
-        "IE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "IE generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "GB generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "NL price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NL&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "NL generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "DE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "DE generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "FR price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=FR&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "FR generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "SE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "SE generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "NO price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "NO generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "ES price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "ES generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "IT price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-11-25T23%3A00Z&end=2026-12-25T23%3A00Z",
-        "IT generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-18T23%3A00Z&end=2026-12-25T23%3A00Z"
+        "IE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "IE generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "GB generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "NL price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NL&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "NL generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "DE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "DE generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "FR price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=FR&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "FR generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "SE price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "SE generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "NO price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "NO generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "ES price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "ES generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "IT price: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-11-26T03%3A00Z&end=2026-12-26T03%3A00Z",
+        "IT generation: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-19T03%3A00Z&end=2026-12-26T03%3A00Z"
       ]
     },
     {
