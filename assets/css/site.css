@@ -170,3 +170,30 @@ summary { cursor: pointer; font-weight: 600; }
 .toolbar select { min-width: 0; max-width: min(100%, 280px); }
 main.wrap { padding-top: 32px; padding-bottom: 64px; }
 .chart .halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Savings calculator */
+.calc { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; }
+.calc-results { min-width: 0; }
+.calc-results .kpis { margin-top: 16px; }
+.calc-results .kpi-value { font-size: 28px; }
+.calc-results .section { margin-top: 16px; }
+.field { margin: 0 0 18px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.field select, .field input[type="number"] { width: 100%; }
+.field input[aria-invalid="true"] { border-color: var(--bad); }
+.field-err { color: var(--bad); font-size: 13px; margin: 6px 0 0; }
+.calc-form summary { font-size: 14px; }
+.calc-form details .field:first-of-type { margin-top: 16px; }
+.calc-actions { align-items: center; margin: 18px 0 0; }
+.answer h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.25; }
+.answer p { margin: 0; }
+.calc .chart { min-height: 0; }
+.key-v { width: 2px; height: 14px; background: var(--fg); display: inline-block; }
+#options th, #sources th { cursor: default; }
+#sources td:last-child { white-space: normal; min-width: 220px; }
+@media (max-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .calc-results .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calc-results .kpis .card { padding: 14px; }
+  .calc-results .kpi-value { font-size: 24px; white-space: normal; }
+}

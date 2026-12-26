@@ -130,6 +130,57 @@
     return { countries, borders };
   }
 
+  // Network charges, tax and supplier margin per MWh, paid on top of energy
+  // whoever generates it: the tariff minus the wholesale price over the same
+  // period where it is known, otherwise minus the current wholesale price.
+  // Where that gap is missing or not above zero it says nothing about the
+  // charge, so a typical share of the tariff stands in for it.
+  function deliveryCharge(z) {
+    const tariff = +z.tariff_usd_mwh;
+    if (hasValue(z.wholesale_usd_mwh)) {
+      const gap = tariff - +(z.wholesale_same_period_usd_mwh || z.wholesale_usd_mwh);
+      if (gap > 0) return { usd_mwh: gap, assumed: false };
+    }
+    return { usd_mwh: tariff * ASSUMPTIONS.deliveryShare, assumed: true };
+  }
+
+  // New clean supply available in a zone, with its price including delivery.
+  function cleanOptions(z, delivery) {
+    const opts = [
+      { key: 'solar', label: 'New solar', energy: +z.solar_ppa_usd_mwh },
+      { key: 'wind', label: 'New wind', energy: +z.wind_ppa_usd_mwh },
+      { key: 'storage', label: 'Solar plus battery', energy: +z.solar_ppa_usd_mwh + ASSUMPTIONS.storageAdder }
+    ];
+    if (z.firm_clean) opts.push({ key: 'firm', label: z.firm_clean, energy: +z.firm_clean_usd_mwh });
+    return opts.map((o) => ({ ...o, price: o.energy + delivery }));
+  }
+
+  // The savings calculator: one data center described by the visitor.
+  // input: it_mw, utilisation (0 to 1), pue, wue (L/kWh of IT energy),
+  // price and delivery (US$/MWh). Yearly results in MWh, US$, m³ and tonnes.
+  function estimate(z, input) {
+    const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh;
+    const itMwh = input.it_mw * input.utilisation * 8760, mwh = itMwh * input.pue;
+    const options = cleanOptions(z, input.delivery).map((o) => {
+      const alt = ALTERNATIVES[o.key], covered = mwh * alt.hours;
+      return {
+        ...o, hours: alt.hours,
+        cleaner: alt.ci < ci,
+        // Only on the energy the option can supply itself; the rest is bought as now.
+        saving_usd: covered * (input.price - o.price),
+        co2_saved_t: covered * (ci - alt.ci) / 1000,
+        water_saved_m3: alt.water == null ? null : covered * (wi - alt.water)
+      };
+    }).sort((a, b) => a.price - b.price);
+    return {
+      mwh, cost_usd: mwh * input.price,
+      // 1 L/kWh is 1 m³/MWh
+      water_onsite_m3: itMwh * input.wue, water_grid_m3: mwh * wi,
+      co2_t: mwh * ci / 1000,
+      options, best: options.find((o) => o.cleaner) || null
+    };
+  }
+
   function computeSites(sites, zones, region) {
     const A = ASSUMPTIONS, W = A.weights;
     const byZone = new Map(zones.map((z) => [z.zone, z]));
@@ -152,17 +203,10 @@
       const wueKnown = s.wue_l_kwh != null && s.wue_l_kwh !== '';
       const wue = wueKnown ? +s.wue_l_kwh : A.wueOnsite;
       const onsite = itMwh * wue / 1000, gridWater = mwh * wi / 1000;
-      // Network, tax and supplier margin on top of energy; never below zero.
       // The premium compares the tariff with the wholesale price over the same
       // period where it is known; otherwise with the current wholesale price.
       const ref = z.wholesale_same_period_usd_mwh ? +z.wholesale_same_period_usd_mwh : wholesale;
-      const delivery = hasValue(z.wholesale_usd_mwh) ? Math.max(0, tariff - ref) : tariff * A.deliveryShare;
-      const opts = [
-        { key: 'solar', label: 'New solar', price: +z.solar_ppa_usd_mwh + delivery },
-        { key: 'wind', label: 'New wind', price: +z.wind_ppa_usd_mwh + delivery },
-        { key: 'storage', label: 'Solar plus battery', price: +z.solar_ppa_usd_mwh + A.storageAdder + delivery }
-      ];
-      if (z.firm_clean) opts.push({ key: 'firm', label: z.firm_clean, price: +z.firm_clean_usd_mwh + delivery });
+      const opts = cleanOptions(z, deliveryCharge(z).usd_mwh);
       for (const o of opts) {
         const alt = ALTERNATIVES[o.key];
         const altWater = alt.water == null ? wi : alt.water;
@@ -233,5 +277,5 @@
   // Names of the open sources behind the world registry.
   const REGISTRY_SOURCES = { osm: 'OpenStreetMap', wikidata: 'Wikidata', epoch: 'Epoch AI', africa: 'Data Landscapers', dcatlas: 'Data Center Atlas', compute: 'Compute Atlas', curated: 'Cited report' };
 
-  window.EE = { REGISTRY_SOURCES, dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  window.EE = { deliveryCharge, estimate, REGISTRY_SOURCES, dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();
