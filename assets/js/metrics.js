@@ -47,10 +47,14 @@
 
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa', 'Asia-Pacific'];
 
+  // hours: share of a year's power a plant sized to the site's demand supplies.
+  // Solar, wind, hydro and geothermal use published capacity factors per zone
+  // (data/baseline/capacity_factors.csv). No published figure was found for solar
+  // with a battery of the size priced here, so its share is an assumption.
   const ALTERNATIVES = {
-    solar:   { label: 'New solar',          ci: 48, water: 0.004, hours: 0.25, color: 0 },
-    wind:    { label: 'New wind',           ci: 11, water: 0, hours: 0.35, color: 1 },
-    firm:    { label: 'Hydro or geothermal', ci: 24, water: null, hours: 0.90, color: 2 },
+    solar:   { label: 'New solar',          ci: 48, water: 0.004, color: 0 },
+    wind:    { label: 'New wind',           ci: 11, water: 0, color: 1 },
+    firm:    { label: 'Hydro or geothermal', ci: 24, water: null, color: 2 },
     storage: { label: 'Solar plus battery', ci: 55, water: 0.005, hours: 0.60, color: 3 }
   };
 
@@ -62,13 +66,27 @@
   const dataUrl = (path) => path + version;
 
   async function loadData() {
-    const [sites, zones] = await Promise.all([
+    const [sites, zones, factors] = await Promise.all([
       d3.csv(dataUrl(base + 'sites.csv')),
-      d3.csv(dataUrl(base + 'zones.csv'))
+      d3.csv(dataUrl(base + 'zones.csv')),
+      d3.csv(dataUrl(base + 'baseline/capacity_factors.csv'))
     ]);
+    addHours(zones, factors);
     // A zone just added has no figures until the next data run: leave it and its sites out until then.
     const ready = zones.filter((z) => hasValue(z.tariff_usd_mwh) && hasValue(z.carbon_g_kwh) && hasValue(z.grid_water_l_kwh));
     return { sites, zones: ready };
+  }
+
+  // Gives each zone its supply shares: z.hours.wind = { share, note }.
+  function addHours(zones, factors) {
+    const byZone = d3.group(factors, (f) => f.zone);
+    zones.forEach((z) => {
+      z.hours = { storage: { share: ALTERNATIVES.storage.hours, note: 'Assumed: no published figure found' } };
+      (byZone.get(z.zone) || []).forEach((f) => {
+        const [kind, area] = f.covers.split(': ');
+        z.hours[f.technology] = { share: +f.percent / 100, note: `${f.source} (${area}), ${kind === 'own' ? LABELS.reported : LABELS.estimated}, ${f.period}` };
+      });
+    });
   }
 
   // Run report written by the hourly data job; null when it is missing.
@@ -145,7 +163,8 @@
     return { usd_mwh: tariff * ASSUMPTIONS.deliveryShare, assumed: true };
   }
 
-  // New clean supply available in a zone, with its price including delivery.
+  // New clean supply available in a zone, with its price including delivery and
+  // the share of hours it can supply. An option without a share is left out.
   function cleanOptions(z, delivery) {
     const opts = [
       { key: 'solar', label: 'New solar', energy: +z.solar_ppa_usd_mwh },
@@ -153,7 +172,7 @@
       { key: 'storage', label: 'Solar plus battery', energy: +z.solar_ppa_usd_mwh + ASSUMPTIONS.storageAdder }
     ];
     if (z.firm_clean) opts.push({ key: 'firm', label: z.firm_clean, energy: +z.firm_clean_usd_mwh });
-    return opts.map((o) => ({ ...o, price: o.energy + delivery }));
+    return opts.filter((o) => z.hours[o.key]).map((o) => ({ ...o, price: o.energy + delivery, hours: z.hours[o.key].share }));
   }
 
   // The savings calculator: one data center described by the visitor.
@@ -163,9 +182,9 @@
     const ci = +z.carbon_g_kwh, wi = +z.grid_water_l_kwh;
     const itMwh = input.it_mw * input.utilisation * 8760, mwh = itMwh * input.pue;
     const options = cleanOptions(z, input.delivery).map((o) => {
-      const alt = ALTERNATIVES[o.key], covered = mwh * alt.hours;
+      const alt = ALTERNATIVES[o.key], covered = mwh * o.hours;
       return {
-        ...o, hours: alt.hours,
+        ...o,
         cleaner: alt.ci < ci,
         // Only on the energy the option can supply itself; the rest is bought as now.
         saving_usd: covered * (input.price - o.price),
@@ -214,7 +233,7 @@
         const cs = Math.max(0, (tariff - o.price) / tariff);
         const cr = ci > 0 ? Math.max(0, (ci - alt.ci) / ci) : 0;
         const wr = wi > 0 ? Math.max(0, (wi - altWater) / wi) * (0.5 + stress / 10) : 0;
-        o.score = 100 * (W.cost * cs + W.carbon * cr + W.water * wr + W.hours * alt.hours);
+        o.score = 100 * (W.cost * cs + W.carbon * cr + W.water * wr + W.hours * o.hours);
       }
       const best = opts.reduce((a, b) => (b.score > a.score ? b : a));
       out.push({
@@ -235,7 +254,9 @@
         water_stress: stress, water_stress_source: s.water_stress ? 'WRI Aqueduct 4.0' : 'Not looked up yet',
         best_alt: best.label, best_key: best.key,
         alt_price: Math.round(best.price),
-        saving_musd: r1(mwh * (tariff - best.price) / 1e6),
+        // Only on the power the option can supply itself, as in the calculator.
+        alt_hours_pct: Math.round(best.hours * 100),
+        saving_musd: r1(mwh * best.hours * (tariff - best.price) / 1e6),
         score: Math.round(best.score)
       });
     }
@@ -278,5 +299,5 @@
   // Names of the open sources behind the world registry.
   const REGISTRY_SOURCES = { osm: 'OpenStreetMap', wikidata: 'Wikidata', epoch: 'Epoch AI', africa: 'Data Landscapers', dcatlas: 'Data Center Atlas', compute: 'Compute Atlas', curated: 'Cited report' };
 
-  window.EE = { deliveryCharge, estimate, REGISTRY_SOURCES, dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  window.EE = { addHours, deliveryCharge, estimate, REGISTRY_SOURCES, dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();

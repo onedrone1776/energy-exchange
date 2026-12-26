@@ -59,7 +59,7 @@
 
   let current = [];
   document.getElementById('download').addEventListener('click', () => {
-    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'capacity_basis', 'capacity_source', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'tariff_vs_median_pct', 'water_km3', 'water_onsite_km3', 'water_grid_km3', 'wue_l_kwh', 'wue_basis', 'wue_source', 'grid_water_l_kwh', 'grid_water_source', 'co2_kt', 'best_alt', 'alt_price', 'saving_musd', 'score'];
+    const cols = ['site_id', 'site', 'operator', 'city', 'zone', 'zone_name', 'region', 'it_mw', 'capacity_basis', 'capacity_source', 'pue', 'energy_gwh', 'cost_musd', 'premium_pct', 'tariff_vs_median_pct', 'water_km3', 'water_onsite_km3', 'water_grid_km3', 'wue_l_kwh', 'wue_basis', 'wue_source', 'grid_water_l_kwh', 'grid_water_source', 'co2_kt', 'best_alt', 'alt_price', 'alt_hours_pct', 'saving_musd', 'score'];
     const blob = new Blob([d3.csvFormat(current, cols)], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -104,7 +104,7 @@
     [`Premium ${EE.pctText(d.premium_pct)} · tariff ${EE.vsMedianText(d.tariff_vs_median_pct)}`, ''],
     [`Water ${upTo(d)}${fmt(d.water_km3)}k m³/yr`, ''],
     [`Water: ${fmt1(d.water_onsite_km3)}k cooling (${WUE_WORDS[d.wue_basis] || d.wue_basis}), ${fmt1(d.water_grid_km3)}k power generation`, 'm'],
-    [`Best: ${d.best_alt} at $${d.alt_price}/MWh, saves $${fmt1(d.saving_musd)}M/yr`, '']
+    [`Best: ${d.best_alt} at $${d.alt_price}/MWh for ${d.alt_hours_pct}% of its power, saves $${fmt1(d.saving_musd)}M/yr`, '']
   ];
 
   // What the registry holds for a small dot; more: how many others share its spot.
@@ -410,7 +410,7 @@
       take.textContent = 'No sites match this filter.';
     } else {
       take.textContent = `Across ${fmt(t.sites)} sites, estimated energy use is ${fmt1(t.energy_twh)} TWh a year, costing about $${fmt(t.cost_musd)}M. ` +
-        (z[0].premium_pct == null ? 'Moving' : `${z[0].zone_name} has the highest power premium at ${z[0].premium_pct}%, and moving`) + ` every site to its best alternative could save about $${fmt(t.saving_musd)}M a year.`;
+        (z[0].premium_pct == null ? 'Buying' : `${z[0].zone_name} has the highest power premium at ${z[0].premium_pct}%, and buying`) + ` what each site's best alternative can supply could save about $${fmt(t.saving_musd)}M a year.`;
     }
     drawMap(document.getElementById('map'), rows);
     drawPremium(document.getElementById('premium'), z.slice(0, PREMIUM_ROWS));

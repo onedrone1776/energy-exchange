@@ -17,6 +17,8 @@ on:
     paths:
       - pipeline/config.py
       - pipeline/history.py
+      - pipeline/forecast.py
+      - pipeline/requirements-forecast.txt
       - .github/workflows/history.yml
 
 permissions:
@@ -51,6 +53,19 @@ jobs:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
         run: python -m pipeline.history ${{ inputs.backfill && '--backfill' || '' }}
+      # The 7-day outlook. If it fails, the trends still update, and the page hides
+      # an outlook that does not start right after its latest value.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: outlook-model-${{ hashFiles('pipeline/forecast.py') }}
+      - name: Forecast the next 7 days
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r pipeline/requirements-forecast.txt
+          python -m pipeline.forecast
       - name: Commit the history
         id: commit
         run: |
