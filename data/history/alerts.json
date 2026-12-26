@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T20:22:16Z",
+ "generated_at": "2026-12-26T20:40:36Z",
  "rule": {
   "spike_times_usual": 1.5,
   "severe_times_usual": 2.0,
@@ -398,6 +398,22 @@
    "active": false
   },
   {
+   "series": "CAISO NP15",
+   "name": "CAISO NP15 hub (northern California)",
+   "zones": [
+    "US-CA"
+   ],
+   "start": "2026-10-05",
+   "end": "2026-10-06",
+   "days": 2,
+   "peak_usd_mwh": 77.5,
+   "peak_day": "2026-10-05",
+   "usual_usd_mwh": 43.4,
+   "above_pct": 79,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -559,6 +575,22 @@
    "usual_usd_mwh": 59.9,
    "above_pct": 67,
    "level": "spike",
+   "active": false
+  },
+  {
+   "series": "CAISO NP15",
+   "name": "CAISO NP15 hub (northern California)",
+   "zones": [
+    "US-CA"
+   ],
+   "start": "2026-09-09",
+   "end": "2026-09-09",
+   "days": 1,
+   "peak_usd_mwh": 92.0,
+   "peak_day": "2026-09-09",
+   "usual_usd_mwh": 44.7,
+   "above_pct": 106,
+   "level": "severe",
    "active": false
   },
   {
@@ -774,6 +806,22 @@
    "active": false
   },
   {
+   "series": "CAISO NP15",
+   "name": "CAISO NP15 hub (northern California)",
+   "zones": [
+    "US-CA"
+   ],
+   "start": "2026-07-20",
+   "end": "2026-07-22",
+   "days": 3,
+   "peak_usd_mwh": 52.1,
+   "peak_day": "2026-07-21",
+   "usual_usd_mwh": 29.2,
+   "above_pct": 79,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -836,6 +884,22 @@
    "peak_day": "2026-07-15",
    "usual_usd_mwh": 34.5,
    "above_pct": 85,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "CAISO NP15",
+   "name": "CAISO NP15 hub (northern California)",
+   "zones": [
+    "US-CA"
+   ],
+   "start": "2026-07-13",
+   "end": "2026-07-15",
+   "days": 3,
+   "peak_usd_mwh": 45.5,
+   "peak_day": "2026-07-14",
+   "usual_usd_mwh": 24.3,
+   "above_pct": 87,
    "level": "spike",
    "active": false
   },
@@ -1236,6 +1300,22 @@
    "active": false
   },
   {
+   "series": "CAISO NP15",
+   "name": "CAISO NP15 hub (northern California)",
+   "zones": [
+    "US-CA"
+   ],
+   "start": "2026-05-11",
+   "end": "2026-05-11",
+   "days": 1,
+   "peak_usd_mwh": 31.9,
+   "peak_day": "2026-05-11",
+   "usual_usd_mwh": 15.0,
+   "above_pct": 112,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "DE-LU",
    "name": "Germany",
    "zones": [
@@ -1478,6 +1558,22 @@
    "active": false
   },
   {
+   "series": "CAISO NP15",
+   "name": "CAISO NP15 hub (northern California)",
+   "zones": [
+    "US-CA"
+   ],
+   "start": "2026-03-20",
+   "end": "2026-03-20",
+   "days": 1,
+   "peak_usd_mwh": 53.9,
+   "peak_day": "2026-03-20",
+   "usual_usd_mwh": 22.2,
+   "above_pct": 143,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -1672,6 +1768,22 @@
    "peak_day": "2026-01-26",
    "usual_usd_mwh": 20.7,
    "above_pct": 184,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "CAISO NP15",
+   "name": "CAISO NP15 hub (northern California)",
+   "zones": [
+    "US-CA"
+   ],
+   "start": "2026-01-23",
+   "end": "2026-01-27",
+   "days": 5,
+   "peak_usd_mwh": 69.0,
+   "peak_day": "2026-01-26",
+   "usual_usd_mwh": 32.7,
+   "above_pct": 111,
    "level": "severe",
    "active": false
   },
