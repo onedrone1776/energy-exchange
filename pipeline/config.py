@@ -7,7 +7,8 @@ value, or stays blank.
 """
 from datetime import date
 
-# EIA-930 balancing authority codes (United States)
+# EIA-930 balancing authority codes (United States). California and Texas are
+# read from CAISO and ERCOT; EIA-930 stands in when those feeds are down.
 EIA_RESPONDENT = {
     "US-VA": "PJM",
     "US-IL": "PJM",
@@ -20,12 +21,17 @@ EIA_RESPONDENT = {
 }
 
 # ICE trading hub (EIA wholesale data) used for each US zone's wholesale
-# price. Georgia has no traded hub, so it has no wholesale price.
+# price. California uses CAISO's own day-ahead price and Texas ERCOT's.
+# Georgia has no traded hub: its price comes from Southern Company's filing
+# with FERC (data/baseline/published_prices.csv).
 ICE_HUB = {
     "US-VA": "PJM West", "US-OH": "PJM West", "US-IL": "PJM West",
-    "US-TX": "ERCOT North", "US-OR": "Mid-C", "US-AZ": "Palo Verde",
-    "US-CA": "NP-15",   # Santa Clara is in northern California
+    "US-OR": "Mid-C", "US-AZ": "Palo Verde",
 }
+
+# US zones whose generation mix comes from the grid operator: series name
+# in data/history, and the EIA-930 code that fills days the operator's feed missed.
+ISO_MIX = {"US-CA": ("CAISO", "CISO"), "US-TX": ("ERCOT", "ERCO")}
 
 # EIA retail sales: state used for each US zone's industrial tariff
 EIA_STATE = {

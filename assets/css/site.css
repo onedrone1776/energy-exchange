@@ -95,6 +95,8 @@ th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; 
 th[aria-sort="ascending"]::after { content: " ▲"; font-size: 10px; }
 th[aria-sort="descending"]::after { content: " ▼"; font-size: 10px; }
 .t-left { text-align: left; }
+.plain th { cursor: default; white-space: normal; vertical-align: bottom; }
+.plain td { white-space: normal; min-width: 72px; }
 
 .prose { max-width: 75ch; }
 .prose td { white-space: normal; vertical-align: top; }

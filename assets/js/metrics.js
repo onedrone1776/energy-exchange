@@ -31,9 +31,10 @@
     return known && !/national average/.test(z.wholesale_same_period_usd_mwh_source || '') ? known : '';
   }
   // Zones whose premium is comparable but needs context to read correctly.
-  // Source: Statistics Norway, electricity prices, 3rd quarter 2026
+  // Norway's source: Statistics Norway, electricity prices, 3rd quarter 2026
   // (https://www.ssb.no/en/energi-og-industri/energi/statistikk/elektrisitetspriser).
   const PREMIUM_CONTEXT = {
+    'US-GA': 'The Southeast has no open wholesale market. The wholesale figure is the hourly cost of the last power plant needed, which Southern Company files with FERC once a year; it covers 2025, while the tariff covers the latest 12 months.',
     NO: 'Likely reason for a negative premium: large Norwegian users buy mostly on fixed and long-term contracts. Statistics Norway reports energy-intensive industry paid 46.3 øre/kWh on average in Q3 2026, against 102.0 øre on spot-linked contracts.'
   };
   const premiumNote = (z) => notComparable(z) || PREMIUM_CONTEXT[z.zone] || '';
@@ -106,7 +107,7 @@
   const LABELS = { live: 'Live', reported: 'Reported', estimated: 'Estimated', modelled: 'Modelled', stale: 'Stale (not refreshed for 48 hours)' };
 
   // First word of each automatic feed's source text; anything else is a hand-kept published price.
-  const FEEDS = ['EIA', 'EIA-930', 'ICE', 'Energy-Charts', 'ENTSO-E', 'Ember', 'Eurostat', 'IESO', 'Hydro-Quebec', 'JEPX', 'EMI', 'AEMO', 'ERCOT', 'Elexon', 'ONS', 'IRENA', 'Berkeley', 'Electricity'];
+  const FEEDS = ['EIA', 'EIA-930', 'ICE', 'Energy-Charts', 'ENTSO-E', 'Ember', 'Eurostat', 'IESO', 'Hydro-Quebec', 'JEPX', 'EMI', 'AEMO', 'CAISO', 'ERCOT', 'FERC', 'Elexon', 'ONS', 'IRENA', 'Berkeley', 'Electricity'];
 
   // How many zone values are current rather than stale.
   function freshness(zones) {

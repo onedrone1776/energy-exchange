@@ -3,7 +3,7 @@
 
 Gives two things:
 - the latest 30-day average for zones whose market is only read by the history
-  job (Texas, Ontario, Great Britain and Brazil);
+  job (California, Texas, Ontario, Great Britain and Brazil);
 - the average over the period a zone's tariff covers, so the premium compares
   the two over the same months.
 """
@@ -14,6 +14,7 @@ from . import Update
 DAYS = 30
 # zone: (column of prices.csv, source text)
 LATEST = {
+    "US-CA": ("CAISO NP15", "CAISO day-ahead price, NP15 hub"),
     "US-TX": ("ERCOT North", "ERCOT day-ahead price, North hub"),
     "CA-ON": ("Ontario", "IESO day-ahead price"),
     "GB": ("GB", "Elexon market index price"),
@@ -26,7 +27,7 @@ TRAILING_YEAR = {
     "US-OH": ("PJM West", "ICE next-day peak, PJM West"),
     "US-OR": ("Mid-C", "ICE next-day peak, Mid-C"),
     "US-AZ": ("Palo Verde", "ICE next-day peak, Palo Verde"),
-    "US-CA": ("NP-15", "ICE next-day peak, NP-15"),
+    "US-CA": LATEST["US-CA"],
     "US-TX": LATEST["US-TX"],
 }
 

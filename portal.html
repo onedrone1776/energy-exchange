@@ -84,6 +84,28 @@
       </section>
     </div>
 
+    <section class="card section" id="us-grid" aria-labelledby="us-grid-title" hidden>
+      <h2 id="us-grid-title">US grid: demand, reliability and new supply</h2>
+      <p class="sub" id="us-grid-demand"></p>
+      <div class="table-wrap">
+        <table class="plain">
+          <thead><tr>
+            <th class="t-left">Grid zone</th>
+            <th class="t-left">Grid operator</th>
+            <th class="t-left">Interconnection</th>
+            <th>Operator's demand, GW</th>
+            <th class="t-left">NERC risk this winter</th>
+            <th class="t-left">NERC risk 2026 to 2030</th>
+            <th>Spare capacity 2027</th>
+            <th>Spare capacity 2030 (target)</th>
+            <th>New supply waiting, GW (with a grid agreement)</th>
+          </tr></thead>
+          <tbody id="us-grid-rows"></tbody>
+        </table>
+      </div>
+      <p class="sub">Demand is the average of the latest 24 hours (EIA-930). Risk of supply shortfalls and spare capacity (the anticipated reserve margin) are for the whole NERC area around the zone, from NERC's <a href="https://www.nerc.com/globalassets/programs/rapa/ra/2026-2027_wra.pdf">2026–2027 winter</a> and <a href="https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf">2025 long-term</a> assessments. New supply is all generation and storage waiting to connect in the zone's region at the end of 2025, from Berkeley Lab's <a href="https://eta-publications.lbl.gov/publications/us-interconnection-queue-data-0">Queued Up 2026</a> (CC BY 4.0); most proposed projects end up withdrawn. Rows that share an area show the same figures.</p>
+    </section>
+
     <section class="card section" aria-labelledby="table-title">
       <h2 id="table-title">All sites</h2>
       <p class="sub" id="table-count"></p>

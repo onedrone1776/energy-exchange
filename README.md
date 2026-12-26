@@ -58,12 +58,12 @@ The key ends up in the published page, as with any browser map key, which is why
 | `data/baseline/clean_power_costs.csv` | Levelized cost of new solar, wind, hydro and geothermal power per zone (IRENA and Berkeley Lab), updated by hand once a year |
 | `data/baseline/capacity_factors.csv` | Share of a site's power that new solar, wind, hydro and geothermal can supply: published capacity factors per zone (IRENA and Berkeley Lab), updated by hand once a year |
 | `data/baseline/published_prices.csv` | Hand-kept prices for countries without a free price feed, in the currency published, each with its source, period and limits. Edit a line to update a price |
+| `data/baseline/us_grid.csv` | For each US zone: grid operator, interconnection, NERC risk ratings and reserve margins, and new supply waiting to connect (Berkeley Lab). Updated by hand when NERC (each season, and yearly) or Berkeley Lab (yearly) publishes |
+| `data/us_demand.csv` | Demand on the three US interconnections and at each US grid operator, from EIA-930, refreshed by the hourly data job |
 | `data/registry/datacenters.csv` | World registry, rebuilt weekly by `registry.yml` (`python -m pipeline.registry`): one row per facility or project with status, location, operator and capacity where the source gives them, source URL and licence |
 | `data/registry/curated.csv` | Hand-added projects that the open datasets miss, mostly cancelled, proposed or in South America; every row needs a public `source_url` |
 | `data/registry/duplicates.csv` | Pairs of records confirmed by hand to be one facility. The builder folds the second into the first; general rules in `pipeline/registry.py` handle the rest |
-| `data/history/outlook.json` | 7-day price and carbon outlook, written after each trends refresh by `python -m pipeline.forecast` with Amazon's open Chronos model (Apache 2.0, runs on the GitHub runner, no key) |
-| `data/baseline/outlook_test.json` | How that model did on every week of 2026 against simple guesses. Decides which markets get an outlook and how wide the range is. Re-run with `python -m pipeline.forecast --test` after changing the model |
-| `data/history/` | Trends since January 2025, refreshed twice a day by `history.yml` (`python -m pipeline.history`; add `--backfill` to rebuild): `prices.csv`, `carbon.csv`, `water.csv` (daily), `carbon_monthly.csv`, `water_monthly.csv` (Ember zones), `series.json` (source, licence and zones of each series), `alerts.json` and `alerts.xml` (price spikes, as data and as an RSS feed) |
+| `data/history/` | Trends since January 2025, refreshed twice a day by `history.yml` (`python -m pipeline.history`; add `--backfill` to rebuild): `prices.csv`, `carbon.csv`, `water.csv` (daily), `carbon_monthly.csv`, `water_monthly.csv` (Ember zones), `recent_mix.csv` (daily generation by fuel in California and Texas, last 40 days, read by the hourly job), `series.json` (source, licence and zones of each series), `alerts.json` and `alerts.xml` (price spikes, as data and as an RSS feed) |
 | `data/geo/countries-50m.json` | Country boundaries from Natural Earth 1:50m (public domain), as TopoJSON from the world-atlas package (ISC licence); drawn in the Natural Earth projection |
 
 ## Methodology
@@ -102,13 +102,14 @@ A value that could not be refreshed keeps its last good value. The portal and th
 | Provider | Zones | Fields | Key (repository secret) | Cost |
 | --- | --- | --- | --- | --- |
 | [Ember](https://ember-energy.org/data/api/) | Countries outside the live feeds (Latin America, Africa, Middle East, GB, Mexico) | Carbon intensity, renewable share (monthly) | `EMBER_API_KEY` | Free |
-| [EIA-930](https://www.eia.gov/opendata/register.php) | US balancing authorities | Renewable share (live), carbon intensity (estimated from the mix) | `EIA_API_KEY` | Free |
+| CAISO and ERCOT (`pipeline/providers/us_iso.py`) | California, Texas | Renewable share (live), carbon intensity (estimated from the mix). Their day-ahead prices come through Price history | None needed | Free |
+| [EIA-930](https://www.eia.gov/opendata/register.php) | US balancing authorities; backup for California and Texas | Renewable share (live), carbon intensity (estimated from the mix), demand by interconnection (`data/us_demand.csv`) | `EIA_API_KEY` | Free |
 | [Energy-Charts](https://api.energy-charts.info) (Fraunhofer ISE) | Ireland, GB, Netherlands, Germany, France, Sweden, Norway, Spain, Italy | Day-ahead price in US$ (ECB rate) where its licence allows public use, renewable share, carbon (estimated) | None needed | Free, CC BY 4.0: credit energy-charts.info |
 | [Ember European prices](https://ember-energy.org/data/european-wholesale-electricity-price-data/) | Austria, Denmark, Finland, Greece, Poland, Portugal | Wholesale price (monthly average) | None needed | Free, CC BY 4.0 |
 | Published prices (`data/baseline/published_prices.csv`) | Asia-Pacific, Africa, Middle East, Latin America, Canada, GB, Iceland, Russia, Turkey | Wholesale price, tariff | None needed | Free, updated by hand, checked monthly |
 | Clean power costs (`data/baseline/clean_power_costs.csv`) | All | New solar, wind, hydro and geothermal cost | None needed | Free: IRENA and Berkeley Lab |
 | JEPX, EMI and AEMO (`pipeline/providers/market_months.py`) | Japan, New Zealand, Australia | Wholesale price (monthly, 12 months in Australia) | None needed | Free with credit; EMI is CC BY 4.0 |
-| Price history (`pipeline/providers/history_prices.py`) | Texas, Ontario, GB, Brazil; US zones for the tariff's months | Wholesale price | None needed | From `data/history/prices.csv` |
+| Price history (`pipeline/providers/history_prices.py`) | California, Texas, Ontario, GB, Brazil; US zones for the tariff's months | Wholesale price | None needed | From `data/history/prices.csv` |
 | [ENTSO-E](https://transparency.entsoe.eu) | EU and Nordic bidding zones | Day-ahead price in US$ (ECB rate), renewable share, carbon (estimated) | `ENTSOE_API_KEY` | Free, optional: overrides Energy-Charts when set (request API access by email after registering) |
 | [Electricity Maps](https://www.electricitymaps.com/data-portal) | Any zone in `pipeline/config.py` | Live carbon intensity, overrides the free values | `ELECTRICITYMAPS_API_KEY` | Paid, optional upgrade |
 
