@@ -54,7 +54,7 @@ jobs:
           if git diff --quiet -- data/zones.csv; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git add data/zones.csv data/status.json
+            git add data/zones.csv data/status.json data/us_demand.csv
             git commit -m "data: hourly refresh"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -417,6 +417,33 @@
     document.getElementById('premium-more').textContent = z.length > PREMIUM_ROWS ? `Showing ${PREMIUM_ROWS} of ${z.length} zones. Pick a region to see the rest.` : '';
     drawSavings(document.getElementById('savings'), rows);
     drawTable(rows);
+    showUsGrid();
+  }
+
+  // US zones: demand, NERC's reliability ratings and the interconnection queue.
+  const usGrid = document.getElementById('us-grid');
+  let usGridReady = false;
+  const showUsGrid = () => { usGrid.hidden = !usGridReady || !['', 'North America'].includes(state.region); };
+  async function loadUsGrid() {
+    let rows, demand;
+    try {
+      [rows, demand] = await Promise.all([d3.csv(EE.dataUrl('data/baseline/us_grid.csv')), d3.csv(EE.dataUrl('data/us_demand.csv'))]);
+    } catch (e) { return; } // the portal works without it
+    const byArea = new Map(demand.map((d) => [d.area, d]));
+    const names = new Map(data.zones.map((z) => [z.zone, z.zone_name]));
+    const pct1 = (v) => `${(+v).toFixed(1)}%`;
+    const parts = demand.filter((d) => d.kind === 'interconnection');
+    document.getElementById('us-grid-demand').textContent = parts.length
+      ? `Average demand over the latest 24 hours: ${parts.map((d) => `${d.area} Interconnection ${fmt1(+d.avg_gw_24h)} GW`).join(', ')}. Data to ${EE.asOf(d3.min(parts, (d) => d.as_of))} UTC.` : '';
+    document.getElementById('us-grid-rows').replaceChildren(...rows.map((d) => {
+      const use = byArea.get(d.operator_code), tr = document.createElement('tr');
+      [[names.get(d.zone) || d.zone, 1], [d.operator, 1], [d.interconnection, 1], [use ? fmt1(+use.avg_gw_24h) : 'n/a'], [d.nerc_winter_risk, 1], [d.nerc_long_term_risk.replace(/(\d{4})-(\d{4})/g, '$1–$2'), 1],
+        [pct1(d.margin_2027_pct)], [`${pct1(d.margin_2030_pct)} (${pct1(d.target_2030_pct)})`], [`${Math.round(d.queue_gw)} (${Math.round(d.queue_agreed_gw)})`]]
+        .forEach(([v, left]) => { const td = document.createElement('td'); td.textContent = v; if (left) td.className = 't-left'; tr.appendChild(td); });
+      return tr;
+    }));
+    usGridReady = true;
+    showUsGrid();
   }
 
   // One line linking to the trends page while any price spike is current.
@@ -434,6 +461,7 @@
 
   render();
   loadRegistry();
+  loadUsGrid();
   showAlerts();
   showFreshness(data.zones, await EE.loadStatus());
   let lastW = window.innerWidth;

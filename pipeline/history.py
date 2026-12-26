@@ -30,9 +30,9 @@ import pandas as pd
 import requests
 
 from .config import (EIA_RESPONDENT, EMBER_COUNTRY, ENERGY_CHARTS, HISTORY_START, ICE_HUB,
-                     SITE_URL)
+                     ISO_MIX, SITE_URL)
 from .mix import eia_category, entsoe_category, summarise, water_intensity
-from .providers import canada, eia_wholesale, ember, energy_charts
+from .providers import canada, eia_wholesale, ember, energy_charts, us_iso
 from .providers.ember import ember_mixes
 from .redact import redact
 
@@ -161,7 +161,7 @@ def prices_ice(session, start, end, fx=None):
             continue
         for hub, days in ice_days(frame).items():
             out[hub].update(days)
-    wanted = set(ICE_HUB.values()) - {"ERCOT North"}  # Texas comes from ERCOT itself
+    wanted = set(ICE_HUB.values())
     return {h: d for h, d in out.items() if h in wanted}, errors
 
 
@@ -182,6 +182,11 @@ def ice_days(frame):
     for (hub, day), p in f.groupby(["hub", "day"])["price"].mean().items():
         out[hub][day] = float(p)
     return dict(out)
+
+
+def prices_caiso(session, start, end, fx=None):
+    days, errors = us_iso.caiso_prices(session, start, end)
+    return {"CAISO NP15": days}, errors
 
 
 ERCOT_LIST = "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId={}"
@@ -379,6 +384,24 @@ def power_days(body):
                 seen[d].add(t // 3600)  # hours, as feeds move from hourly to 15-minute values
                 days[d][cat] += max(v, 0)
     return {d: dict(m) for d, m in days.items() if len(seen[d]) >= 20}
+
+
+def mix_us_iso(session, start_of, end):
+    """CAISO's and ERCOT's own generation mix, whole days only."""
+    out, errors = {}, []
+    for series, fetch in (("CAISO", us_iso.caiso_mix), ("ERCOT", us_iso.ercot_mix)):
+        out[series], problems = fetch(session, start_of(series), end - timedelta(days=1))
+        errors += problems
+    return out, errors
+
+
+def fill_from_eia(table):
+    """Days CAISO's or ERCOT's feed missed, once it has started, take EIA-930's
+    figure, which the same operator reports to EIA."""
+    for series, code in ISO_MIX.values():
+        own = table.get(series)
+        if own:
+            table[series] = {**{d: v for d, v in table.get(code, {}).items() if d > min(own)}, **own}
 
 
 def mix_canada(session, start, end, _=None):
@@ -586,6 +609,8 @@ EC = {"source": "Energy-Charts (Fraunhofer ISE)", "url": "https://energy-charts.
 EIA = {"source": "EIA-930", "url": "https://www.eia.gov/electricity/gridmonitor/", "licence": "US public domain"}
 ICE = {"source": "ICE, republished by EIA", "url": "https://www.eia.gov/electricity/wholesale/", "licence": "Republished by EIA with ICE's permission",
        "basis": "Next-day price for weekday peak hours; published about every two weeks"}
+CAISO = {"source": "CAISO", "url": "https://oasis.caiso.com", "licence": "Public data, © California ISO"}
+ERCOT = {"source": "ERCOT", "url": "https://www.ercot.com/gridinfo/generation", "licence": "Free reuse of public data under ERCOT's terms"}
 IESO = {"source": "IESO", "url": "https://www.ieso.ca/power-data", "licence": "IESO terms of use"}
 EMBER = {"source": "Ember", "url": "https://ember-energy.org", "licence": "CC BY 4.0"}
 DAY_AHEAD = "Day-ahead price, average of all hours"
@@ -594,8 +619,8 @@ PRICE_SERIES = {
     "PJM West": {"name": "PJM West hub (Virginia, Illinois, Ohio)", **ICE},
     "Mid-C": {"name": "Mid-Columbia hub (Oregon)", **ICE},
     "Palo Verde": {"name": "Palo Verde hub (Arizona)", **ICE},
-    "NP-15": {"name": "NP-15 hub (northern California)", **ICE},
-    "ERCOT North": {"name": "ERCOT North hub (Texas)", "source": "ERCOT", "url": "https://www.ercot.com/mktinfo/prices", "licence": "Free reuse of public data under ERCOT's terms", "basis": DAY_AHEAD},
+    "CAISO NP15": {"name": "CAISO NP15 hub (northern California)", **CAISO, "basis": DAY_AHEAD},
+    "ERCOT North": {"name": "ERCOT North hub (Texas)", **ERCOT, "url": "https://www.ercot.com/mktinfo/prices", "basis": DAY_AHEAD},
     "Ontario": {"name": "Ontario", **IESO, "basis": DAY_AHEAD},
     "GB": {"name": "Great Britain", "source": "Elexon", "url": "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/", "licence": "BMRS open data licence", "basis": "Market index price (short-term trades), average of all half-hours"},
     "NL": {"name": "Netherlands", **EC, "basis": DAY_AHEAD},
@@ -605,13 +630,18 @@ PRICE_SERIES = {
     "IT-North": {"name": "Italy (North)", **EC, "basis": DAY_AHEAD},
     "Brazil SE": {"name": "Brazil (Southeast)", "source": "ONS", "url": "https://dados.ons.org.br", "licence": "CC BY 4.0", "basis": "Marginal operating cost (CMO), average of all half-hours: the grid operator's cost signal, not a traded price"},
 }
-PRICE_ZONES = {**ICE_HUB, "CA-ON": "Ontario", "GB": "GB", "BR": "Brazil SE",
+PRICE_ZONES = {**ICE_HUB, "US-CA": "CAISO NP15", "US-TX": "ERCOT North", "CA-ON": "Ontario", "GB": "GB", "BR": "Brazil SE",
                **{z: b for z, (_, b) in ENERGY_CHARTS.items() if b in PRICE_SERIES}}
 
 
-def mix_zones():
-    """{zone: (series, info, 'day' or 'month')} for carbon and water."""
+def mix_zones(have=None):
+    """{zone: (series, info, 'day' or 'month')} for carbon and water. have: the
+    series with data; California and Texas use EIA-930 until their own has some."""
     out = {z: (r, EIA, "day") for z, r in EIA_RESPONDENT.items()}
+    for z, info in (("US-CA", CAISO), ("US-TX", ERCOT)):
+        series = ISO_MIX[z][0]
+        if have is None or have.get(series):
+            out[z] = (series, info, "day")
     out.update({z: (z, EC, "day") for z in ENERGY_CHARTS})
     out["CA-ON"] = ("CA-ON", IESO, "day")
     out["CA-QC"] = ("CA-QC", {"source": "Hydro-Québec", "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/", "licence": "CC BY-NC 4.0"}, "day")
@@ -621,7 +651,7 @@ def mix_zones():
 
 
 def describe(tables, now):
-    zones = mix_zones()
+    zones = mix_zones(tables["carbon"])
     price = {}
     for sid, info in PRICE_SERIES.items():
         days = tables["prices"].get(sid)
@@ -678,7 +708,8 @@ def main(argv=None, session=None, now=None):
 
     ec_open = [b for z, (_, b) in ENERGY_CHARTS.items() if b in PRICE_SERIES]
     sources = [
-        ("ICE hub prices (EIA)", prices_ice, ["PJM West", "Mid-C", "Palo Verde", "NP-15"], False),
+        ("ICE hub prices (EIA)", prices_ice, ["PJM West", "Mid-C", "Palo Verde"], False),
+        ("CAISO prices", prices_caiso, ["CAISO NP15"], False),
         ("ERCOT prices", prices_ercot, ["ERCOT North"], False),
         ("Elexon prices", prices_elexon, ["GB"], True),
         ("IESO prices", prices_ieso, ["Ontario"], True),
@@ -699,9 +730,21 @@ def main(argv=None, session=None, now=None):
                 if v and d < today.isoformat():  # today is not complete yet
                     tables["carbon"].setdefault(sid, {})[d], tables["water"].setdefault(sid, {})[d] = v
 
+    # The daily mix itself is kept for the last weeks: the hourly job adds today to it.
+    recent_mix = us_iso.read_recent(OUT / "recent_mix.csv")
+    got = attempt("CAISO and ERCOT mix", lambda: mix_us_iso(session, lambda s: start_for("carbon", [s]), today))
+    apply_mix(got)
+
     key = os.environ.get("EIA_API_KEY")
     if key:
-        apply_mix(attempt("EIA-930 daily mix", lambda: mix_eia(session, start_for("carbon", set(EIA_RESPONDENT.values())), today, key)))
+        eia = attempt("EIA-930 daily mix", lambda: mix_eia(session, start_for("carbon", set(EIA_RESPONDENT.values())), today, key))
+        apply_mix(eia)
+        whole = today.isoformat()
+        for series, code in ISO_MIX.values():  # EIA-930 stands in for days not stored yet
+            recent_mix[series] = {**{d: m for d, m in eia.get(code, {}).items() if d < whole}, **recent_mix.get(series, {})}
+    us_iso.write_recent({s: {**recent_mix.get(s, {}), **got.get(s, {})} for s in {*recent_mix, *got}}, OUT / "recent_mix.csv")
+    for name in ("carbon", "water"):
+        fill_from_eia(tables[name])
     apply_mix(attempt("IESO and Hydro-Quebec mix", lambda: mix_canada(session, start_for("carbon", ["CA-ON"]), today)))
     apply_mix(attempt("Energy-Charts mix", lambda: mix_energy_charts(session, lambda z: start_for("carbon", [z]), today)), national=True)
 

@@ -359,7 +359,8 @@ def test_ice_run_with_fake_file():
     got = {u.zone: u for u in updates}
     assert got["US-VA"].value == 100.0 and got["US-VA"].as_of == "2026-12-11"
     assert got["US-OR"].value == 50.0 and "peak" in got["US-OR"].source
-    assert any("US-TX" in e for e in errors)
+    assert any("US-AZ" in e for e in errors)
+    assert not {"US-CA", "US-TX"} & set(got)   # priced from CAISO and ERCOT
 
 
 def test_aqueduct_write_sites_keeps_other_columns():

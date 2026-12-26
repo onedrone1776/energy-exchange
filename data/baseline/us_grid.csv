@@ -1,0 +1,9 @@
+zone,operator_code,operator,interconnection,nerc_area,nerc_winter_risk,nerc_long_term_risk,margin_2027_pct,margin_2030_pct,target_2030_pct,queue_region,queue_gw,queue_agreed_gw
+US-VA,PJM,PJM,Eastern,PJM,Normal,"Elevated 2026-2028, High from 2029",28.3,13.9,26.3,PJM,144.3,38.5
+US-TX,ERCO,ERCOT,Texas,Texas RE-ERCOT,Normal,"Elevated 2026-2028, High from 2029",30.5,29.9,13.8,ERCOT,408.0,119.3
+US-OR,BPAT,Bonneville Power Administration,Western,WECC-Northwest,Normal,"Normal 2026-2028, High from 2029",29.3,15.7,15.5,West (non-ISO),567.4,67.9
+US-AZ,AZPS,Arizona Public Service,Western,WECC-Southwest,Normal,Normal,39.6,36.1,12.2,West (non-ISO),567.4,67.9
+US-CA,CISO,California ISO,Western,WECC-California,Normal,Normal,47.0,42.7,19.3,CAISO,191.5,98.1
+US-IL,PJM,PJM,Eastern,PJM,Normal,"Elevated 2026-2028, High from 2029",28.3,13.9,26.3,PJM,144.3,38.5
+US-OH,PJM,PJM,Eastern,PJM,Normal,"Elevated 2026-2028, High from 2029",28.3,13.9,26.3,PJM,144.3,38.5
+US-GA,SOCO,Southern Company,Eastern,SERC-Southeast,Normal,Normal,29.5,20.9,15.0,Southeast (non-ISO),152.9,44.8

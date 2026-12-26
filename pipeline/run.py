@@ -14,9 +14,11 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import requests
+
 from . import build, water
 from .history import mix_zones, read_table
-from .providers import canada, clean_costs, eia, eia_retail, eia_wholesale, electricitymaps, ember, ember_prices, energy_charts, entsoe_eu, eurostat, fx, history_prices, market_months, published
+from .providers import canada, clean_costs, eia, eia_retail, eia_wholesale, electricitymaps, ember, ember_prices, energy_charts, entsoe_eu, eurostat, fx, history_prices, market_months, published, us_interconnections, us_iso
 from .redact import redact
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -85,6 +87,12 @@ def main():
     record("Ember", "EMBER_API_KEY", lambda k: ember.run(k, start, start_year))
     record("EIA-930", "EIA_API_KEY", lambda k: eia.run(k, now=now))
 
+    # California and Texas from the grid operators, over EIA-930's figures.
+    record("CAISO and ERCOT", None, lambda _: us_iso.run(requests.Session(), now))
+
+    # Demand on the three US interconnections, for the portal's US grid table.
+    record("US interconnection demand (EIA-930)", "EIA_API_KEY", lambda k: us_interconnections.run(k, now=now))
+
     ecb_rates = {}
 
     def eur_rate():
@@ -129,7 +137,7 @@ def main():
     # Zones without one keep Ember's latest yearly mix.
     history = ROOT / "data" / "history"
     record("Water history", None, lambda _: water.run(
-        mix_zones(), read_table(history / "water.csv"), read_table(history / "water_monthly.csv")))
+        mix_zones(read_table(history / "water.csv")), read_table(history / "water.csv"), read_table(history / "water_monthly.csv")))
 
     # Business tariffs: reported averages, slower than the grid feeds.
     retail_start = (now - timedelta(days=550)).strftime("%Y-%m")
