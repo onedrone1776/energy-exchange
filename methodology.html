@@ -100,16 +100,25 @@
           <tr><td class="t-left">Cost saving</td><td data-w="cost">60%</td><td class="t-left">(tariff − alternative price) ÷ tariff</td></tr>
           <tr><td class="t-left">Carbon reduction</td><td data-w="carbon">20%</td><td class="t-left">Drop in gCO₂/kWh compared with the zone average</td></tr>
           <tr><td class="t-left">Water reduction</td><td data-w="water">15%</td><td class="t-left">Drop in grid water intensity, weighted up in high-stress basins</td></tr>
-          <tr><td class="t-left">Supply hours</td><td data-w="hours">5%</td><td class="t-left">Share of the year's hours the option can supply on its own</td></tr>
+          <tr><td class="t-left">Supply hours</td><td data-w="hours">5%</td><td class="t-left">Share of the site's yearly power the option can supply on its own (see below)</td></tr>
         </tbody>
       </table>
     </div>
 
+    <h3 id="hours">Share supplied and savings</h3>
+    <pre>Yearly saving = energy use × share supplied × (tariff − alternative price)</pre>
+    <p>A saving counts only the power an option can supply by itself. The rest is bought at the current price. The share is the option's capacity factor: what a new plant sized to the site's demand produces in a year, as a share of what the site uses.</p>
+    <ul>
+      <li><b>Solar, wind, hydro and geothermal</b> use published averages for new plants, listed per zone in <a href="data/baseline/capacity_factors.csv">capacity_factors.csv</a>. They come from the same IRENA report as the costs, and for the US from Berkeley Lab: 25% for <a href="https://emp.lbl.gov/publications/us-utility-scale-solar-2026-edition">solar</a> and 37% for <a href="https://eta-publications.lbl.gov/publications/land-based-wind-energy-technology-0">wind</a>.</li>
+      <li>IRENA's report gives solar figures only for Germany (13%), China (15.6%) and Brazil (21.5%). Other zones outside the US use its world average, 16.5%, which is likely too low for sunny places. IRENA also measures against the size of the panels rather than the plant's grid output, so its solar figures sit below the US one.</li>
+      <li>Where IRENA has no wind or hydro figure for a country, the average of its region is used. Geothermal uses the world average.</li>
+      <li><b>Solar plus battery</b> uses <b data-h="storage">60%</b>, an assumption. No published figure was found for a battery of the size priced here. It is likely too high where solar output is low.</li>
+    </ul>
+
     <h2 id="calculator">Savings calculator</h2>
     <p>The <a href="calculator.html">calculator</a> uses the formulas and grid values on this page for a data center you describe. Your own figures replace the defaults.</p>
-    <pre>Yearly saving = energy use × share of hours supplied × (your price − alternative price)</pre>
     <ul>
-      <li>It counts a saving only on the hours an option can supply by itself; the rest is bought at your current price. The assumed shares are <b data-h="solar">25%</b> for solar, <b data-h="wind">35%</b> for wind, <b data-h="storage">60%</b> for solar plus battery and <b data-h="firm">90%</b> for hydro or geothermal. They are round planning assumptions, not local forecasts. The portal instead shows the saving if the option replaced all of a site's power, so its savings are larger.</li>
+      <li>It counts a saving only on the power an option can supply by itself, <a href="#hours">as the portal does</a>.</li>
       <li>The option it names is the one with the lowest price including network charges, among those with lower lifecycle carbon than the local grid. It does not use the score above.</li>
       <li>Network charges stay the same when you enter your own price. Change them under "More details" if your bill lists them.</li>
       <li>New-build costs are national or regional averages and exclude subsidies, land and grid connection delays. Get quotes before you decide anything.</li>

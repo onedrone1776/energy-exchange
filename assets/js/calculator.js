@@ -70,14 +70,14 @@
     return `${sign}$${a >= 1e3 ? sig(a / 1e3) + 'k' : sig(a)}`;
   }
   const usd = (v) => '$' + d3.format(',.1f')(v);
-  const pct = (v) => Math.round(v * 100) + '%';
+  const pct = (v) => +(v * 100).toFixed(1) + '%';
 
   function answer(z, v, r) {
     const b = r.best;
     if (!b) return [`No option here is cleaner than the grid`, `${z.zone_name}'s grid emits ${z.carbon_g_kwh} g of CO₂ per kWh, already less than new solar, wind or storage over their lifetimes.`];
     // Compared as shown, so a gap that rounds to nothing is not called a saving.
     const gap = round1(v.price) - round1(b.price);
-    if (gap > 0) return [`${b.label} could save about ${money(b.saving_usd)} a year`, `It is the cheapest cleaner option in ${z.zone_name}: about ${usd(b.price)} per MWh with network charges, against your ${usd(v.price)}. The saving covers only the ${pct(b.hours)} of hours it can supply by itself.`];
+    if (gap > 0) return [`${b.label} could save about ${money(b.saving_usd)} a year`, `It is the cheapest cleaner option in ${z.zone_name}: about ${usd(b.price)} per MWh with network charges, against your ${usd(v.price)}. The saving covers only the ${pct(b.hours)} of your power it can supply by itself.`];
     return ['No cleaner option beats your price', `The closest in ${z.zone_name} is ${b.label.toLowerCase()} at about ${usd(b.price)} per MWh with network charges, ${gap < 0 ? `${usd(-gap)} more than` : 'the same as'} your ${usd(v.price)}.`];
   }
 
@@ -94,7 +94,7 @@
     }));
   }
 
-  function sources(z, v) {
+  function sources(z, v, r) {
     const own = (f, text) => (+$(f).value === defaultOf(f) ? text : 'Your figure');
     const charge = EE.deliveryCharge(z);
     const rows = [
@@ -110,6 +110,7 @@
       ['Battery, added to solar', `${usd(A.storageAdder)}/MWh`, 'Berkeley Lab, US figure for 2025']
     ];
     if (z.firm_clean) rows.push([`New ${z.firm_clean.toLowerCase()}`, `${usd(+z.firm_clean_usd_mwh)}/MWh`, EE.provenance(z, 'firm_clean_usd_mwh')]);
+    r.options.forEach((o) => rows.push([`Share supplied: ${o.label.toLowerCase()}`, pct(o.hours), z.hours[o.key].note]));
     return rows;
   }
 
@@ -171,8 +172,8 @@
     document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = k[el.dataset.k]; });
     $('water-note').textContent = `${sig(r.water_onsite_m3)} cooling, ${sig(r.water_grid_m3)} power generation`;
     draw($('chart'), v, r.options);
-    fillTable('options', r.options.map((o) => [o.label, money(o.saving_usd), usd(o.price), pct(o.hours), signed(o.co2_saved_t), o.water_saved_m3 == null ? 'n/a' : signed(o.water_saved_m3)]));
-    fillTable('sources', sources(z, v));
+    fillTable('options', r.options.map((o) => [o.label, money(o.saving_usd), usd(o.price), pct(o.hours) + (o.key === 'storage' ? '*' : ''), signed(o.co2_saved_t), o.water_saved_m3 == null ? 'n/a' : signed(o.water_saved_m3)]));
+    fillTable('sources', sources(z, v, r));
   }
 
   $('form').addEventListener('submit', (e) => e.preventDefault());
