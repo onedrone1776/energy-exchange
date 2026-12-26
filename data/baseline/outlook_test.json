@@ -9,17 +9,17 @@
  ],
  "to": "2026-12-23",
  "price": {
-  "days": 3497,
+  "days": 3854,
   "miss": {
-   "model": 23.81,
-   "latest day": 28.27,
-   "same day last week": 32.21,
-   "average of last week": 29.3,
-   "median of last 30 days": 27.24
+   "model": 22.16,
+   "latest day": 26.35,
+   "same day last week": 30.01,
+   "average of last week": 27.28,
+   "median of last 30 days": 25.37
   },
-  "miss_vs_best_simple_pct": -9.3,
-  "range_widening": 1.045,
-  "range_held_unwidened": 0.781,
+  "miss_vs_best_simple_pct": -9.8,
+  "range_widening": 1.035,
+  "range_held_unwidened": 0.785,
   "range_held_on_later_half": 0.74,
   "series": {
    "Brazil SE": {
@@ -27,6 +27,13 @@
     "model_miss": 8.2,
     "best_simple": "average of last week",
     "best_simple_miss": 10.46,
+    "shown": true
+   },
+   "CAISO NP15": {
+    "days": 357,
+    "model_miss": 5.97,
+    "best_simple": "median of last 30 days",
+    "best_simple_miss": 7.02,
     "shown": true
    },
    "DE-LU": {
@@ -102,18 +109,18 @@
   }
  },
  "carbon": {
-  "days": 5582,
+  "days": 6296,
   "miss": {
-   "model": 32.2,
-   "latest day": 39.9,
-   "same day last week": 43.4,
+   "model": 32.3,
+   "latest day": 40.0,
+   "same day last week": 43.6,
    "average of last week": 36.4,
-   "median of last 30 days": 36.2
+   "median of last 30 days": 36.4
   },
-  "miss_vs_best_simple_pct": -8.0,
+  "miss_vs_best_simple_pct": -8.1,
   "range_widening": 0.966,
-  "range_held_unwidened": 0.844,
-  "range_held_on_later_half": 0.792,
+  "range_held_unwidened": 0.841,
+  "range_held_on_later_half": 0.789,
   "series": {
    "AZPS": {
     "days": 355,
@@ -136,6 +143,13 @@
     "best_simple_miss": 22.6,
     "shown": true
    },
+   "CAISO": {
+    "days": 357,
+    "model_miss": 27.7,
+    "best_simple": "average of last week",
+    "best_simple_miss": 30.8,
+    "shown": true
+   },
    "CISO": {
     "days": 357,
     "model_miss": 28.8,
@@ -155,6 +169,13 @@
     "model_miss": 39.3,
     "best_simple": "average of last week",
     "best_simple_miss": 42.4,
+    "shown": true
+   },
+   "ERCOT": {
+    "days": 357,
+    "model_miss": 38.7,
+    "best_simple": "average of last week",
+    "best_simple_miss": 41.7,
     "shown": true
    },
    "ES": {
