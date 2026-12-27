@@ -299,5 +299,12 @@
   // Names of the open sources behind the world registry.
   const REGISTRY_SOURCES = { osm: 'OpenStreetMap', wikidata: 'Wikidata', epoch: 'Epoch AI', africa: 'Data Landscapers', dcatlas: 'Data Center Atlas', compute: 'Compute Atlas', curated: 'Cited report' };
 
-  window.EE = { addHours, deliveryCharge, estimate, REGISTRY_SOURCES, dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
+  // What a registry record's status means, in the order legends list them. Colours are --st-<status> in site.css.
+  const REGISTRY_STATUSES = {
+    operating: 'Operating', under_construction: 'Under construction', planned: 'Planned',
+    proposed: 'Proposed or feasibility study', cancelled: 'Cancelled', decommissioned: 'Past (closed or demolished)'
+  };
+  const statusColor = (s) => getComputedStyle(document.documentElement).getPropertyValue('--st-' + s).trim() || '#888';
+
+  window.EE = { addHours, deliveryCharge, estimate, REGISTRY_SOURCES, REGISTRY_STATUSES, statusColor, dataUrl, PREMIUM_NOT_COMPARABLE, pctText, vsMedianText, TRACKED, LABELS, loadStatus, freshness, provenance, ASSUMPTIONS, REGIONS, ALTERNATIVES, loadData, loadWorld, computeSites, totals, zonePremium, color, fmt, fmt1 };
 })();

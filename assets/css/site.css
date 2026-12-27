@@ -75,9 +75,7 @@ select, input[type="search"] { font: inherit; font-size: 14px; padding: 7px 10px
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
 .legend span { display: inline-flex; gap: 6px; align-items: center; }
 .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.sw.dot { width: 4px; height: 4px; background: var(--muted); }
-.map-option { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
-.map-option[hidden] { display: none; }
+.sw.site { border: 1px solid var(--fg); background: rgba(128, 128, 128, .35); }
 .sw.ring { border: 2px solid var(--muted); width: 8px; height: 8px; background: transparent; }
 
 .chart { position: relative; min-height: 240px; }
@@ -131,6 +129,9 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8p
 .map-regions { align-items: center; margin: 8px 0 12px; }
 .map-zoom { margin: 0 0 10px; }
 .map-zoom label[hidden] { display: none; }
+.map-statuses { margin: 12px 0 8px; }
+.map-statuses[hidden] { display: none; }
+.chips-label { font-size: 13px; color: var(--muted); }
 .map-regions .link { font-size: 13px; padding: 6px 4px; }
 .map-regions .link[hidden] { display: none; }
 .chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }

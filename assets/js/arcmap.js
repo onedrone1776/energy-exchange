@@ -9,7 +9,11 @@
   const key = (window.EE_CONFIG && window.EE_CONFIG.arcgisApiKey) || '';
   const TIMEOUT_MS = 20000;
   let ready = null;   // promise for the loaded modules
-  let state = null;   // { view, layer, container, rows, tip }
+  let state = null;   // { view, layer, dotLayer, container, rows, dots, tip, opts }
+
+  // Web Mercator: the map's own units, in metres.
+  const HALF_WORLD = 20037508.34;
+  const mercator = (lon, lat) => [lon * HALF_WORLD / 180, Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * HALF_WORLD / Math.PI];
 
   const refused = (why) => new Error(`Esri basemap did not load on ${location.origin} (${why}). Check that the ArcGIS API key allows this address and has not expired.`);
 
@@ -66,7 +70,48 @@
     return [c.r, c.g, c.b, alpha];
   }
 
-  // el: the map box; rows: sites to show; opts: { region, focus, colorOf, linesOf, makeTip }
+  // The small dots: every other data center passed in opts.dots, under the sites.
+  function drawDots(m, dots, colorOf) {
+    if (state.dots === dots) return;
+    state.dots = dots;
+    const points = dots.map((d) => [...mercator(d.lon, d.lat), d]);
+    state.tree = d3.quadtree(points, (p) => p[0], (p) => p[1]);
+    const symbols = new Map(); // one per colour
+    const symbolOf = (d) => {
+      const c = colorOf(d);
+      if (!symbols.has(c)) symbols.set(c, { type: 'simple-marker', style: 'circle', size: 3.5, color: rgba(c, 0.75), outline: null });
+      return symbols.get(c);
+    };
+    state.dotLayer.removeAll();
+    state.dotLayer.addMany(points.map(([x, y, d]) => new m.Graphic({
+      geometry: { type: 'point', x, y, spatialReference: { wkid: 3857 } }, symbol: symbolOf(d)
+    })));
+  }
+
+  // Details of the site or dot under the mouse, or tapped. Sites win over the dots beneath them.
+  async function showDetails(e) {
+    const { view, layer, container, tip, opts } = state;
+    const turn = state.turn = (state.turn || 0) + 1;
+    const hit = await view.hitTest(e, { include: [layer] });
+    if (turn !== state.turn) return; // the mouse has moved on
+    const g = hit.results.length && hit.results[0].graphic;
+    let lines = g && g.attributes ? opts.linesOf(state.rows[g.attributes.i]) : null;
+    if (!lines && state.tree) {
+      const at = view.toMap(e), near = view.resolution * (e.native.pointerType === 'touch' ? 14 : 6);
+      // The map repeats sideways, so bring the position back into one world.
+      const x = at && ((at.x + HALF_WORLD) % (2 * HALF_WORLD) + 2 * HALF_WORLD) % (2 * HALF_WORLD) - HALF_WORLD;
+      const p = at && state.tree.find(x, at.y, near);
+      if (p) {
+        const spot = view.resolution * 2;
+        const more = state.tree.data().filter((o) => Math.hypot(o[0] - p[0], o[1] - p[1]) < spot).length - 1;
+        lines = opts.dotLinesOf(p[2], more);
+      }
+    }
+    container.style.cursor = lines ? 'pointer' : '';
+    if (lines) tip.show(e.native, lines); else tip.hide();
+  }
+
+  // el: the map box; rows: sites to show; opts: { region, focus, siteColor, linesOf, dots, dotColorOf, dotLinesOf, makeTip }
   // focus: the sites to frame. The view moves only when they change, not when a region is switched on or off.
   async function draw(el, rows, opts) {
     const m = await load();
@@ -75,8 +120,8 @@
       const container = document.createElement('div');
       container.className = 'arcmap';
       el.appendChild(container);
-      const layer = new m.GraphicsLayer();
-      const map = new m.Map({ basemap: m.basemap, layers: [layer] });
+      const layer = new m.GraphicsLayer(), dotLayer = new m.GraphicsLayer();
+      const map = new m.Map({ basemap: m.basemap, layers: [dotLayer, layer] });
       const view = new m.MapView({
         container, map, center: [10, 20], zoom: 1,
         constraints: { minZoom: 1, snapToZoom: false },
@@ -84,34 +129,27 @@
         ui: { components: ['zoom', 'attribution'] }
       });
       const tip = opts.makeTip(el);
-      state = { view, layer, container, rows: [], tip };
-      view.on('pointer-move', async (e) => {
-        const hit = await view.hitTest(e, { include: [layer] });
-        const g = hit.results.length && hit.results[0].graphic;
-        if (g && g.attributes) {
-          container.style.cursor = 'pointer';
-          tip.show(e.native, opts.linesOf(state.rows[g.attributes.i]));
-        } else {
-          container.style.cursor = '';
-          tip.hide();
-        }
-      });
-      view.on('pointer-leave', () => tip.hide());
+      state = { view, layer, dotLayer, container, rows: [], dots: null, tip };
+      view.on('pointer-move', showDetails);
+      view.on('click', showDetails);
+      view.on('pointer-leave', () => { state.turn += 1; tip.hide(); });
     }
     state.rows = rows;
+    state.opts = opts;
+    drawDots(m, opts.dots, opts.dotColorOf);
     const r = d3.scaleSqrt().domain([0, 600]).range([0, 26]);
     const order = rows.map((d, i) => i).sort((a, b) => rows[b].it_mw - rows[a].it_mw);
     state.layer.removeAll();
     state.layer.addMany(order.map((i) => {
-      const d = rows[i], col = opts.colorOf(d.region);
+      const d = rows[i];
       return new m.Graphic({
         geometry: { type: 'point', longitude: +d.lon, latitude: +d.lat },
         attributes: { i },
         symbol: {
           type: 'simple-marker', style: 'circle',
           size: Math.max(6, r(d.it_mw)),
-          color: rgba(col, 0.55),
-          outline: { color: rgba(col, 1), width: 1 }
+          color: rgba(opts.siteColor, 0.18),
+          outline: { color: rgba(opts.siteColor, 0.85), width: 1 }
         }
       });
     }));

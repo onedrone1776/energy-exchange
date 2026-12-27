@@ -1,18 +1,13 @@
 // World data center registry page: status filters, a zoomable canvas map and a
 // paged table over data/registry/datacenters.csv.
 (function () {
-  const STATUSES = ['operating', 'under_construction', 'planned', 'proposed', 'cancelled', 'decommissioned'];
-  const LABELS = {
-    operating: 'Operating', under_construction: 'Under construction', planned: 'Planned',
-    proposed: 'Proposed or feasibility', cancelled: 'Cancelled', decommissioned: 'Past (closed or demolished)'
-  };
+  const LABELS = EE.REGISTRY_STATUSES, STATUSES = Object.keys(LABELS), statusColor = EE.statusColor;
   const SOURCES = EE.REGISTRY_SOURCES;
   const REGIONS = ['North America', 'EMEA', 'South America', 'Africa', 'Asia-Pacific', 'Other'];
   const PAGE = 200;
   const base = document.querySelector('meta[name="data-base"]')?.content || 'data/';
   const fmt = d3.format(',');
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const statusColor = (s) => css('--st-' + s) || '#888';
 
   const params = new URLSearchParams(location.search);
   const state = {
