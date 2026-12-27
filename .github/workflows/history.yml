@@ -18,13 +18,12 @@ on:
       - pipeline/config.py
       - pipeline/history.py
       - pipeline/forecast.py
-      - pipeline/requirements-forecast.txt
+      - pipeline/locks/data.txt
+      - pipeline/locks/forecast.txt
       - .github/workflows/history.yml
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: history-${{ github.ref }}
@@ -34,54 +33,116 @@ jobs:
   history:
     runs-on: ubuntu-latest
     timeout-minutes: 90  # a full rebuild waits on Energy-Charts' 2 calls a minute
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # The newest commit, not the one that queued this run: a run that waited
           # behind another would clash with the data that one just committed.
           ref: ${{ github.ref_name }}
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pipeline/requirements.txt
-      - run: pip install -r pipeline/requirements.txt
+          cache-dependency-path: pipeline/locks/data.txt
+      - run: "pip install --require-hashes --only-binary :all: -r pipeline/locks/data.txt"
       - name: Refresh the history
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
         run: python -m pipeline.history ${{ inputs.backfill && '--backfill' || '' }}
-      # The 7-day outlook. If it fails, the trends still update, and the page hides
-      # an outlook that does not start right after its latest value.
-      - uses: actions/cache@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: history
+          path: |
+            data/history/carbon.csv
+            data/history/carbon_monthly.csv
+            data/history/prices.csv
+            data/history/recent_mix.csv
+            data/history/water.csv
+            data/history/water_monthly.csv
+            data/history/series.json
+            data/history/alerts.json
+            data/history/alerts.xml
+          if-no-files-found: error
+          retention-days: 3
+
+  # The 7-day outlook, in a job of its own because it needs many more packages: no
+  # API keys here. If it fails, the trends still update, and the page hides an
+  # outlook that does not start right after its latest value.
+  outlook:
+    needs: history
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The newest commit, not the one that queued this run: a run that waited
+          # behind another would clash with the data that one just committed.
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/locks/forecast.txt
+      - run: "pip install --require-hashes --only-binary :all: -r pipeline/locks/forecast.txt"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: history
+          path: data/history
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/huggingface
           key: outlook-model-${{ hashFiles('pipeline/forecast.py') }}
       - name: Forecast the next 7 days
+        run: python -m pipeline.forecast
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: outlook
+          path: |
+            data/history/outlook.json
+          if-no-files-found: error
+          retention-days: 3
+
+  # The only job that can write to the repository. It runs no Python packages.
+  save:
+    needs: [history, outlook]
+    if: ${{ !cancelled() && needs.history.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: history
+          path: ${{ runner.temp }}/new
+      # Kept apart, so the outlook job cannot replace the other files.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         continue-on-error: true
-        timeout-minutes: 15
-        run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -r pipeline/requirements-forecast.txt
-          python -m pipeline.forecast
-      - name: Commit the history
+        with:
+          name: outlook
+          path: ${{ runner.temp }}/outlook
+      - name: Commit the new data
         id: commit
-        run: |
-          git config user.name "energy-exchange-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/history
-          git commit -m "data: refresh trends and price alerts"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+        env:
+          OPTIONAL: ${{ runner.temp }}/outlook/outlook.json
+        run: >-
+          .github/scripts/save-data.sh "$RUNNER_TEMP/new" data/history "data: refresh trends and price alerts"
+          carbon.csv carbon_monthly.csv prices.csv recent_mix.csv water.csv water_monthly.csv series.json alerts.json alerts.xml
 
   deploy:
-    needs: history
-    if: github.ref == 'refs/heads/main' && needs.history.outputs.changed == 'true'
+    needs: save
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.save.result == 'success' && needs.save.outputs.changed == 'true' }}
     uses: ./.github/workflows/pages.yml
-    secrets: inherit
     permissions:
       contents: read
       pages: write

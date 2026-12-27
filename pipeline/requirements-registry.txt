@@ -1,0 +1,5 @@
+# Only for pipeline.registry and pipeline.aqueduct.
+requests>=2.31
+pandas>=2.2
+geopandas>=1.0
+pyogrio>=0.10

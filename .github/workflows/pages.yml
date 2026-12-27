@@ -22,26 +22,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           # Always the newest commit on main. A data refresh started by a push
           # can finish after later merges, and would put its older commit back.
           ref: main
-      - name: Add the ArcGIS map key, if set
-        env:
-          ARCGIS_API_KEY: ${{ secrets.ARCGIS_API_KEY }}
-        run: |
-          if [ -n "$ARCGIS_API_KEY" ]; then
-            printf 'window.EE_CONFIG = { arcgisApiKey: %s };\n' "$(jq -Rn --arg k "$ARCGIS_API_KEY" '$k')" > assets/js/config.js
-          fi
       - name: Give scripts, styles and data a new address on every deploy
         # Cloudflare and browsers keep these files for hours, so without this a
-        # new map key, script or price would not reach visitors straight away. The
+        # new script or price would not reach visitors straight away. The
         # scripts pass their own ?v= on to the data files they load (EE.dataUrl).
         run: sed -i -E "s#(src|href)=\"((assets|data)/[^\"?]+\.(js|css|csv|json))\"#\1=\"\2?v=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}\"#g" *.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: .
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

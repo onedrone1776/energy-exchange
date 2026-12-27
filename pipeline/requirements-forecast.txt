@@ -1,2 +1,2 @@
-# Only for pipeline.forecast. Install the CPU build of torch first (see history.yml).
+# Only for pipeline.forecast. Also needs the CPU build of torch (see pipeline/locks/forecast.txt).
 chronos-forecasting>=3.0,<4

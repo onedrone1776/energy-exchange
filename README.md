@@ -33,19 +33,7 @@ No build step or package install is needed. D3 v7 is included in `assets/js/`.
 
 ## Map
 
-The portal map uses an Esri basemap through the [ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/javascript/latest/) when an ArcGIS API key is set, and otherwise draws its own map from Natural Earth country boundaries.
-
-To switch on the Esri map:
-
-1. Create a free [ArcGIS Location Platform](https://location.arcgis.com/sign-up/) account (the free tier includes 2 million basemap tiles a month).
-2. In the developer dashboard, create an API key with the **Basemap styles service** privilege only, and set its allowed referrers to every address the site is served from: `https://internationalenergyexchange.com` and `https://onedrone1776.github.io`.
-3. Add it here as the repository secret `ARCGIS_API_KEY`, then run the **Deploy site to GitHub Pages** workflow.
-
-If Esri refuses the key (wrong referrer, expired key), the portal keeps its built-in map and writes the reason to the browser console.
-
-Changing the allowed referrers in ArcGIS invalidates the existing key: regenerate it, update the `ARCGIS_API_KEY` secret, and run the deploy workflow again.
-
-The key ends up in the published page, as with any browser map key, which is why the referrer limit matters.
+The portal draws its own map from Natural Earth country boundaries. It needs no map key and loads no scripts from other sites.
 
 ## Data
 
@@ -95,7 +83,7 @@ All logic is in `assets/js/metrics.js`.
 1. Starts from `data/baseline/zone_list.csv` and the last published `data/zones.csv`.
 2. Asks each provider whose key is set for fresh values. A provider without a key is skipped, and a failing provider never stops the run.
 3. Writes `data/zones.csv` with a `_source`, `_as_of` and `_label` column for each refreshed field (wholesale price, tariff, carbon intensity, renewable share, grid water, new clean power costs), and `data/status.json` with the run report.
-4. Commits the files when the zone table changed, then redeploys the site.
+4. A second job commits the files when the zone table changed, then the site is redeployed.
 
 A value that could not be refreshed keeps its last good value. The portal and the data page show which values are live, reported or estimated, and when.
 
@@ -122,6 +110,26 @@ pip install -r pipeline/requirements.txt
 EIA_API_KEY=... python -m pipeline.run
 pip install pytest && python -m pytest tests
 ```
+
+### How the workflows limit damage
+
+Each data workflow has separate jobs. The first runs the Python code with the API keys but cannot change the repository. The last can commit, but runs no Python packages and takes only the named data files from the first (`.github/scripts/save-data.sh`). The 7-day outlook runs in a job of its own with no keys.
+
+Packages are installed from `pipeline/locks/`, which holds exact versions and checksums, and actions are pinned to a commit.
+
+### Update the Python packages
+
+The `requirements*.txt` files say what is needed; the files in `pipeline/locks/` say exactly what is installed. Nothing updates them automatically, so refresh them now and then, or when GitHub reports a problem. With [uv](https://docs.astral.sh/uv/) installed:
+
+```sh
+lock() { uv pip compile --upgrade --generate-hashes --python-version 3.12 --python-platform x86_64-manylinux_2_28 --only-binary :all: "$@"; }
+lock pipeline/requirements.txt -o pipeline/locks/data.txt
+lock pipeline/requirements-registry.txt -o pipeline/locks/registry.txt
+echo pytest | lock pipeline/requirements.txt - -o pipeline/locks/tests.txt
+echo torch | lock pipeline/requirements.txt pipeline/requirements-forecast.txt - --torch-backend cpu --emit-index-url -o pipeline/locks/forecast.txt
+```
+
+Run the tests, and the outlook's own test (`python -m pipeline.forecast --test`) if its packages changed.
 
 ## Next steps
 
