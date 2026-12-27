@@ -18,8 +18,8 @@
   // Legends. The map's legend doubles as its region switches; they change the map only.
   const regionSwitches = document.getElementById('map-regions');
   const allSwitch = document.getElementById('map-regions-all');
-  EE.REGIONS.forEach((r, i) => {
-    regionSwitches.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-region="${r}"><i class="sw" style="background:var(--c${i})"></i>${r} <span class="n"></span></button>`);
+  EE.REGIONS.forEach((r) => {
+    regionSwitches.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-region="${r}"><i class="sw site"></i>${r} <span class="n"></span></button>`);
     regionSwitches.lastElementChild.addEventListener('click', () => { if (!state.off.delete(r)) state.off.add(r); regionsChanged(); });
   });
   regionSwitches.append(allSwitch);
@@ -68,7 +68,8 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
-  const regionColor = (r) => color(Math.max(0, EE.REGIONS.indexOf(r)));
+  // The large circles are one neutral colour, so that on the map colour only ever means a dot's status.
+  const siteColor = () => getComputedStyle(document.documentElement).getPropertyValue('--fg').trim();
 
   function makeTip(container) {
     const tip = document.createElement('div');
@@ -112,22 +113,50 @@
   const dotLines = (d, more) => [
     [d.name || '(unnamed data center)', ''],
     [d.operator ? `Operator: ${d.operator}` : 'Operator not given in the source', 'm'],
-    [['Operating', d.country].filter(Boolean).join(' · '), ''],
+    [[EE.REGISTRY_STATUSES[d.status], d.status_date, d.country].filter(Boolean).join(' · '), ''],
     [d.it_mw !== '' ? `${fmt1(+d.it_mw)} MW IT` : d.power_mw !== '' ? `${fmt1(+d.power_mw)} MW total power` : 'Capacity not given in the source', d.it_mw !== '' || d.power_mw !== '' ? '' : 'm'],
     [PLACE_WORDS[d.location_precision] || '', 'm'],
     [`Source: ${EE.REGISTRY_SOURCES[d.source] || d.source}`, 'm'],
     [more ? `${more} more at this spot. Zoom in or see the registry.` : '', 'm']
   ].filter(([t]) => t);
 
-  // Every operating data center in the registry, as small dots under the sites
-  // that have estimates. The file is large, so it loads after the first draw.
-  const dotsOn = document.getElementById('registry-on'), dotsLabel = document.getElementById('registry-label');
+  // Every data center and project in the registry, as small dots coloured by status
+  // under the sites that have estimates. The legend doubles as the switches. The
+  // file is large, so it loads after the first draw.
+  const STATUSES = Object.keys(EE.REGISTRY_STATUSES), statusesOff = new Set();
+  // Drawn in this order, so rarer statuses are not buried under the operating dots.
+  const DRAW_ORDER = ['operating', ...STATUSES.filter((s) => s !== 'operating')];
+  const statusSwitches = document.getElementById('map-statuses'), allStatuses = document.getElementById('map-statuses-all');
   let registry = null;
-  dotsOn.addEventListener('change', render);
+  STATUSES.forEach((s) => {
+    const b = document.createElement('button'), n = document.createElement('span');
+    b.type = 'button'; b.className = 'chip'; b.dataset.status = s;
+    b.innerHTML = '<i class="sw"></i>';
+    b.firstChild.style.background = `var(--st-${s})`;
+    n.className = 'n';
+    b.append(EE.REGISTRY_STATUSES[s] + ' ', n);
+    b.addEventListener('click', () => { if (!statusesOff.delete(s)) statusesOff.add(s); drawMap(document.getElementById('map'), current); });
+    allStatuses.before(b);
+  });
+  allStatuses.addEventListener('click', () => {
+    if (statusesOff.size) statusesOff.clear(); else STATUSES.forEach((s) => statusesOff.add(s));
+    drawMap(document.getElementById('map'), current);
+  });
+  function drawStatuses(inRegions) {
+    statusSwitches.hidden = !registry;
+    if (!registry) return;
+    const counts = d3.rollup(registry.filter(inRegions), (v) => v.length, (d) => d.status);
+    statusSwitches.querySelectorAll('[data-status]').forEach((b) => {
+      b.setAttribute('aria-pressed', !statusesOff.has(b.dataset.status));
+      b.querySelector('.n').textContent = fmt(counts.get(b.dataset.status) || 0);
+    });
+    allStatuses.textContent = statusesOff.size ? 'Show all' : 'Hide all';
+  }
   async function loadRegistry() {
     try {
-      registry = await d3.csv(EE.dataUrl('data/registry/datacenters.csv'), (d) => (d.status === 'operating' && d.lat && d.lon ? Object.assign(d, { lat: +d.lat, lon: +d.lon }) : null));
+      registry = await d3.csv(EE.dataUrl('data/registry/datacenters.csv'), (d) => (EE.REGISTRY_STATUSES[d.status] && d.lat && d.lon ? Object.assign(d, { lat: +d.lat, lon: +d.lon }) : null));
     } catch (e) { return; } // the portal works without it
+    registry.sort((a, b) => DRAW_ORDER.indexOf(a.status) - DRAW_ORDER.indexOf(b.status));
     render();
   }
 
@@ -250,7 +279,7 @@
   // The dots for the Esri map. The same list comes back until the choice changes, so the map redraws thousands of dots only then.
   let arcDotsFor = null, arcDotList = [];
   function arcDots(shown) {
-    const choice = registry && dotsOn.checked ? [state.region, ...state.off].join('|') : null;
+    const choice = registry ? [state.region, ...state.off, ...statusesOff].join('|') : null;
     if (choice !== arcDotsFor) {
       arcDotsFor = choice;
       arcDotList = choice === null ? [] : registry.filter(shown);
@@ -262,14 +291,14 @@
   function drawMap(el, matching) {
     drawSwitches(matching);
     const rows = matching.filter((d) => onMap(d.region));
-    const dotShown = (d) => onMap(d.region) && (!state.region || d.region === state.region);
-    dotsLabel.hidden = !registry;
-    if (registry) document.getElementById('registry-count').textContent = fmt(registry.filter(dotShown).length);
+    const inRegions = (d) => onMap(d.region) && (!state.region || d.region === state.region);
+    const dotShown = (d) => !statusesOff.has(d.status) && inRegions(d);
+    drawStatuses(inRegions);
     zoomToLabel.hidden = !!state.region; // the page's region filter already zooms to its region
     if (arcReady) {
       view.jump = null;
       const jump = !state.region && EE.REGIONS.includes(zoomTo.value) ? zoomTo.value : '';
-      EEArcMap.draw(el, rows, { region: state.region || jump, focus: jump ? allSites.filter((d) => d.region === jump) : matching, colorOf: regionColor, linesOf: siteLines, dots: arcDots(dotShown), dotColor: getComputedStyle(el).getPropertyValue('--muted').trim(), dotLinesOf: dotLines, makeTip })
+      EEArcMap.draw(el, rows, { region: state.region || jump, focus: jump ? allSites.filter((d) => d.region === jump) : matching, siteColor: siteColor(), linesOf: siteLines, dots: arcDots(dotShown), dotColorOf: (d) => EE.statusColor(d.status), dotLinesOf: dotLines, makeTip })
         .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, matching); });
       return;
     }
@@ -288,7 +317,7 @@
     const proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [width - 8, height - 8]], focus);
     const path = d3.geoPath(proj);
     const svg = d3.select(el).append('svg').attr('width', width).attr('height', height)
-      .attr('role', 'img').attr('aria-label', 'World map of tracked data center sites, sized by IT capacity and coloured by region');
+      .attr('role', 'img').attr('aria-label', 'World map of tracked data center sites, sized by IT capacity, and other data centers coloured by status');
     const clip = 'map-clip';
     svg.append('clipPath').attr('id', clip).append('rect').attr('width', width).attr('height', height);
     const frame = svg.append('g').attr('clip-path', `url(#${clip})`);
@@ -300,19 +329,22 @@
       .style('fill', (f) => hostSet.has(f) ? 'var(--land-host)' : 'var(--land)');
     const borders = g.append('path').datum(world.borders).attr('d', path).style('fill', 'none').style('stroke', 'var(--border)').style('stroke-width', 0.5);
     let dotLayer = null, dots = [];
-    if (registry && dotsOn.checked) {
+    if (registry) {
       dots = registry.filter(dotShown)
         .map((d) => [...proj([d.lon, d.lat]), d]).filter(([x, y]) => x >= 0 && x <= width && y >= 0 && y <= height);
-      // one path of zero-length round-capped strokes: thousands of dots, one element
-      dotLayer = g.append('path').attr('id', 'registry-layer').attr('d', dots.map(([x, y]) => `M${x.toFixed(3)},${y.toFixed(3)}h0`).join(''))
-        .style('fill', 'none').style('stroke', 'var(--muted)').style('stroke-opacity', 0.6).style('stroke-width', 2.5).style('stroke-linecap', 'round');
+      // One path of zero-length round-capped strokes per status: thousands of dots, a few elements.
+      const byStatus = d3.group(dots, (p) => p[2].status);
+      dotLayer = g.append('g').attr('id', 'registry-layer').style('fill', 'none').style('stroke-opacity', 0.75).style('stroke-width', 2.5).style('stroke-linecap', 'round');
+      dotLayer.selectAll('path').data([...byStatus]).join('path')
+        .attr('d', ([, pts]) => pts.map(([x, y]) => `M${x.toFixed(3)},${y.toFixed(3)}h0`).join(''))
+        .style('stroke', ([status]) => `var(--st-${status})`);
     }
     const r = d3.scaleSqrt().domain([0, 600]).range([0, Math.max(10, width / 40)]);
     const tip = makeTip(el);
     const circles = g.append('g').selectAll('circle').data(rows.slice().sort((a, b) => b.it_mw - a.it_mw)).join('circle')
       .attr('cx', (d) => proj([d.lon, d.lat])[0]).attr('cy', (d) => proj([d.lon, d.lat])[1])
-      .style('fill', (d) => regionColor(d.region)).style('fill-opacity', 0.55)
-      .style('stroke', (d) => regionColor(d.region));
+      .style('fill', 'var(--fg)').style('fill-opacity', 0.18)
+      .style('stroke', 'var(--fg)');
     const hover = addHover(svg, tip, dots);
     // Lines, dots and circles keep their size on screen, so zooming in pulls crowded sites apart.
     addZoom(el, svg, g, { width, height, proj, hover, paint(k) {

@@ -71,15 +71,20 @@
   }
 
   // The small dots: every other data center passed in opts.dots, under the sites.
-  function drawDots(m, dots, color) {
+  function drawDots(m, dots, colorOf) {
     if (state.dots === dots) return;
     state.dots = dots;
     const points = dots.map((d) => [...mercator(d.lon, d.lat), d]);
     state.tree = d3.quadtree(points, (p) => p[0], (p) => p[1]);
-    const symbol = { type: 'simple-marker', style: 'circle', size: 3, color: rgba(color, 0.6), outline: null };
+    const symbols = new Map(); // one per colour
+    const symbolOf = (d) => {
+      const c = colorOf(d);
+      if (!symbols.has(c)) symbols.set(c, { type: 'simple-marker', style: 'circle', size: 3.5, color: rgba(c, 0.75), outline: null });
+      return symbols.get(c);
+    };
     state.dotLayer.removeAll();
-    state.dotLayer.addMany(points.map(([x, y]) => new m.Graphic({
-      geometry: { type: 'point', x, y, spatialReference: { wkid: 3857 } }, symbol
+    state.dotLayer.addMany(points.map(([x, y, d]) => new m.Graphic({
+      geometry: { type: 'point', x, y, spatialReference: { wkid: 3857 } }, symbol: symbolOf(d)
     })));
   }
 
@@ -106,7 +111,7 @@
     if (lines) tip.show(e.native, lines); else tip.hide();
   }
 
-  // el: the map box; rows: sites to show; opts: { region, focus, colorOf, linesOf, dots, dotColor, dotLinesOf, makeTip }
+  // el: the map box; rows: sites to show; opts: { region, focus, siteColor, linesOf, dots, dotColorOf, dotLinesOf, makeTip }
   // focus: the sites to frame. The view moves only when they change, not when a region is switched on or off.
   async function draw(el, rows, opts) {
     const m = await load();
@@ -131,20 +136,20 @@
     }
     state.rows = rows;
     state.opts = opts;
-    drawDots(m, opts.dots, opts.dotColor);
+    drawDots(m, opts.dots, opts.dotColorOf);
     const r = d3.scaleSqrt().domain([0, 600]).range([0, 26]);
     const order = rows.map((d, i) => i).sort((a, b) => rows[b].it_mw - rows[a].it_mw);
     state.layer.removeAll();
     state.layer.addMany(order.map((i) => {
-      const d = rows[i], col = opts.colorOf(d.region);
+      const d = rows[i];
       return new m.Graphic({
         geometry: { type: 'point', longitude: +d.lon, latitude: +d.lat },
         attributes: { i },
         symbol: {
           type: 'simple-marker', style: 'circle',
           size: Math.max(6, r(d.it_mw)),
-          color: rgba(col, 0.55),
-          outline: { color: rgba(col, 1), width: 1 }
+          color: rgba(opts.siteColor, 0.18),
+          outline: { color: rgba(opts.siteColor, 0.85), width: 1 }
         }
       });
     }));
