@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T20:40:36Z",
+ "generated_at": "2026-12-26T23:54:07Z",
  "rule": {
   "spike_times_usual": 1.5,
   "severe_times_usual": 2.0,
@@ -816,7 +816,7 @@
    "days": 3,
    "peak_usd_mwh": 52.1,
    "peak_day": "2026-07-21",
-   "usual_usd_mwh": 29.2,
+   "usual_usd_mwh": 29.1,
    "above_pct": 79,
    "level": "spike",
    "active": false
@@ -1311,7 +1311,7 @@
    "peak_usd_mwh": 31.9,
    "peak_day": "2026-05-11",
    "usual_usd_mwh": 15.0,
-   "above_pct": 112,
+   "above_pct": 113,
    "level": "severe",
    "active": false
   },
@@ -1568,7 +1568,7 @@
    "days": 1,
    "peak_usd_mwh": 53.9,
    "peak_day": "2026-03-20",
-   "usual_usd_mwh": 22.2,
+   "usual_usd_mwh": 22.1,
    "above_pct": 143,
    "level": "severe",
    "active": false
@@ -1782,7 +1782,7 @@
    "days": 5,
    "peak_usd_mwh": 69.0,
    "peak_day": "2026-01-26",
-   "usual_usd_mwh": 32.7,
+   "usual_usd_mwh": 32.8,
    "above_pct": 111,
    "level": "severe",
    "active": false
