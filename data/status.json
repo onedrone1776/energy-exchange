@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-27T00:54:28Z",
+  "run_at": "2026-12-27T07:21:22Z",
   "providers": [
     {
       "name": "Ember",
@@ -45,33 +45,28 @@
     },
     {
       "name": "Energy-Charts",
-      "status": "failed",
-      "values": 0,
+      "status": "partial",
+      "values": 11,
       "errors": [
-        "IE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "IE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "IE price: licence does not allow public use, kept sample",
         "GB generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "NL price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "NL generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=nl&start=2026-12-20T00%3A00Z&end=2026-12-27T00%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
-        "DE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "NL generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "DE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "FR price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "FR generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "SE price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=SE1&start=2026-11-27T00%3A00Z&end=2026-12-27T00%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new ",
-        "SE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "NO price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=NO2&start=2026-11-27T00%3A00Z&end=2026-12-27T00%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new ",
+        "SE price: licence does not allow public use, kept sample",
         "NO generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "ES price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "ES generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "ES price: licence does not allow public use, kept sample",
         "IT price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "IT generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
       ]
     },
     {
       "name": "IESO and Hydro-Quebec",
-      "status": "ok",
-      "values": 4,
-      "errors": []
+      "status": "partial",
+      "values": 2,
+      "errors": [
+        "CA-QC: JSONDecodeError: Unterminated string starting at: line 366 column 7 (char 7542)"
+      ]
     },
     {
       "name": "ICE hub prices (EIA)",
@@ -82,9 +77,9 @@
     {
       "name": "ENTSO-E",
       "status": "partial",
-      "values": 12,
+      "values": 21,
       "errors": [
-        "time budget reached, SE and later zones kept their last values"
+        "time budget reached, IT and later zones kept their last values"
       ]
     },
     {
@@ -140,7 +135,7 @@
     "date": "2026-12-24",
     "source": "European Central Bank"
   },
-  "values_applied": 481,
+  "values_applied": 499,
   "zones_refreshed": 62,
   "zones_total": 62
 }
