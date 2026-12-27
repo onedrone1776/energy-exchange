@@ -108,7 +108,7 @@ A value that could not be refreshed keeps its last good value. The portal and th
 | [Ember European prices](https://ember-energy.org/data/european-wholesale-electricity-price-data/) | Austria, Denmark, Finland, Greece, Poland, Portugal | Wholesale price (monthly average) | None needed | Free, CC BY 4.0 |
 | Published prices (`data/baseline/published_prices.csv`) | Asia-Pacific, Africa, Middle East, Latin America, Canada, GB, Iceland, Russia, Turkey | Wholesale price, tariff | None needed | Free, updated by hand, checked monthly |
 | Clean power costs (`data/baseline/clean_power_costs.csv`) | All | New solar, wind, hydro and geothermal cost | None needed | Free: IRENA and Berkeley Lab |
-| JEPX, EMI and AEMO (`pipeline/providers/market_months.py`) | Japan, New Zealand, Australia | Wholesale price (monthly, 12 months in Australia) | None needed | Free with credit; EMI is CC BY 4.0 |
+| JEPX, EMI and AEMO (`pipeline/providers/market_months.py`) | Japan, New Zealand, Australia | Wholesale price (monthly, 12 months in Australia) | None needed | Free with credit; EMI is CC BY 4.0. Their daily prices, for the trends page, are read by `market_days.py` in the history job |
 | Price history (`pipeline/providers/history_prices.py`) | California, Texas, Ontario, GB, Brazil; US zones for the tariff's months | Wholesale price | None needed | From `data/history/prices.csv` |
 | [ENTSO-E](https://transparency.entsoe.eu) | EU and Nordic bidding zones | Day-ahead price in US$ (ECB rate), renewable share, carbon (estimated) | `ENTSOE_API_KEY` | Free, optional: overrides Energy-Charts when set (request API access by email after registering) |
 | [Electricity Maps](https://www.electricitymaps.com/data-portal) | Any zone in `pipeline/config.py` | Live carbon intensity, overrides the free values | `ELECTRICITYMAPS_API_KEY` | Paid, optional upgrade |
@@ -150,7 +150,7 @@ Run the tests, and the outlook's own test (`python -m pipeline.forecast --test`)
 
 ## Trends licences
 
-ICE hub prices are republished by EIA with ICE's permission, IESO data is under IESO's website terms, and Hydro-Québec data is CC BY-NC 4.0. Review these three before any commercial use. ERCOT, Elexon (BMRS licence), Energy-Charts, Ember and ONS (CC BY 4.0) and EIA-930 (public domain) allow reuse with credit. If the site address changes, update `SITE_URL` in `pipeline/config.py`, which sets the links in the alert feed.
+ICE hub prices are republished by EIA with ICE's permission, IESO data is under IESO's website terms, and Hydro-Québec data is CC BY-NC 4.0. Review these three before any commercial use. ERCOT, Elexon (BMRS licence), Energy-Charts, Ember and ONS (CC BY 4.0), EIA-930 (public domain), JEPX, AEMO and EMI (CC BY 4.0) allow reuse with credit. If the site address changes, update `SITE_URL` in `pipeline/config.py`, which sets the links in the alert feed.
 
 ## World registry licences
 

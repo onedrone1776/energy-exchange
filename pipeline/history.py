@@ -32,7 +32,7 @@ import requests
 from .config import (EIA_RESPONDENT, EMBER_COUNTRY, ENERGY_CHARTS, HISTORY_START, ICE_HUB,
                      ISO_MIX, SITE_URL)
 from .mix import eia_category, entsoe_category, summarise, water_intensity
-from .providers import canada, eia_wholesale, ember, energy_charts, us_iso
+from .providers import canada, eia_wholesale, ember, energy_charts, market_days, us_iso
 from .providers.ember import ember_mixes
 from .redact import redact
 
@@ -73,7 +73,7 @@ class Fx:
         for row in csv.DictReader(io.StringIO(text)):
             row = {(k or "").strip(): (v or "").strip() for k, v in row.items() if k}
             rates = {"EUR": 1.0}
-            for cur in ("USD", "GBP", "CAD", "BRL"):
+            for cur in ("USD", "GBP", "CAD", "BRL", "JPY", "AUD", "NZD"):
                 try:
                     rates[cur] = float(row.get(cur, ""))
                 except ValueError:
@@ -612,6 +612,9 @@ ICE = {"source": "ICE, republished by EIA", "url": "https://www.eia.gov/electric
 CAISO = {"source": "CAISO", "url": "https://oasis.caiso.com", "licence": "Public data, © California ISO"}
 ERCOT = {"source": "ERCOT", "url": "https://www.ercot.com/gridinfo/generation", "licence": "Free reuse of public data under ERCOT's terms"}
 IESO = {"source": "IESO", "url": "https://www.ieso.ca/power-data", "licence": "IESO terms of use"}
+JEPX = {"source": "JEPX", "url": "https://www.jepx.jp/electricpower/market-data/spot/", "licence": "Free use with JEPX named as the source"}
+AEMO = {"source": "AEMO", "url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data", "licence": "Free use with credit under AEMO's copyright permissions",
+        "basis": "Spot price, average of all 5-minute intervals"}
 EMBER = {"source": "Ember", "url": "https://ember-energy.org", "licence": "CC BY 4.0"}
 DAY_AHEAD = "Day-ahead price, average of all hours"
 
@@ -629,8 +632,14 @@ PRICE_SERIES = {
     "NO2": {"name": "Norway (NO2, south-west)", **EC, "basis": DAY_AHEAD},
     "IT-North": {"name": "Italy (North)", **EC, "basis": DAY_AHEAD},
     "Brazil SE": {"name": "Brazil (Southeast)", "source": "ONS", "url": "https://dados.ons.org.br", "licence": "CC BY 4.0", "basis": "Marginal operating cost (CMO), average of all half-hours: the grid operator's cost signal, not a traded price"},
+    "Japan Tokyo": {"name": "Japan (Tokyo)", **JEPX, "basis": DAY_AHEAD},
+    "Japan Kansai": {"name": "Japan (Kansai)", **JEPX, "basis": DAY_AHEAD},
+    "Australia NSW": {"name": "Australia (New South Wales)", **AEMO},
+    "Australia VIC": {"name": "Australia (Victoria)", **AEMO},
+    "New Zealand": {"name": "New Zealand (Auckland)", "source": "Electricity Authority (EMI)", "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices", "licence": "CC BY 4.0", "basis": "Spot price at Otahuhu, average of all half-hours; the latest days are interim until the final price is published"},
 }
 PRICE_ZONES = {**ICE_HUB, "US-CA": "CAISO NP15", "US-TX": "ERCOT North", "CA-ON": "Ontario", "GB": "GB", "BR": "Brazil SE",
+               **market_days.JEPX_SERIES, **market_days.AEMO_SERIES, "NZ": market_days.EMI_SERIES,
                **{z: b for z, (_, b) in ENERGY_CHARTS.items() if b in PRICE_SERIES}}
 
 
@@ -714,6 +723,9 @@ def main(argv=None, session=None, now=None):
         ("Elexon prices", prices_elexon, ["GB"], True),
         ("IESO prices", prices_ieso, ["Ontario"], True),
         ("ONS prices", prices_ons, ["Brazil SE"], True),
+        ("JEPX prices", market_days.prices_jepx, list(market_days.JEPX_SERIES.values()), True),
+        ("AEMO prices", market_days.prices_aemo, list(market_days.AEMO_SERIES.values()), True),
+        ("EMI prices", market_days.prices_emi, [market_days.EMI_SERIES], True),
         ("Energy-Charts prices", prices_energy_charts, ec_open, True),
     ]
     for name, fn, ids, needs_fx in sources:
