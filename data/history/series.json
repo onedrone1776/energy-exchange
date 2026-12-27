@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T07:19:20Z",
+ "generated_at": "2026-12-27T18:34:57Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -63,7 +63,7 @@
      "US-TX"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "Ontario": {
     "name": "Ontario",
@@ -75,7 +75,7 @@
      "CA-ON"
     ],
     "first": "2026-09-23",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "GB": {
     "name": "Great Britain",
@@ -99,7 +99,7 @@
      "NL"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-24"
+    "last": "2026-12-28"
    },
    "DE-LU": {
     "name": "Germany",
@@ -111,7 +111,7 @@
      "DE"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-24"
+    "last": "2026-12-28"
    },
    "FR": {
     "name": "France",
@@ -123,7 +123,7 @@
      "FR"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-24"
+    "last": "2026-12-28"
    },
    "NO2": {
     "name": "Norway (NO2, south-west)",
@@ -135,7 +135,7 @@
      "NO"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "IT-North": {
     "name": "Italy (North)",
@@ -147,7 +147,7 @@
      "IT"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-24"
+    "last": "2026-12-28"
    },
    "Brazil SE": {
     "name": "Brazil (Southeast)",
@@ -235,7 +235,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-IL": {
     "series": "PJM",
@@ -244,7 +244,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-OH": {
     "series": "PJM",
@@ -253,7 +253,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -271,7 +271,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -280,7 +280,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-CA": {
     "series": "CAISO",
@@ -298,7 +298,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "IE": {
     "series": "IE",
@@ -325,7 +325,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "DE": {
     "series": "DE",
@@ -334,7 +334,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "FR": {
     "series": "FR",
@@ -370,7 +370,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "IT": {
     "series": "IT",
@@ -388,7 +388,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -744,7 +744,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-IL": {
     "series": "PJM",
@@ -753,7 +753,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-OH": {
     "series": "PJM",
@@ -762,7 +762,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -780,7 +780,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -789,7 +789,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-CA": {
     "series": "CAISO",
@@ -807,7 +807,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "IE": {
     "series": "IE",
@@ -834,7 +834,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "DE": {
     "series": "DE",
@@ -843,7 +843,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "FR": {
     "series": "FR",
@@ -879,7 +879,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "IT": {
     "series": "IT",
@@ -897,7 +897,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -1256,7 +1256,7 @@
   },
   {
    "name": "ERCOT prices",
-   "values": 361,
+   "values": 362,
    "errors": []
   },
   {
@@ -1266,7 +1266,7 @@
   },
   {
    "name": "IESO prices",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
@@ -1276,15 +1276,11 @@
   },
   {
    "name": "Energy-Charts prices",
-   "values": 11,
+   "values": 60,
    "errors": [
     "IE(SEM): licence does not allow public use, left out",
-    "NL 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "DE-LU 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "FR 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
     "SE1: licence does not allow public use, left out",
-    "ES 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "IT-North 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+    "ES: licence does not allow public use, left out"
    ]
   },
   {
@@ -1294,22 +1290,18 @@
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 54,
+   "values": 60,
    "errors": []
   },
   {
    "name": "IESO and Hydro-Quebec mix",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
    "name": "Energy-Charts mix",
-   "values": 60,
-   "errors": [
-    "NL 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "DE 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "ES 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
-   ]
+   "values": 90,
+   "errors": []
   },
   {
    "name": "Ember monthly",
