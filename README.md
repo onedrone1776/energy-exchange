@@ -33,7 +33,19 @@ No build step or package install is needed. D3 v7 is included in `assets/js/`.
 
 ## Map
 
-The portal draws its own map from Natural Earth country boundaries. It needs no map key and loads no scripts from other sites.
+The portal map uses an Esri basemap through the [ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/javascript/latest/) when an ArcGIS API key is set, and otherwise draws its own map from Natural Earth country boundaries.
+
+To switch on the Esri map:
+
+1. Create a free [ArcGIS Location Platform](https://location.arcgis.com/sign-up/) account (the free tier includes 2 million basemap tiles a month).
+2. In the developer dashboard, create an API key with the **Basemap styles service** privilege only, and set its allowed referrers to the address the site is served from: `https://internationalenergyexchange.com`.
+3. Add it here as the repository secret `ARCGIS_API_KEY`, then run the **Deploy site to GitHub Pages** workflow.
+
+The portal asks Esri whether it accepts the key before it loads any Esri script. If Esri refuses (wrong referrer, expired key), the portal keeps its built-in map and writes the reason to the browser console.
+
+Changing the allowed referrers in ArcGIS invalidates the existing key: regenerate it, update the `ARCGIS_API_KEY` secret, and run the deploy workflow again.
+
+The key ends up in the published page, as with any browser map key, which is why the referrer limit matters.
 
 ## Data
 

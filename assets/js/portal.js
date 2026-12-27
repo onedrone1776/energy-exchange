@@ -131,6 +131,12 @@
     render();
   }
 
+  // Esri basemap when an ArcGIS key is configured, else the built-in Natural Earth map.
+  let arcReady = false;
+  if (window.EEArcMap && EEArcMap.enabled) {
+    EEArcMap.load().then(() => { arcReady = true; render(); }).catch((e) => console.warn('ArcGIS map off:', e.message));
+  }
+
   function drawSwitches(rows) {
     regionSwitches.querySelectorAll('[data-region]').forEach((b) => {
       const r = b.dataset.region;
@@ -246,9 +252,16 @@
     drawSwitches(matching);
     const rows = matching.filter((d) => onMap(d.region));
     const dotShown = (d) => onMap(d.region) && (!state.region || d.region === state.region);
-    dotsLabel.hidden = !registry;
+    dotsLabel.hidden = arcReady || !registry; // the dots are drawn on the built-in map only
     if (registry) document.getElementById('registry-count').textContent = fmt(registry.filter(dotShown).length);
     zoomToLabel.hidden = !!state.region; // the page's region filter already zooms to its region
+    if (arcReady) {
+      view.jump = null;
+      const jump = !state.region && EE.REGIONS.includes(zoomTo.value) ? zoomTo.value : '';
+      EEArcMap.draw(el, rows, { region: state.region || jump, focus: jump ? allSites.filter((d) => d.region === jump) : matching, colorOf: regionColor, linesOf: siteLines, makeTip })
+        .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, matching); });
+      return;
+    }
     d3.select(el).select('svg').interrupt();
     el.replaceChildren();
     const width = el.clientWidth || 800;
