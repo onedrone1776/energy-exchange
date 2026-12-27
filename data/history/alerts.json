@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:19:14Z",
+ "generated_at": "2026-12-27T22:32:49Z",
  "rule": {
   "spike_times_usual": 1.5,
   "severe_times_usual": 2.0,
@@ -7,6 +7,22 @@
   "usual_window_days": 30
  },
  "alerts": [
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-12-21",
+   "end": "2026-12-22",
+   "days": 2,
+   "peak_usd_mwh": 66.4,
+   "peak_day": "2026-12-21",
+   "usual_usd_mwh": 31.5,
+   "above_pct": 111,
+   "level": "severe",
+   "active": false
+  },
   {
    "series": "Brazil SE",
    "name": "Brazil (Southeast)",
@@ -21,6 +37,38 @@
    "usual_usd_mwh": 2.1,
    "above_pct": null,
    "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "days": 2,
+   "peak_usd_mwh": 78.3,
+   "peak_day": "2026-12-12",
+   "usual_usd_mwh": 44.2,
+   "above_pct": 77,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "days": 1,
+   "peak_usd_mwh": 104.2,
+   "peak_day": "2026-12-12",
+   "usual_usd_mwh": 68.2,
+   "above_pct": 53,
+   "level": "spike",
    "active": false
   },
   {
@@ -88,6 +136,102 @@
    "active": false
   },
   {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-12-03",
+   "end": "2026-12-03",
+   "days": 1,
+   "peak_usd_mwh": 111.9,
+   "peak_day": "2026-12-03",
+   "usual_usd_mwh": 61.5,
+   "above_pct": 82,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-12-03",
+   "end": "2026-12-03",
+   "days": 1,
+   "peak_usd_mwh": 67.6,
+   "peak_day": "2026-12-03",
+   "usual_usd_mwh": 44.0,
+   "above_pct": 53,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-11-24",
+   "end": "2026-11-28",
+   "days": 4,
+   "peak_usd_mwh": 80.0,
+   "peak_day": "2026-11-27",
+   "usual_usd_mwh": 37.0,
+   "above_pct": 116,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-11-26",
+   "end": "2026-11-27",
+   "days": 2,
+   "peak_usd_mwh": 88.3,
+   "peak_day": "2026-11-27",
+   "usual_usd_mwh": 48.2,
+   "above_pct": 83,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-11-24",
+   "end": "2026-11-24",
+   "days": 1,
+   "peak_usd_mwh": 250.0,
+   "peak_day": "2026-11-24",
+   "usual_usd_mwh": 162.4,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-11-19",
+   "end": "2026-11-21",
+   "days": 2,
+   "peak_usd_mwh": 94.1,
+   "peak_day": "2026-11-21",
+   "usual_usd_mwh": 49.0,
+   "above_pct": 92,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "Brazil SE",
    "name": "Brazil (Southeast)",
    "zones": [
@@ -122,6 +266,22 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-11-17",
+   "end": "2026-11-18",
+   "days": 2,
+   "peak_usd_mwh": 51.5,
+   "peak_day": "2026-11-18",
+   "usual_usd_mwh": 29.0,
+   "above_pct": 78,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "ERCOT North",
    "name": "ERCOT North hub (Texas)",
    "zones": [
@@ -135,6 +295,38 @@
    "usual_usd_mwh": 30.9,
    "above_pct": 73,
    "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-11-13",
+   "end": "2026-11-15",
+   "days": 2,
+   "peak_usd_mwh": 123.1,
+   "peak_day": "2026-11-13",
+   "usual_usd_mwh": 64.1,
+   "above_pct": 92,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-11-13",
+   "end": "2026-11-14",
+   "days": 2,
+   "peak_usd_mwh": 130.6,
+   "peak_day": "2026-11-13",
+   "usual_usd_mwh": 42.5,
+   "above_pct": 207,
+   "level": "severe",
    "active": false
   },
   {
@@ -236,6 +428,22 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-11-04",
+   "end": "2026-11-09",
+   "days": 4,
+   "peak_usd_mwh": 99.1,
+   "peak_day": "2026-11-04",
+   "usual_usd_mwh": 34.3,
+   "above_pct": 189,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "ERCOT North",
    "name": "ERCOT North hub (Texas)",
    "zones": [
@@ -300,6 +508,22 @@
    "active": false
   },
   {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-10-21",
+   "end": "2026-11-02",
+   "days": 10,
+   "peak_usd_mwh": 89.9,
+   "peak_day": "2026-11-02",
+   "usual_usd_mwh": 32.8,
+   "above_pct": 174,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "NL",
    "name": "Netherlands",
    "zones": [
@@ -312,6 +536,22 @@
    "peak_day": "2026-10-29",
    "usual_usd_mwh": 188.8,
    "above_pct": 84,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-10-30",
+   "end": "2026-10-30",
+   "days": 1,
+   "peak_usd_mwh": 191.7,
+   "peak_day": "2026-10-30",
+   "usual_usd_mwh": 118.7,
+   "above_pct": 62,
    "level": "spike",
    "active": false
   },
@@ -344,6 +584,38 @@
    "peak_day": "2026-10-26",
    "usual_usd_mwh": 58.9,
    "above_pct": 76,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-10-19",
+   "end": "2026-10-23",
+   "days": 5,
+   "peak_usd_mwh": 191.1,
+   "peak_day": "2026-10-20",
+   "usual_usd_mwh": 93.5,
+   "above_pct": 104,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-10-21",
+   "end": "2026-10-23",
+   "days": 3,
+   "peak_usd_mwh": 64.8,
+   "peak_day": "2026-10-21",
+   "usual_usd_mwh": 33.6,
+   "above_pct": 93,
    "level": "spike",
    "active": false
   },
@@ -382,6 +654,54 @@
    "active": false
   },
   {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-10-14",
+   "end": "2026-10-14",
+   "days": 1,
+   "peak_usd_mwh": 58.2,
+   "peak_day": "2026-10-14",
+   "usual_usd_mwh": 25.9,
+   "above_pct": 124,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-10-05",
+   "end": "2026-10-13",
+   "days": 8,
+   "peak_usd_mwh": 451.6,
+   "peak_day": "2026-10-12",
+   "usual_usd_mwh": 54.4,
+   "above_pct": 730,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-10-12",
+   "end": "2026-10-12",
+   "days": 1,
+   "peak_usd_mwh": 64.7,
+   "peak_day": "2026-10-12",
+   "usual_usd_mwh": 27.9,
+   "above_pct": 132,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "Palo Verde",
    "name": "Palo Verde hub (Arizona)",
    "zones": [
@@ -411,6 +731,38 @@
    "usual_usd_mwh": 43.4,
    "above_pct": 79,
    "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-10-01",
+   "end": "2026-10-05",
+   "days": 4,
+   "peak_usd_mwh": 96.7,
+   "peak_day": "2026-10-05",
+   "usual_usd_mwh": 29.8,
+   "above_pct": 225,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-10-05",
+   "end": "2026-10-05",
+   "days": 1,
+   "peak_usd_mwh": 53.9,
+   "peak_day": "2026-10-05",
+   "usual_usd_mwh": 22.1,
+   "above_pct": 144,
+   "level": "severe",
    "active": false
   },
   {
@@ -445,6 +797,54 @@
    "usual_usd_mwh": 13.8,
    "above_pct": 172,
    "level": "severe",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-09-22",
+   "end": "2026-09-27",
+   "days": 5,
+   "peak_usd_mwh": 55.3,
+   "peak_day": "2026-09-24",
+   "usual_usd_mwh": 21.1,
+   "above_pct": 162,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-09-23",
+   "end": "2026-09-25",
+   "days": 3,
+   "peak_usd_mwh": 57.2,
+   "peak_day": "2026-09-24",
+   "usual_usd_mwh": 33.7,
+   "above_pct": 70,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-09-21",
+   "end": "2026-09-24",
+   "days": 3,
+   "peak_usd_mwh": 77.8,
+   "peak_day": "2026-09-23",
+   "usual_usd_mwh": 44.3,
+   "above_pct": 76,
+   "level": "spike",
    "active": false
   },
   {
@@ -514,6 +914,38 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-09-18",
+   "end": "2026-09-18",
+   "days": 1,
+   "peak_usd_mwh": 48.9,
+   "peak_day": "2026-09-18",
+   "usual_usd_mwh": 24.5,
+   "above_pct": 99,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-09-17",
+   "end": "2026-09-17",
+   "days": 1,
+   "peak_usd_mwh": 51.4,
+   "peak_day": "2026-09-17",
+   "usual_usd_mwh": 33.7,
+   "above_pct": 52,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "DE-LU",
    "name": "Germany",
    "zones": [
@@ -558,6 +990,22 @@
    "peak_day": "2026-09-14",
    "usual_usd_mwh": 163.9,
    "above_pct": 52,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-09-14",
+   "end": "2026-09-14",
+   "days": 1,
+   "peak_usd_mwh": 44.1,
+   "peak_day": "2026-09-14",
+   "usual_usd_mwh": 24.7,
+   "above_pct": 79,
    "level": "spike",
    "active": false
   },
@@ -644,6 +1092,38 @@
    "active": false
   },
   {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-08-27",
+   "end": "2026-08-27",
+   "days": 1,
+   "peak_usd_mwh": 80.9,
+   "peak_day": "2026-08-27",
+   "usual_usd_mwh": 52.9,
+   "above_pct": 53,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-08-25",
+   "end": "2026-08-27",
+   "days": 3,
+   "peak_usd_mwh": 78.5,
+   "peak_day": "2026-08-27",
+   "usual_usd_mwh": 36.9,
+   "above_pct": 113,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "ERCOT North",
    "name": "ERCOT North hub (Texas)",
    "zones": [
@@ -657,6 +1137,22 @@
    "usual_usd_mwh": 30.2,
    "above_pct": 85,
    "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-08-17",
+   "end": "2026-08-21",
+   "days": 4,
+   "peak_usd_mwh": 86.7,
+   "peak_day": "2026-08-20",
+   "usual_usd_mwh": 41.5,
+   "above_pct": 109,
+   "level": "severe",
    "active": false
   },
   {
@@ -724,6 +1220,38 @@
    "active": false
   },
   {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-08-13",
+   "end": "2026-08-15",
+   "days": 3,
+   "peak_usd_mwh": 68.7,
+   "peak_day": "2026-08-14",
+   "usual_usd_mwh": 39.2,
+   "above_pct": 75,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-08-11",
+   "end": "2026-08-12",
+   "days": 2,
+   "peak_usd_mwh": 75.5,
+   "peak_day": "2026-08-12",
+   "usual_usd_mwh": 38.1,
+   "above_pct": 98,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -742,6 +1270,54 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-08-04",
+   "end": "2026-08-07",
+   "days": 4,
+   "peak_usd_mwh": 206.2,
+   "peak_day": "2026-08-04",
+   "usual_usd_mwh": 34.8,
+   "above_pct": 492,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-08-05",
+   "end": "2026-08-07",
+   "days": 3,
+   "peak_usd_mwh": 93.8,
+   "peak_day": "2026-08-05",
+   "usual_usd_mwh": 39.2,
+   "above_pct": 139,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-08-06",
+   "end": "2026-08-06",
+   "days": 1,
+   "peak_usd_mwh": 86.2,
+   "peak_day": "2026-08-06",
+   "usual_usd_mwh": 55.4,
+   "above_pct": 56,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "Mid-C",
    "name": "Mid-Columbia hub (Oregon)",
    "zones": [
@@ -755,6 +1331,38 @@
    "usual_usd_mwh": 58.7,
    "above_pct": 123,
    "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-07-30",
+   "end": "2026-07-31",
+   "days": 2,
+   "peak_usd_mwh": 100.8,
+   "peak_day": "2026-07-31",
+   "usual_usd_mwh": 38.6,
+   "above_pct": 161,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-07-30",
+   "end": "2026-07-30",
+   "days": 1,
+   "peak_usd_mwh": 92.4,
+   "peak_day": "2026-07-30",
+   "usual_usd_mwh": 54.6,
+   "above_pct": 69,
+   "level": "spike",
    "active": false
   },
   {
@@ -790,6 +1398,54 @@
    "active": false
   },
   {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-07-13",
+   "end": "2026-07-27",
+   "days": 11,
+   "peak_usd_mwh": 154.8,
+   "peak_day": "2026-07-24",
+   "usual_usd_mwh": 78.3,
+   "above_pct": 98,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-07-27",
+   "end": "2026-07-27",
+   "days": 1,
+   "peak_usd_mwh": 139.4,
+   "peak_day": "2026-07-27",
+   "usual_usd_mwh": 35.4,
+   "above_pct": 294,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Japan Tokyo",
+   "name": "Japan (Tokyo)",
+   "zones": [
+    "JP-TKY"
+   ],
+   "start": "2026-07-23",
+   "end": "2026-07-23",
+   "days": 1,
+   "peak_usd_mwh": 167.5,
+   "peak_day": "2026-07-23",
+   "usual_usd_mwh": 107.7,
+   "above_pct": 56,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "ERCOT North",
    "name": "ERCOT North hub (Texas)",
    "zones": [
@@ -803,6 +1459,22 @@
    "usual_usd_mwh": 27.4,
    "above_pct": 140,
    "level": "severe",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-07-22",
+   "end": "2026-07-22",
+   "days": 1,
+   "peak_usd_mwh": 63.7,
+   "peak_day": "2026-07-22",
+   "usual_usd_mwh": 34.8,
+   "above_pct": 83,
+   "level": "spike",
    "active": false
   },
   {
@@ -904,6 +1576,38 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-07-11",
+   "end": "2026-07-12",
+   "days": 2,
+   "peak_usd_mwh": 63.9,
+   "peak_day": "2026-07-11",
+   "usual_usd_mwh": 32.8,
+   "above_pct": 95,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-07-07",
+   "end": "2026-07-10",
+   "days": 4,
+   "peak_usd_mwh": 248.6,
+   "peak_day": "2026-07-08",
+   "usual_usd_mwh": 43.0,
+   "above_pct": 478,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -919,6 +1623,22 @@
    "usual_usd_mwh": 72.4,
    "above_pct": 55,
    "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-06-30",
+   "end": "2026-07-07",
+   "days": 6,
+   "peak_usd_mwh": 71.2,
+   "peak_day": "2026-07-03",
+   "usual_usd_mwh": 25.3,
+   "above_pct": 182,
+   "level": "severe",
    "active": false
   },
   {
@@ -984,6 +1704,38 @@
    "peak_day": "2026-06-24",
    "usual_usd_mwh": 51.8,
    "above_pct": 246,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-06-21",
+   "end": "2026-06-30",
+   "days": 9,
+   "peak_usd_mwh": 127.2,
+   "peak_day": "2026-06-22",
+   "usual_usd_mwh": 35.3,
+   "above_pct": 260,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-06-23",
+   "end": "2026-06-30",
+   "days": 6,
+   "peak_usd_mwh": 106.2,
+   "peak_day": "2026-06-24",
+   "usual_usd_mwh": 50.0,
+   "above_pct": 112,
    "level": "severe",
    "active": false
   },
@@ -1154,6 +1906,22 @@
    "active": false
   },
   {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-06-02",
+   "end": "2026-06-02",
+   "days": 1,
+   "peak_usd_mwh": 141.8,
+   "peak_day": "2026-06-02",
+   "usual_usd_mwh": 91.9,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "DE-LU",
    "name": "Germany",
    "zones": [
@@ -1186,6 +1954,86 @@
    "active": false
   },
   {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-05-26",
+   "end": "2026-05-28",
+   "days": 3,
+   "peak_usd_mwh": 140.3,
+   "peak_day": "2026-05-27",
+   "usual_usd_mwh": 84.7,
+   "above_pct": 66,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-05-26",
+   "end": "2026-05-28",
+   "days": 3,
+   "peak_usd_mwh": 112.0,
+   "peak_day": "2026-05-27",
+   "usual_usd_mwh": 51.5,
+   "above_pct": 118,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-05-27",
+   "end": "2026-05-28",
+   "days": 2,
+   "peak_usd_mwh": 96.2,
+   "peak_day": "2026-05-28",
+   "usual_usd_mwh": 45.8,
+   "above_pct": 110,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-05-19",
+   "end": "2026-05-22",
+   "days": 4,
+   "peak_usd_mwh": 141.9,
+   "peak_day": "2026-05-21",
+   "usual_usd_mwh": 75.6,
+   "above_pct": 88,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-05-09",
+   "end": "2026-05-22",
+   "days": 10,
+   "peak_usd_mwh": 122.7,
+   "peak_day": "2026-05-18",
+   "usual_usd_mwh": 30.9,
+   "above_pct": 296,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "FR",
    "name": "France",
    "zones": [
@@ -1198,6 +2046,22 @@
    "peak_day": "2026-05-18",
    "usual_usd_mwh": 32.4,
    "above_pct": 186,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-05-17",
+   "end": "2026-05-21",
+   "days": 3,
+   "peak_usd_mwh": 130.2,
+   "peak_day": "2026-05-18",
+   "usual_usd_mwh": 42.1,
+   "above_pct": 209,
    "level": "severe",
    "active": false
   },
@@ -1236,6 +2100,22 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-05-19",
+   "end": "2026-05-20",
+   "days": 2,
+   "peak_usd_mwh": 77.8,
+   "peak_day": "2026-05-20",
+   "usual_usd_mwh": 45.8,
+   "above_pct": 70,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "DE-LU",
    "name": "Germany",
    "zones": [
@@ -1263,6 +2143,22 @@
    "peak_usd_mwh": 158.5,
    "peak_day": "2026-05-18",
    "usual_usd_mwh": 95.9,
+   "above_pct": 65,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-05-14",
+   "end": "2026-05-14",
+   "days": 1,
+   "peak_usd_mwh": 115.6,
+   "peak_day": "2026-05-14",
+   "usual_usd_mwh": 70.2,
    "above_pct": 65,
    "level": "spike",
    "active": false
@@ -1364,6 +2260,38 @@
    "active": false
   },
   {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-05-05",
+   "end": "2026-05-05",
+   "days": 1,
+   "peak_usd_mwh": 60.5,
+   "peak_day": "2026-05-05",
+   "usual_usd_mwh": 39.2,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-05-05",
+   "end": "2026-05-05",
+   "days": 1,
+   "peak_usd_mwh": 55.5,
+   "peak_day": "2026-05-05",
+   "usual_usd_mwh": 21.1,
+   "above_pct": 163,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "Mid-C",
    "name": "Mid-Columbia hub (Oregon)",
    "zones": [
@@ -1376,6 +2304,22 @@
    "peak_day": "2026-05-05",
    "usual_usd_mwh": 9.8,
    "above_pct": 158,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-04-27",
+   "end": "2026-04-29",
+   "days": 3,
+   "peak_usd_mwh": 48.4,
+   "peak_day": "2026-04-27",
+   "usual_usd_mwh": 22.1,
+   "above_pct": 119,
    "level": "severe",
    "active": false
   },
@@ -1396,6 +2340,22 @@
    "active": false
   },
   {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-04-19",
+   "end": "2026-04-20",
+   "days": 2,
+   "peak_usd_mwh": 58.4,
+   "peak_day": "2026-04-20",
+   "usual_usd_mwh": 25.7,
+   "above_pct": 127,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -1410,6 +2370,22 @@
    "peak_day": "2026-04-15",
    "usual_usd_mwh": 56.8,
    "above_pct": 111,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-04-14",
+   "end": "2026-04-15",
+   "days": 2,
+   "peak_usd_mwh": 72.1,
+   "peak_day": "2026-04-14",
+   "usual_usd_mwh": 32.4,
+   "above_pct": 122,
    "level": "severe",
    "active": false
   },
@@ -1462,6 +2438,54 @@
    "active": false
   },
   {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-04-07",
+   "end": "2026-04-10",
+   "days": 3,
+   "peak_usd_mwh": 144.9,
+   "peak_day": "2026-04-10",
+   "usual_usd_mwh": 84.9,
+   "above_pct": 71,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-04-08",
+   "end": "2026-04-08",
+   "days": 1,
+   "peak_usd_mwh": 49.8,
+   "peak_day": "2026-04-08",
+   "usual_usd_mwh": 28.8,
+   "above_pct": 73,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Japan Tokyo",
+   "name": "Japan (Tokyo)",
+   "zones": [
+    "JP-TKY"
+   ],
+   "start": "2026-04-01",
+   "end": "2026-04-04",
+   "days": 3,
+   "peak_usd_mwh": 170.3,
+   "peak_day": "2026-04-01",
+   "usual_usd_mwh": 89.3,
+   "above_pct": 91,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "FR",
    "name": "France",
    "zones": [
@@ -1478,6 +2502,22 @@
    "active": false
   },
   {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-04-01",
+   "end": "2026-04-01",
+   "days": 1,
+   "peak_usd_mwh": 124.9,
+   "peak_day": "2026-04-01",
+   "usual_usd_mwh": 74.2,
+   "above_pct": 68,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "FR",
    "name": "France",
    "zones": [
@@ -1490,6 +2530,38 @@
    "peak_day": "2026-03-27",
    "usual_usd_mwh": 63.3,
    "above_pct": 109,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-03-25",
+   "end": "2026-03-26",
+   "days": 2,
+   "peak_usd_mwh": 108.8,
+   "peak_day": "2026-03-25",
+   "usual_usd_mwh": 66.6,
+   "above_pct": 63,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-03-09",
+   "end": "2026-03-25",
+   "days": 16,
+   "peak_usd_mwh": 130.5,
+   "peak_day": "2026-03-18",
+   "usual_usd_mwh": 55.4,
+   "above_pct": 136,
    "level": "severe",
    "active": false
   },
@@ -1558,6 +2630,38 @@
    "active": false
   },
   {
+   "series": "Japan Tokyo",
+   "name": "Japan (Tokyo)",
+   "zones": [
+    "JP-TKY"
+   ],
+   "start": "2026-03-16",
+   "end": "2026-03-20",
+   "days": 4,
+   "peak_usd_mwh": 118.7,
+   "peak_day": "2026-03-16",
+   "usual_usd_mwh": 70.1,
+   "above_pct": 69,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-03-16",
+   "end": "2026-03-20",
+   "days": 5,
+   "peak_usd_mwh": 77.9,
+   "peak_day": "2026-03-19",
+   "usual_usd_mwh": 29.9,
+   "above_pct": 161,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "CAISO NP15",
    "name": "CAISO NP15 hub (northern California)",
    "zones": [
@@ -1571,6 +2675,38 @@
    "usual_usd_mwh": 22.1,
    "above_pct": 143,
    "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-03-17",
+   "end": "2026-03-19",
+   "days": 3,
+   "peak_usd_mwh": 84.8,
+   "peak_day": "2026-03-19",
+   "usual_usd_mwh": 46.8,
+   "above_pct": 81,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-03-16",
+   "end": "2026-03-18",
+   "days": 3,
+   "peak_usd_mwh": 107.9,
+   "peak_day": "2026-03-18",
+   "usual_usd_mwh": 64.0,
+   "above_pct": 69,
+   "level": "spike",
    "active": false
   },
   {
@@ -1656,6 +2792,70 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-02-09",
+   "end": "2026-03-05",
+   "days": 19,
+   "peak_usd_mwh": 75.6,
+   "peak_day": "2026-03-04",
+   "usual_usd_mwh": 36.5,
+   "above_pct": 107,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-02-27",
+   "end": "2026-02-27",
+   "days": 1,
+   "peak_usd_mwh": 48.4,
+   "peak_day": "2026-02-27",
+   "usual_usd_mwh": 31.3,
+   "above_pct": 55,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-02-04",
+   "end": "2026-02-11",
+   "days": 7,
+   "peak_usd_mwh": 273.2,
+   "peak_day": "2026-02-05",
+   "usual_usd_mwh": 39.4,
+   "above_pct": 594,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-02-04",
+   "end": "2026-02-11",
+   "days": 6,
+   "peak_usd_mwh": 66.1,
+   "peak_day": "2026-02-10",
+   "usual_usd_mwh": 29.6,
+   "above_pct": 123,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "PJM West",
    "name": "PJM West hub (Virginia, Illinois, Ohio)",
    "zones": [
@@ -1708,6 +2908,22 @@
    "active": false
   },
   {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-02-02",
+   "end": "2026-02-03",
+   "days": 2,
+   "peak_usd_mwh": 44.1,
+   "peak_day": "2026-02-02",
+   "usual_usd_mwh": 1.1,
+   "above_pct": null,
+   "level": "severe",
+   "active": false
+  },
+  {
    "series": "ERCOT North",
    "name": "ERCOT North hub (Texas)",
    "zones": [
@@ -1721,6 +2937,38 @@
    "usual_usd_mwh": 24.7,
    "above_pct": 2714,
    "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-01-24",
+   "end": "2026-01-31",
+   "days": 8,
+   "peak_usd_mwh": 107.9,
+   "peak_day": "2026-01-27",
+   "usual_usd_mwh": 13.7,
+   "above_pct": 686,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-01-30",
+   "end": "2026-01-31",
+   "days": 2,
+   "peak_usd_mwh": 62.5,
+   "peak_day": "2026-01-30",
+   "usual_usd_mwh": 33.5,
+   "above_pct": 87,
+   "level": "spike",
    "active": false
   },
   {
@@ -1788,6 +3036,38 @@
    "active": false
   },
   {
+   "series": "Japan Kansai",
+   "name": "Japan (Kansai)",
+   "zones": [
+    "JP-KSI"
+   ],
+   "start": "2026-01-26",
+   "end": "2026-01-26",
+   "days": 1,
+   "peak_usd_mwh": 97.2,
+   "peak_day": "2026-01-26",
+   "usual_usd_mwh": 59.0,
+   "above_pct": 65,
+   "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-01-25",
+   "end": "2026-01-25",
+   "days": 1,
+   "peak_usd_mwh": 46.7,
+   "peak_day": "2026-01-25",
+   "usual_usd_mwh": 30.4,
+   "above_pct": 54,
+   "level": "spike",
+   "active": false
+  },
+  {
    "series": "DE-LU",
    "name": "Germany",
    "zones": [
@@ -1801,6 +3081,22 @@
    "usual_usd_mwh": 111.2,
    "above_pct": 65,
    "level": "spike",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-01-20",
+   "end": "2026-01-20",
+   "days": 1,
+   "peak_usd_mwh": 29.5,
+   "peak_day": "2026-01-20",
+   "usual_usd_mwh": 8.5,
+   "above_pct": 248,
+   "level": "severe",
    "active": false
   },
   {
@@ -1833,6 +3129,70 @@
    "usual_usd_mwh": 100.7,
    "above_pct": 54,
    "level": "spike",
+   "active": false
+  },
+  {
+   "series": "New Zealand",
+   "name": "New Zealand (Auckland)",
+   "zones": [
+    "NZ"
+   ],
+   "start": "2026-01-14",
+   "end": "2026-01-14",
+   "days": 1,
+   "peak_usd_mwh": 23.2,
+   "peak_day": "2026-01-14",
+   "usual_usd_mwh": 0.8,
+   "above_pct": null,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-01-13",
+   "end": "2026-01-13",
+   "days": 1,
+   "peak_usd_mwh": 30.6,
+   "peak_day": "2026-01-13",
+   "usual_usd_mwh": 13.1,
+   "above_pct": 134,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia NSW",
+   "name": "Australia (New South Wales)",
+   "zones": [
+    "AU-NSW"
+   ],
+   "start": "2026-01-10",
+   "end": "2026-01-10",
+   "days": 1,
+   "peak_usd_mwh": 333.6,
+   "peak_day": "2026-01-10",
+   "usual_usd_mwh": 38.9,
+   "above_pct": 758,
+   "level": "severe",
+   "active": false
+  },
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-01-06",
+   "end": "2026-01-09",
+   "days": 4,
+   "peak_usd_mwh": 87.8,
+   "peak_day": "2026-01-07",
+   "usual_usd_mwh": 16.6,
+   "above_pct": 428,
+   "level": "severe",
    "active": false
   },
   {
