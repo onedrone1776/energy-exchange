@@ -1,11 +1,9 @@
 name: Refresh trends and price alerts
 
 # Adds the latest days to data/history/ and works out the price spike alerts,
-# then redeploys the site. Runs after the day-ahead auctions: 13:47 UTC for
-# Europe, 22:47 UTC for the Americas.
+# then redeploys the site. Started by clock.yml after the day-ahead auctions; the
+# times are in .github/scripts/start-due-updates.sh.
 on:
-  schedule:
-    - cron: "47 13,22 * * *"
   workflow_dispatch:
     inputs:
       backfill:

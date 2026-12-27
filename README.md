@@ -90,7 +90,9 @@ All logic is in `assets/js/metrics.js`.
 
 ## Live data (phase 1: free sources)
 
-`.github/workflows/ingest.yml` runs every hour. It runs `python -m pipeline.run`, which:
+GitHub starts scheduled workflows late and skips many, so `.github/workflows/clock.yml` keeps the time instead: each run starts the updates that are due, waits an hour, then starts the next run. The wait is a 60 minute wait timer on the `hourly-timer` environment (Settings > Environments, branch `main` only), which uses no runner time. Without that timer, updates start only when GitHub's own schedule does.
+
+`.github/workflows/ingest.yml` is started every hour. It runs `python -m pipeline.run`, which:
 
 1. Starts from `data/baseline/zone_list.csv` and the last published `data/zones.csv`.
 2. Asks each provider whose key is set for fresh values. A provider without a key is skipped, and a failing provider never stops the run.
