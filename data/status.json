@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-26T20:57:10Z",
+  "run_at": "2026-12-26T23:54:05Z",
   "providers": [
     {
       "name": "Ember",
@@ -48,20 +48,20 @@
       "status": "failed",
       "values": 0,
       "errors": [
-        "IE price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=IE%28SEM%29&start=2026-11-26T20%3A00Z&end=2026-12-26T20%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establis",
-        "IE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "GB generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "IE price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=IE%28SEM%29&start=2026-11-26T23%3A00Z&end=2026-12-26T23%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establis",
+        "IE generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=ie&start=2026-12-19T23%3A00Z&end=2026-12-26T23%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "GB generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=uk&start=2026-12-19T23%3A00Z&end=2026-12-26T23%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
         "NL price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "NL generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=nl&start=2026-12-19T20%3A00Z&end=2026-12-26T20%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "NL generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=nl&start=2026-12-19T23%3A00Z&end=2026-12-26T23%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
         "DE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "DE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "FR price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=FR&start=2026-11-26T20%3A00Z&end=2026-12-26T20%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new c",
-        "FR generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=fr&start=2026-12-19T20%3A00Z&end=2026-12-26T20%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "DE generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=de&start=2026-12-19T23%3A00Z&end=2026-12-26T23%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "FR price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "FR generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "SE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "SE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "NO price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=NO2&start=2026-11-26T20%3A00Z&end=2026-12-26T20%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new ",
-        "NO generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=no&start=2026-12-19T20%3A00Z&end=2026-12-26T20%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
-        "ES price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=ES&start=2026-11-26T20%3A00Z&end=2026-12-26T20%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new c",
+        "NO price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "NO generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "ES price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "ES generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "IT price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "IT generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
@@ -82,9 +82,9 @@
     {
       "name": "ENTSO-E",
       "status": "partial",
-      "values": 15,
+      "values": 9,
       "errors": [
-        "time budget reached, NO and later zones kept their last values"
+        "time budget reached, FR and later zones kept their last values"
       ]
     },
     {
@@ -101,11 +101,9 @@
     },
     {
       "name": "Price history",
-      "status": "partial",
-      "values": 12,
-      "errors": [
-        "US-CA: under 15 days of CAISO NP15 prices"
-      ]
+      "status": "ok",
+      "values": 14,
+      "errors": []
     },
     {
       "name": "Eurostat",
@@ -142,7 +140,7 @@
     "date": "2026-12-24",
     "source": "European Central Bank"
   },
-  "values_applied": 482,
+  "values_applied": 478,
   "zones_refreshed": 62,
   "zones_total": 62
 }
