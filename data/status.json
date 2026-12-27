@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-27T07:21:22Z",
+  "run_at": "2026-12-27T15:25:26Z",
   "providers": [
     {
       "name": "Ember",
@@ -46,27 +46,18 @@
     {
       "name": "Energy-Charts",
       "status": "partial",
-      "values": 11,
+      "values": 23,
       "errors": [
         "IE price: licence does not allow public use, kept sample",
-        "GB generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "NL price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "NL generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "DE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "SE price: licence does not allow public use, kept sample",
-        "NO generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "ES price: licence does not allow public use, kept sample",
-        "IT price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "IT generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+        "ES price: licence does not allow public use, kept sample"
       ]
     },
     {
       "name": "IESO and Hydro-Quebec",
-      "status": "partial",
-      "values": 2,
-      "errors": [
-        "CA-QC: JSONDecodeError: Unterminated string starting at: line 366 column 7 (char 7542)"
-      ]
+      "status": "ok",
+      "values": 4,
+      "errors": []
     },
     {
       "name": "ICE hub prices (EIA)",
@@ -76,11 +67,9 @@
     },
     {
       "name": "ENTSO-E",
-      "status": "partial",
-      "values": 21,
-      "errors": [
-        "time budget reached, IT and later zones kept their last values"
-      ]
+      "status": "ok",
+      "values": 24,
+      "errors": []
     },
     {
       "name": "Water history",
@@ -135,7 +124,7 @@
     "date": "2026-12-24",
     "source": "European Central Bank"
   },
-  "values_applied": 499,
+  "values_applied": 516,
   "zones_refreshed": 62,
   "zones_total": 62
 }
