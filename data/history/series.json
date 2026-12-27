@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T01:58:07Z",
+ "generated_at": "2026-12-27T05:31:03Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -289,7 +289,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-GA": {
     "series": "SOCO",
@@ -397,7 +397,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -798,7 +798,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "US-GA": {
     "series": "SOCO",
@@ -906,7 +906,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-25"
+    "last": "2026-12-26"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -1278,19 +1278,19 @@
    "name": "Energy-Charts prices",
    "values": 0,
    "errors": [
-    "IE(SEM) 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NL 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "DE-LU 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "FR 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "SE1 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NO2 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "ES 2026-12-17: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=ES&start=2026-12-17&end=2026-12-28 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connection: [E",
-    "IT-North 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+    "IE(SEM) 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-12-17&end=2026-12-28",
+    "NL 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NL&start=2026-12-17&end=2026-12-28",
+    "DE-LU 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-17&end=2026-12-28",
+    "FR 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-17&end=2026-12-28",
+    "SE1 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-17&end=2026-12-28",
+    "NO2 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-17&end=2026-12-28",
+    "ES 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-17&end=2026-12-28",
+    "IT-North 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-17&end=2026-12-28"
    ]
   },
   {
    "name": "CAISO and ERCOT mix",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
@@ -1307,15 +1307,15 @@
    "name": "Energy-Charts mix",
    "values": 0,
    "errors": [
-    "IE 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "GB 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NL 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "DE 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "FR 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "SE 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NO 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "ES 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "IT 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+    "IE 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-17&end=2026-12-27",
+    "GB 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-17&end=2026-12-27",
+    "NL 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-17&end=2026-12-27",
+    "DE 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-17&end=2026-12-27",
+    "FR 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-17&end=2026-12-27",
+    "SE 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-17&end=2026-12-27",
+    "NO 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-17&end=2026-12-27",
+    "ES 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-17&end=2026-12-27",
+    "IT 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-17&end=2026-12-27"
    ]
   },
   {
