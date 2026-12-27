@@ -66,6 +66,14 @@ def test_emi_uses_month_files_for_a_rebuild_and_keeps_clock_change_days():
     assert s.asked == ["202609_FinalEnergyPrices.csv"]
 
 
+def test_emi_fills_an_incomplete_month_from_daily_files():
+    s = Files({"202512_FinalEnergyPrices_incomplete.csv": emi("2025-12-01", 50) + emi("2025-12-02", 70, 9).split("\n", 1)[1],
+               "20251202_FinalEnergyPrices.csv": emi("2025-12-02", 80)})
+    got, errors = m.prices_emi(s, date(2025, 12, 1), date(2025, 12, 31), FX)
+    assert not errors and got == {"New Zealand": {"2025-12-01": 25, "2025-12-02": 40}}
+    assert "20251201_FinalEnergyPrices.csv" not in s.asked
+
+
 def test_every_new_series_is_described():
     for s in [*m.JEPX_SERIES.values(), *m.AEMO_SERIES.values(), m.EMI_SERIES]:
         assert {"name", "source", "url", "licence", "basis"} <= set(history.PRICE_SERIES[s])

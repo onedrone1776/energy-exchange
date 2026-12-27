@@ -116,14 +116,23 @@ def prices_emi(session, start, end, fx):
         first = max(start, start.replace(year=int(month[:4]), month=int(month[4:]), day=1))
         last = min(end, (first.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1))
         try:
-            raw = get(session, EMI_URL.format(month=month)) if (last - first).days >= MONTH_FILE_DAYS else None
-            if raw is not None:
-                found.update(emi_days(raw.decode("utf-8-sig")))
-                continue
+            if (last - first).days >= MONTH_FILE_DAYS:
+                url = EMI_URL.format(month=month)
+                raw = get(session, url)
+                if raw is not None:
+                    found.update(emi_days(raw.decode("utf-8-sig")))
+                    continue
+                # A month with days missing (December 2025) has a file named so. Its
+                # whole days are used, and the daily files fill in the rest.
+                raw = get(session, url.replace(".csv", "_incomplete.csv"))
+                if raw is not None:
+                    found.update(emi_days(raw.decode("utf-8-sig")))
             for i in range((last - first).days + 1):
-                day = (first + timedelta(days=i)).strftime("%Y%m%d")
+                day = first + timedelta(days=i)
+                if (last - first).days >= MONTH_FILE_DAYS and day.isoformat() in found:
+                    continue
                 for interim in ("", "_I"):
-                    raw = get(session, EMI_DAY_URL.format(day=day, interim=interim))
+                    raw = get(session, EMI_DAY_URL.format(day=day.strftime("%Y%m%d"), interim=interim))
                     if raw is not None:
                         found.update(emi_days(raw.decode("utf-8-sig")))
                         break
