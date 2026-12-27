@@ -82,6 +82,8 @@ jobs:
     needs: save
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.save.result == 'success' && needs.save.outputs.changed == 'true' }}
     uses: ./.github/workflows/pages.yml
+    secrets:
+      ARCGIS_API_KEY: ${{ secrets.ARCGIS_API_KEY }}  # the only secret a deploy needs
     permissions:
       contents: read
       pages: write

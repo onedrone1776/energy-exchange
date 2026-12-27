@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Cloudflare tells browsers to send other sites no address at all. Esri needs this site's to accept the map key, which is limited to it. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Portal · Energy Exchange</title>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -136,6 +138,8 @@
 
   <script src="assets/js/d3.v7.min.js"></script>
   <script src="assets/js/topojson-client.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/arcmap.js"></script>
   <script src="assets/js/metrics.js"></script>
   <script src="assets/js/portal.js"></script>
 </body>
