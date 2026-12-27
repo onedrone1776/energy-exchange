@@ -5,34 +5,13 @@
     <link>https://internationalenergyexchange.com/trends.html</link>
     <description>Wholesale power prices at least 50% above their usual level (the median of the 30 days before), in the grid zones Energy Exchange tracks.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 20:17:48 +0000</lastBuildDate>
-    <item>
-      <title>Severe price spike: Australia (Victoria) at $66/MWh, 111% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $66.4/MWh on 2026-12-21, against a usual $31.5/MWh. The spike began on 2026-12-21 and its last day in the data is 2026-12-22.</description>
-      <guid isPermaLink="false">Australia VIC|2026-12-21|severe</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-    </item>
+    <lastBuildDate>Sun, 27 Dec 2026 18:48:04 +0000</lastBuildDate>
     <item>
       <title>Severe price spike: Brazil (Southeast) at $46/MWh</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=BR</link>
       <description>Highest daily price $45.8/MWh on 2026-12-16, against a usual $2.1/MWh. The spike began on 2026-12-15 and its last day in the data is 2026-12-16.</description>
       <guid isPermaLink="false">Brazil SE|2026-12-15|severe</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (Victoria) at $78/MWh, 77% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $78.3/MWh on 2026-12-12, against a usual $44.2/MWh. The spike began on 2026-12-12 and its last day in the data is 2026-12-13.</description>
-      <guid isPermaLink="false">Australia VIC|2026-12-12|spike</guid>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (New South Wales) at $104/MWh, 53% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-NSW</link>
-      <description>Highest daily price $104.2/MWh on 2026-12-12, against a usual $68.2/MWh. The spike began on 2026-12-12 and its last day in the data is 2026-12-12.</description>
-      <guid isPermaLink="false">Australia NSW|2026-12-12|spike</guid>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Severe price spike: Netherlands at $576/MWh, 141% above usual</title>
@@ -63,48 +42,6 @@
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: Australia (New South Wales) at $112/MWh, 82% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-NSW</link>
-      <description>Highest daily price $111.9/MWh on 2026-12-03, against a usual $61.5/MWh. The spike began on 2026-12-03 and its last day in the data is 2026-12-03.</description>
-      <guid isPermaLink="false">Australia NSW|2026-12-03|spike</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (Victoria) at $68/MWh, 53% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $67.6/MWh on 2026-12-03, against a usual $44.0/MWh. The spike began on 2026-12-03 and its last day in the data is 2026-12-03.</description>
-      <guid isPermaLink="false">Australia VIC|2026-12-03|spike</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Severe price spike: New Zealand (Auckland) at $80/MWh, 116% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $80.0/MWh on 2026-11-27, against a usual $37.0/MWh. The spike began on 2026-11-24 and its last day in the data is 2026-11-28.</description>
-      <guid isPermaLink="false">New Zealand|2026-11-24|severe</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (Victoria) at $88/MWh, 83% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $88.3/MWh on 2026-11-27, against a usual $48.2/MWh. The spike began on 2026-11-26 and its last day in the data is 2026-11-27.</description>
-      <guid isPermaLink="false">Australia VIC|2026-11-26|spike</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Japan (Kansai) at $250/MWh, 54% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=JP-KSI</link>
-      <description>Highest daily price $250.0/MWh on 2026-11-24, against a usual $162.4/MWh. The spike began on 2026-11-24 and its last day in the data is 2026-11-24.</description>
-      <guid isPermaLink="false">Japan Kansai|2026-11-24|spike</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (Victoria) at $94/MWh, 92% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $94.1/MWh on 2026-11-21, against a usual $49.0/MWh. The spike began on 2026-11-19 and its last day in the data is 2026-11-21.</description>
-      <guid isPermaLink="false">Australia VIC|2026-11-19|spike</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>Severe price spike: Brazil (Southeast) at $66/MWh</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=BR</link>
       <description>Highest daily price $66.4/MWh on 2026-11-17, against a usual $2.8/MWh. The spike began on 2026-11-14 and its last day in the data is 2026-11-19.</description>
@@ -119,32 +56,11 @@
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: New Zealand (Auckland) at $52/MWh, 78% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $51.5/MWh on 2026-11-18, against a usual $29.0/MWh. The spike began on 2026-11-17 and its last day in the data is 2026-11-18.</description>
-      <guid isPermaLink="false">New Zealand|2026-11-17|spike</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>Price spike: ERCOT North hub (Texas) at $54/MWh, 73% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=US-TX</link>
       <description>Highest daily price $53.5/MWh on 2026-11-16, against a usual $30.9/MWh. The spike began on 2026-11-16 and its last day in the data is 2026-11-16.</description>
       <guid isPermaLink="false">ERCOT North|2026-11-16|spike</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (New South Wales) at $123/MWh, 92% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-NSW</link>
-      <description>Highest daily price $123.1/MWh on 2026-11-13, against a usual $64.1/MWh. The spike began on 2026-11-13 and its last day in the data is 2026-11-15.</description>
-      <guid isPermaLink="false">Australia NSW|2026-11-13|spike</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Severe price spike: Australia (Victoria) at $131/MWh, 207% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $130.6/MWh on 2026-11-13, against a usual $42.5/MWh. The spike began on 2026-11-13 and its last day in the data is 2026-11-14.</description>
-      <guid isPermaLink="false">Australia VIC|2026-11-13|severe</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $154/MWh, 125% above usual</title>
@@ -189,13 +105,6 @@
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Severe price spike: New Zealand (Auckland) at $99/MWh, 189% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $99.1/MWh on 2026-11-04, against a usual $34.3/MWh. The spike began on 2026-11-04 and its last day in the data is 2026-11-09.</description>
-      <guid isPermaLink="false">New Zealand|2026-11-04|severe</guid>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>Price spike: ERCOT North hub (Texas) at $45/MWh, 52% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=US-TX</link>
       <description>Highest daily price $44.9/MWh on 2026-11-07, against a usual $29.5/MWh. The spike began on 2026-11-07 and its last day in the data is 2026-11-07.</description>
@@ -224,25 +133,11 @@
       <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Severe price spike: Australia (Victoria) at $90/MWh, 174% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $89.9/MWh on 2026-11-02, against a usual $32.8/MWh. The spike began on 2026-10-21 and its last day in the data is 2026-11-02.</description>
-      <guid isPermaLink="false">Australia VIC|2026-10-21|severe</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>Price spike: Netherlands at $347/MWh, 84% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=NL</link>
       <description>Highest daily price $346.7/MWh on 2026-10-29, against a usual $188.8/MWh. The spike began on 2026-10-29 and its last day in the data is 2026-10-30.</description>
       <guid isPermaLink="false">NL|2026-10-29|spike</guid>
       <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Japan (Kansai) at $192/MWh, 62% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=JP-KSI</link>
-      <description>Highest daily price $191.7/MWh on 2026-10-30, against a usual $118.7/MWh. The spike began on 2026-10-30 and its last day in the data is 2026-10-30.</description>
-      <guid isPermaLink="false">Japan Kansai|2026-10-30|spike</guid>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Price spike: France at $297/MWh, 57% above usual</title>
@@ -259,20 +154,6 @@
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Severe price spike: Japan (Kansai) at $191/MWh, 104% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=JP-KSI</link>
-      <description>Highest daily price $191.1/MWh on 2026-10-20, against a usual $93.5/MWh. The spike began on 2026-10-19 and its last day in the data is 2026-10-23.</description>
-      <guid isPermaLink="false">Japan Kansai|2026-10-19|severe</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: New Zealand (Auckland) at $65/MWh, 93% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $64.8/MWh on 2026-10-21, against a usual $33.6/MWh. The spike began on 2026-10-21 and its last day in the data is 2026-10-23.</description>
-      <guid isPermaLink="false">New Zealand|2026-10-21|spike</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>Severe price spike: Brazil (Southeast) at $66/MWh, 656% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=BR</link>
       <description>Highest daily price $65.8/MWh on 2026-10-15, against a usual $8.7/MWh. The spike began on 2026-10-15 and its last day in the data is 2026-10-16.</description>
@@ -284,27 +165,6 @@
       <link>https://internationalenergyexchange.com/trends.html?zone=US-VA</link>
       <description>Highest daily price $265.4/MWh on 2026-10-14, against a usual $75.0/MWh. The spike began on 2026-10-12 and its last day in the data is 2026-10-14.</description>
       <guid isPermaLink="false">PJM West|2026-10-12|severe</guid>
-      <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Severe price spike: Australia (Victoria) at $58/MWh, 124% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $58.2/MWh on 2026-10-14, against a usual $25.9/MWh. The spike began on 2026-10-14 and its last day in the data is 2026-10-14.</description>
-      <guid isPermaLink="false">Australia VIC|2026-10-14|severe</guid>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Severe price spike: Australia (New South Wales) at $452/MWh, 730% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-NSW</link>
-      <description>Highest daily price $451.6/MWh on 2026-10-12, against a usual $54.4/MWh. The spike began on 2026-10-05 and its last day in the data is 2026-10-13.</description>
-      <guid isPermaLink="false">Australia NSW|2026-10-05|severe</guid>
-      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Severe price spike: New Zealand (Auckland) at $65/MWh, 132% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $64.7/MWh on 2026-10-12, against a usual $27.9/MWh. The spike began on 2026-10-12 and its last day in the data is 2026-10-12.</description>
-      <guid isPermaLink="false">New Zealand|2026-10-12|severe</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -322,20 +182,6 @@
       <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Severe price spike: Australia (Victoria) at $97/MWh, 225% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $96.7/MWh on 2026-10-05, against a usual $29.8/MWh. The spike began on 2026-10-01 and its last day in the data is 2026-10-05.</description>
-      <guid isPermaLink="false">Australia VIC|2026-10-01|severe</guid>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Severe price spike: New Zealand (Auckland) at $54/MWh, 144% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $53.9/MWh on 2026-10-05, against a usual $22.1/MWh. The spike began on 2026-10-05 and its last day in the data is 2026-10-05.</description>
-      <guid isPermaLink="false">New Zealand|2026-10-05|severe</guid>
-      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $152/MWh, 120% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=US-VA</link>
       <description>Highest daily price $152.3/MWh on 2026-10-02, against a usual $69.4/MWh. The spike began on 2026-09-30 and its last day in the data is 2026-10-02.</description>
@@ -348,27 +194,6 @@
       <description>Highest daily price $37.5/MWh on 2026-09-30, against a usual $13.8/MWh. The spike began on 2026-09-30 and its last day in the data is 2026-09-30.</description>
       <guid isPermaLink="false">Brazil SE|2026-09-30|severe</guid>
       <pubDate>Wed, 30 Sep 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Severe price spike: New Zealand (Auckland) at $55/MWh, 162% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $55.3/MWh on 2026-09-24, against a usual $21.1/MWh. The spike began on 2026-09-22 and its last day in the data is 2026-09-27.</description>
-      <guid isPermaLink="false">New Zealand|2026-09-22|severe</guid>
-      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (Victoria) at $57/MWh, 70% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $57.2/MWh on 2026-09-24, against a usual $33.7/MWh. The spike began on 2026-09-23 and its last day in the data is 2026-09-25.</description>
-      <guid isPermaLink="false">Australia VIC|2026-09-23|spike</guid>
-      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (New South Wales) at $78/MWh, 76% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-NSW</link>
-      <description>Highest daily price $77.8/MWh on 2026-09-23, against a usual $44.3/MWh. The spike began on 2026-09-21 and its last day in the data is 2026-09-24.</description>
-      <guid isPermaLink="false">Australia NSW|2026-09-21|spike</guid>
-      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Price spike: Germany at $259/MWh, 58% above usual</title>
@@ -399,20 +224,6 @@
       <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: New Zealand (Auckland) at $49/MWh, 99% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $48.9/MWh on 2026-09-18, against a usual $24.5/MWh. The spike began on 2026-09-18 and its last day in the data is 2026-09-18.</description>
-      <guid isPermaLink="false">New Zealand|2026-09-18|spike</guid>
-      <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Australia (Victoria) at $51/MWh, 52% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $51.4/MWh on 2026-09-17, against a usual $33.7/MWh. The spike began on 2026-09-17 and its last day in the data is 2026-09-17.</description>
-      <guid isPermaLink="false">Australia VIC|2026-09-17|spike</guid>
-      <pubDate>Thu, 17 Sep 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>Price spike: Germany at $296/MWh, 78% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=DE</link>
       <description>Highest daily price $296.3/MWh on 2026-09-14, against a usual $166.8/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
@@ -425,6 +236,195 @@
       <description>Highest daily price $265.0/MWh on 2026-09-14, against a usual $166.6/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
       <guid isPermaLink="false">NL|2026-09-14|spike</guid>
       <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $250/MWh, 52% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=FR</link>
+      <description>Highest daily price $249.9/MWh on 2026-09-14, against a usual $163.9/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
+      <guid isPermaLink="false">FR|2026-09-14|spike</guid>
+      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Mid-Columbia hub (Oregon) at $100/MWh, 67% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-OR</link>
+      <description>Highest daily price $100.3/MWh on 2026-09-09, against a usual $59.9/MWh. The spike began on 2026-09-09 and its last day in the data is 2026-09-09.</description>
+      <guid isPermaLink="false">Mid-C|2026-09-09|spike</guid>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: CAISO NP15 hub (northern California) at $92/MWh, 106% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-CA</link>
+      <description>Highest daily price $92.0/MWh on 2026-09-09, against a usual $44.7/MWh. The spike began on 2026-09-09 and its last day in the data is 2026-09-09.</description>
+      <guid isPermaLink="false">CAISO NP15|2026-09-09|severe</guid>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $140/MWh, 114% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-VA</link>
+      <description>Highest daily price $140.2/MWh on 2026-09-01, against a usual $65.5/MWh. The spike began on 2026-08-31 and its last day in the data is 2026-09-04.</description>
+      <guid isPermaLink="false">PJM West|2026-08-31|severe</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Brazil (Southeast) at $109/MWh, 374% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=BR</link>
+      <description>Highest daily price $108.6/MWh on 2026-08-31, against a usual $22.9/MWh. The spike began on 2026-08-31 and its last day in the data is 2026-09-02.</description>
+      <guid isPermaLink="false">Brazil SE|2026-08-31|severe</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $100/MWh, 52% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $100.2/MWh on 2026-08-27, against a usual $66.0/MWh. The spike began on 2026-08-27 and its last day in the data is 2026-08-27.</description>
+      <guid isPermaLink="false">Palo Verde|2026-08-27|spike</guid>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $56/MWh, 85% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-TX</link>
+      <description>Highest daily price $55.9/MWh on 2026-08-26, against a usual $30.2/MWh. The spike began on 2026-08-26 and its last day in the data is 2026-08-27.</description>
+      <guid isPermaLink="false">ERCOT North|2026-08-26|spike</guid>
+      <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: ERCOT North hub (Texas) at $48/MWh, 68% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-TX</link>
+      <description>Highest daily price $48.1/MWh on 2026-08-20, against a usual $28.6/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-21.</description>
+      <guid isPermaLink="false">ERCOT North|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $206/MWh, 70% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=FR</link>
+      <description>Highest daily price $205.6/MWh on 2026-08-17, against a usual $120.9/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-19.</description>
+      <guid isPermaLink="false">FR|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $205/MWh, 53% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=NL</link>
+      <description>Highest daily price $204.9/MWh on 2026-08-17, against a usual $134.1/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-17.</description>
+      <guid isPermaLink="false">NL|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $205/MWh, 54% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=DE</link>
+      <description>Highest daily price $204.9/MWh on 2026-08-17, against a usual $133.4/MWh. The spike began on 2026-08-17 and its last day in the data is 2026-08-17.</description>
+      <guid isPermaLink="false">DE-LU|2026-08-17|spike</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: PJM West hub (Virginia, Illinois, Ohio) at $134/MWh, 91% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-VA</link>
+      <description>Highest daily price $133.9/MWh on 2026-08-07, against a usual $70.0/MWh. The spike began on 2026-08-07 and its last day in the data is 2026-08-10.</description>
+      <guid isPermaLink="false">PJM West|2026-08-07|spike</guid>
+      <pubDate>Fri, 07 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Mid-Columbia hub (Oregon) at $131/MWh, 123% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-OR</link>
+      <description>Highest daily price $130.9/MWh on 2026-08-04, against a usual $58.7/MWh. The spike began on 2026-08-04 and its last day in the data is 2026-08-05.</description>
+      <guid isPermaLink="false">Mid-C|2026-08-04|severe</guid>
+      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Mid-Columbia hub (Oregon) at $98/MWh, 210% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-OR</link>
+      <description>Highest daily price $97.8/MWh on 2026-07-21, against a usual $31.5/MWh. The spike began on 2026-07-20 and its last day in the data is 2026-07-29.</description>
+      <guid isPermaLink="false">Mid-C|2026-07-20|severe</guid>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $76/MWh, 91% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $76.2/MWh on 2026-07-27, against a usual $39.8/MWh. The spike began on 2026-07-21 and its last day in the data is 2026-07-29.</description>
+      <guid isPermaLink="false">Palo Verde|2026-07-21|spike</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: ERCOT North hub (Texas) at $66/MWh, 140% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-TX</link>
+      <description>Highest daily price $65.8/MWh on 2026-07-22, against a usual $27.4/MWh. The spike began on 2026-07-21 and its last day in the data is 2026-07-22.</description>
+      <guid isPermaLink="false">ERCOT North|2026-07-21|severe</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: CAISO NP15 hub (northern California) at $52/MWh, 79% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-CA</link>
+      <description>Highest daily price $52.1/MWh on 2026-07-21, against a usual $29.1/MWh. The spike began on 2026-07-20 and its last day in the data is 2026-07-22.</description>
+      <guid isPermaLink="false">CAISO NP15|2026-07-20|spike</guid>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $420/MWh, 453% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-VA</link>
+      <description>Highest daily price $420.0/MWh on 2026-07-15, against a usual $75.9/MWh. The spike began on 2026-07-14 and its last day in the data is 2026-07-16.</description>
+      <guid isPermaLink="false">PJM West|2026-07-14|severe</guid>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: France at $175/MWh, 60% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=FR</link>
+      <description>Highest daily price $175.1/MWh on 2026-07-16, against a usual $109.2/MWh. The spike began on 2026-07-16 and its last day in the data is 2026-07-16.</description>
+      <guid isPermaLink="false">FR|2026-07-16|spike</guid>
+      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: Mid-Columbia hub (Oregon) at $71/MWh, 158% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-OR</link>
+      <description>Highest daily price $71.1/MWh on 2026-07-15, against a usual $27.6/MWh. The spike began on 2026-07-06 and its last day in the data is 2026-07-16.</description>
+      <guid isPermaLink="false">Mid-C|2026-07-06|severe</guid>
+      <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Palo Verde hub (Arizona) at $64/MWh, 85% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-AZ</link>
+      <description>Highest daily price $63.9/MWh on 2026-07-15, against a usual $34.5/MWh. The spike began on 2026-07-13 and its last day in the data is 2026-07-15.</description>
+      <guid isPermaLink="false">Palo Verde|2026-07-13|spike</guid>
+      <pubDate>Mon, 13 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: CAISO NP15 hub (northern California) at $46/MWh, 87% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-CA</link>
+      <description>Highest daily price $45.5/MWh on 2026-07-14, against a usual $24.3/MWh. The spike began on 2026-07-13 and its last day in the data is 2026-07-15.</description>
+      <guid isPermaLink="false">CAISO NP15|2026-07-13|spike</guid>
+      <pubDate>Mon, 13 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: PJM West hub (Virginia, Illinois, Ohio) at $112/MWh, 55% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-VA</link>
+      <description>Highest daily price $112.5/MWh on 2026-07-10, against a usual $72.4/MWh. The spike began on 2026-07-10 and its last day in the data is 2026-07-10.</description>
+      <guid isPermaLink="false">PJM West|2026-07-10|spike</guid>
+      <pubDate>Fri, 10 Jul 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: PJM West hub (Virginia, Illinois, Ohio) at $574/MWh, 907% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=US-VA</link>
+      <description>Highest daily price $574.0/MWh on 2026-07-02, against a usual $57.0/MWh. The spike began on 2026-06-29 and its last day in the data is 2026-07-03.</description>
+      <guid isPermaLink="false">PJM West|2026-06-29|severe</guid>
+      <pubDate>Mon, 29 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Netherlands at $228/MWh, 88% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=NL</link>
+      <description>Highest daily price $228.3/MWh on 2026-06-30, against a usual $121.5/MWh. The spike began on 2026-06-30 and its last day in the data is 2026-06-30.</description>
+      <guid isPermaLink="false">NL|2026-06-30|spike</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Price spike: Germany at $213/MWh, 75% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=DE</link>
+      <description>Highest daily price $213.4/MWh on 2026-06-30, against a usual $121.7/MWh. The spike began on 2026-06-30 and its last day in the data is 2026-06-30.</description>
+      <guid isPermaLink="false">DE-LU|2026-06-30|spike</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Severe price spike: France at $179/MWh, 246% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=FR</link>
+      <description>Highest daily price $179.0/MWh on 2026-06-24, against a usual $51.8/MWh. The spike began on 2026-06-15 and its last day in the data is 2026-06-30.</description>
+      <guid isPermaLink="false">FR|2026-06-15|severe</guid>
+      <pubDate>Mon, 15 Jun 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
