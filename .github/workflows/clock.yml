@@ -1,0 +1,60 @@
+name: Start data updates on time
+
+# GitHub starts scheduled runs late and skips many of them: an hourly schedule
+# really ran every 4 to 8 hours. So this workflow keeps its own time. Each run
+# starts the updates that are due, waits an hour, then starts the next run.
+#
+# The hour's wait is the wait timer of the "hourly-timer" environment (Settings >
+# Environments: wait timer 60 minutes, branch main only). A job held by a wait
+# timer uses no runner. Without the timer there is no next run, and updates start
+# only when the schedule below does.
+#
+# The schedule starts the clock, and starts it again if a run ever fails.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# One clock at a time. A scheduled run that arrives during the wait stays in line
+# and takes over from the run before it.
+concurrency:
+  group: clock
+  cancel-in-progress: false
+
+jobs:
+  start:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write  # to start the update workflows; runs no Python packages
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Start the updates that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/start-due-updates.sh
+
+  next:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: hourly-timer
+      deployment: false
+    permissions:
+      contents: read
+      actions: write  # to start the next run of this workflow
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/start-next-clock.sh
