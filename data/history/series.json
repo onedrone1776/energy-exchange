@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:48:04Z",
+ "generated_at": "2026-12-27T20:17:48Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -51,7 +51,7 @@
      "US-CA"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "ERCOT North": {
     "name": "ERCOT North hub (Texas)",
@@ -87,7 +87,7 @@
      "GB"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "NL": {
     "name": "Netherlands",
@@ -160,6 +160,66 @@
     ],
     "first": "2025-01-01",
     "last": "2026-12-25"
+   },
+   "Japan Tokyo": {
+    "name": "Japan (Tokyo)",
+    "source": "JEPX",
+    "url": "https://www.jepx.jp/electricpower/market-data/spot/",
+    "licence": "Free use with JEPX named as the source",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "JP-TKY"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-28"
+   },
+   "Japan Kansai": {
+    "name": "Japan (Kansai)",
+    "source": "JEPX",
+    "url": "https://www.jepx.jp/electricpower/market-data/spot/",
+    "licence": "Free use with JEPX named as the source",
+    "basis": "Day-ahead price, average of all hours",
+    "zones": [
+     "JP-KSI"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-28"
+   },
+   "Australia NSW": {
+    "name": "Australia (New South Wales)",
+    "source": "AEMO",
+    "url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+    "licence": "Free use with credit under AEMO's copyright permissions",
+    "basis": "Spot price, average of all 5-minute intervals",
+    "zones": [
+     "AU-NSW"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-27"
+   },
+   "Australia VIC": {
+    "name": "Australia (Victoria)",
+    "source": "AEMO",
+    "url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+    "licence": "Free use with credit under AEMO's copyright permissions",
+    "basis": "Spot price, average of all 5-minute intervals",
+    "zones": [
+     "AU-VIC"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-27"
+   },
+   "New Zealand": {
+    "name": "New Zealand (Auckland)",
+    "source": "Electricity Authority (EMI)",
+    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices",
+    "licence": "CC BY 4.0",
+    "basis": "Spot price at Otahuhu, average of all half-hours; the latest days are interim until the final price is published",
+    "zones": [
+     "NZ"
+    ],
+    "first": "2025-01-01",
+    "last": "2026-12-27"
    }
   },
   "zones": {
@@ -201,6 +261,26 @@
    },
    "BR": {
     "series": "Brazil SE",
+    "every": "day"
+   },
+   "JP-TKY": {
+    "series": "Japan Tokyo",
+    "every": "day"
+   },
+   "JP-KSI": {
+    "series": "Japan Kansai",
+    "every": "day"
+   },
+   "AU-NSW": {
+    "series": "Australia NSW",
+    "every": "day"
+   },
+   "AU-VIC": {
+    "series": "Australia VIC",
+    "every": "day"
+   },
+   "NZ": {
+    "series": "New Zealand",
     "every": "day"
    },
    "NL": {
@@ -1251,17 +1331,19 @@
   },
   {
    "name": "CAISO prices",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
    "name": "ERCOT prices",
-   "values": 362,
-   "errors": []
+   "values": 360,
+   "errors": [
+    "daily report: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+   ]
   },
   {
    "name": "Elexon prices",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
@@ -1272,6 +1354,21 @@
   {
    "name": "ONS prices",
    "values": 9,
+   "errors": []
+  },
+  {
+   "name": "JEPX prices",
+   "values": 1454,
+   "errors": []
+  },
+  {
+   "name": "AEMO prices",
+   "values": 1452,
+   "errors": []
+  },
+  {
+   "name": "EMI prices",
+   "values": 700,
    "errors": []
   },
   {
@@ -1300,7 +1397,7 @@
   },
   {
    "name": "Energy-Charts mix",
-   "values": 90,
+   "values": 94,
    "errors": []
   },
   {
