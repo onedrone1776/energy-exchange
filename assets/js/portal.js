@@ -247,18 +247,29 @@
     svg.call(zoom).call(zoom.transform, view.t);
   }
 
+  // The dots for the Esri map. The same list comes back until the choice changes, so the map redraws thousands of dots only then.
+  let arcDotsFor = null, arcDotList = [];
+  function arcDots(shown) {
+    const choice = registry && dotsOn.checked ? [state.region, ...state.off].join('|') : null;
+    if (choice !== arcDotsFor) {
+      arcDotsFor = choice;
+      arcDotList = choice === null ? [] : registry.filter(shown);
+    }
+    return arcDotList;
+  }
+
   // matching: the sites that pass the page's filters. The map draws those whose region is switched on.
   function drawMap(el, matching) {
     drawSwitches(matching);
     const rows = matching.filter((d) => onMap(d.region));
     const dotShown = (d) => onMap(d.region) && (!state.region || d.region === state.region);
-    dotsLabel.hidden = arcReady || !registry; // the dots are drawn on the built-in map only
+    dotsLabel.hidden = !registry;
     if (registry) document.getElementById('registry-count').textContent = fmt(registry.filter(dotShown).length);
     zoomToLabel.hidden = !!state.region; // the page's region filter already zooms to its region
     if (arcReady) {
       view.jump = null;
       const jump = !state.region && EE.REGIONS.includes(zoomTo.value) ? zoomTo.value : '';
-      EEArcMap.draw(el, rows, { region: state.region || jump, focus: jump ? allSites.filter((d) => d.region === jump) : matching, colorOf: regionColor, linesOf: siteLines, makeTip })
+      EEArcMap.draw(el, rows, { region: state.region || jump, focus: jump ? allSites.filter((d) => d.region === jump) : matching, colorOf: regionColor, linesOf: siteLines, dots: arcDots(dotShown), dotColor: getComputedStyle(el).getPropertyValue('--muted').trim(), dotLinesOf: dotLines, makeTip })
         .catch((e) => { console.warn('ArcGIS map failed:', e.message); arcReady = false; drawMap(el, matching); });
       return;
     }
