@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T05:38:08Z",
+ "generated_at": "2026-12-27T07:19:20Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -135,7 +135,7 @@
      "NO"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-24"
+    "last": "2026-12-27"
    },
    "IT-North": {
     "name": "Italy (North)",
@@ -307,7 +307,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "GB": {
     "series": "GB",
@@ -316,7 +316,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "NL": {
     "series": "NL",
@@ -343,7 +343,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "SE": {
     "series": "SE",
@@ -352,7 +352,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "NO": {
     "series": "NO",
@@ -361,7 +361,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "ES": {
     "series": "ES",
@@ -379,7 +379,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "CA-ON": {
     "series": "CA-ON",
@@ -816,7 +816,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "GB": {
     "series": "GB",
@@ -825,7 +825,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "NL": {
     "series": "NL",
@@ -852,7 +852,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "SE": {
     "series": "SE",
@@ -861,7 +861,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "NO": {
     "series": "NO",
@@ -870,7 +870,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "ES": {
     "series": "ES",
@@ -888,7 +888,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-22"
+    "last": "2026-12-26"
    },
    "CA-ON": {
     "series": "CA-ON",
@@ -1276,21 +1276,20 @@
   },
   {
    "name": "Energy-Charts prices",
-   "values": 0,
+   "values": 11,
    "errors": [
-    "IE(SEM) 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NL 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NL&start=2026-12-17&end=2026-12-28",
-    "DE-LU 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-17&end=2026-12-28",
-    "FR 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-17&end=2026-12-28",
-    "SE1 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-17&end=2026-12-28",
-    "NO2 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-17&end=2026-12-28",
-    "ES 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-17&end=2026-12-28",
-    "IT-North 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-17&end=2026-12-28"
+    "IE(SEM): licence does not allow public use, left out",
+    "NL 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "DE-LU 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "FR 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "SE1: licence does not allow public use, left out",
+    "ES 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "IT-North 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
    ]
   },
   {
    "name": "CAISO and ERCOT mix",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
@@ -1305,17 +1304,11 @@
   },
   {
    "name": "Energy-Charts mix",
-   "values": 0,
+   "values": 60,
    "errors": [
-    "IE 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-17&end=2026-12-27",
-    "GB 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-17&end=2026-12-27",
-    "NL 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-17&end=2026-12-27",
-    "DE 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-17&end=2026-12-27",
-    "FR 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-17&end=2026-12-27",
-    "SE 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-17&end=2026-12-27",
-    "NO 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-17&end=2026-12-27",
-    "ES 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-17&end=2026-12-27",
-    "IT 2026-12-17: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-17&end=2026-12-27"
+    "NL 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "DE 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "ES 2026-12-17: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
    ]
   },
   {
