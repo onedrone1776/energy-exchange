@@ -5,7 +5,7 @@
     <link>https://internationalenergyexchange.com/trends.html</link>
     <description>Wholesale power prices at least 50% above their usual level (the median of the 30 days before), in the grid zones Energy Exchange tracks.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 22:32:49 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:52:36 +0000</lastBuildDate>
     <item>
       <title>Severe price spike: Australia (Victoria) at $66/MWh, 111% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
@@ -70,7 +70,7 @@
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: Australia (Victoria) at $68/MWh, 53% above usual</title>
+      <title>Price spike: Australia (Victoria) at $68/MWh, 54% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
       <description>Highest daily price $67.6/MWh on 2026-12-03, against a usual $44.0/MWh. The spike began on 2026-12-03 and its last day in the data is 2026-12-03.</description>
       <guid isPermaLink="false">Australia VIC|2026-12-03|spike</guid>
@@ -135,7 +135,7 @@
     <item>
       <title>Price spike: Australia (New South Wales) at $123/MWh, 92% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=AU-NSW</link>
-      <description>Highest daily price $123.1/MWh on 2026-11-13, against a usual $64.1/MWh. The spike began on 2026-11-13 and its last day in the data is 2026-11-15.</description>
+      <description>Highest daily price $123.1/MWh on 2026-11-13, against a usual $64.2/MWh. The spike began on 2026-11-13 and its last day in the data is 2026-11-15.</description>
       <guid isPermaLink="false">Australia NSW|2026-11-13|spike</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
     </item>
@@ -191,7 +191,7 @@
     <item>
       <title>Severe price spike: New Zealand (Auckland) at $99/MWh, 189% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $99.1/MWh on 2026-11-04, against a usual $34.3/MWh. The spike began on 2026-11-04 and its last day in the data is 2026-11-09.</description>
+      <description>Highest daily price $99.1/MWh on 2026-11-04, against a usual $34.2/MWh. The spike began on 2026-11-04 and its last day in the data is 2026-11-09.</description>
       <guid isPermaLink="false">New Zealand|2026-11-04|severe</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
     </item>
@@ -238,7 +238,7 @@
       <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: Japan (Kansai) at $192/MWh, 62% above usual</title>
+      <title>Price spike: Japan (Kansai) at $192/MWh, 61% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=JP-KSI</link>
       <description>Highest daily price $191.7/MWh on 2026-10-30, against a usual $118.7/MWh. The spike began on 2026-10-30 and its last day in the data is 2026-10-30.</description>
       <guid isPermaLink="false">Japan Kansai|2026-10-30|spike</guid>
@@ -268,7 +268,7 @@
     <item>
       <title>Price spike: New Zealand (Auckland) at $65/MWh, 93% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
-      <description>Highest daily price $64.8/MWh on 2026-10-21, against a usual $33.6/MWh. The spike began on 2026-10-21 and its last day in the data is 2026-10-23.</description>
+      <description>Highest daily price $64.8/MWh on 2026-10-21, against a usual $33.7/MWh. The spike began on 2026-10-21 and its last day in the data is 2026-10-23.</description>
       <guid isPermaLink="false">New Zealand|2026-10-21|spike</guid>
       <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
     </item>
@@ -289,7 +289,7 @@
     <item>
       <title>Severe price spike: Australia (Victoria) at $58/MWh, 124% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
-      <description>Highest daily price $58.2/MWh on 2026-10-14, against a usual $25.9/MWh. The spike began on 2026-10-14 and its last day in the data is 2026-10-14.</description>
+      <description>Highest daily price $58.2/MWh on 2026-10-14, against a usual $26.0/MWh. The spike began on 2026-10-14 and its last day in the data is 2026-10-14.</description>
       <guid isPermaLink="false">Australia VIC|2026-10-14|severe</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
     </item>
@@ -301,7 +301,7 @@
       <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Severe price spike: New Zealand (Auckland) at $65/MWh, 132% above usual</title>
+      <title>Severe price spike: New Zealand (Auckland) at $65/MWh, 131% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
       <description>Highest daily price $64.7/MWh on 2026-10-12, against a usual $27.9/MWh. The spike began on 2026-10-12 and its last day in the data is 2026-10-12.</description>
       <guid isPermaLink="false">New Zealand|2026-10-12|severe</guid>
@@ -364,9 +364,9 @@
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: Australia (New South Wales) at $78/MWh, 76% above usual</title>
+      <title>Price spike: Australia (New South Wales) at $78/MWh, 75% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=AU-NSW</link>
-      <description>Highest daily price $77.8/MWh on 2026-09-23, against a usual $44.3/MWh. The spike began on 2026-09-21 and its last day in the data is 2026-09-24.</description>
+      <description>Highest daily price $77.8/MWh on 2026-09-23, against a usual $44.4/MWh. The spike began on 2026-09-21 and its last day in the data is 2026-09-24.</description>
       <guid isPermaLink="false">Australia NSW|2026-09-21|spike</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
     </item>
@@ -399,14 +399,14 @@
       <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: New Zealand (Auckland) at $49/MWh, 99% above usual</title>
+      <title>Price spike: New Zealand (Auckland) at $49/MWh, 100% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=NZ</link>
       <description>Highest daily price $48.9/MWh on 2026-09-18, against a usual $24.5/MWh. The spike began on 2026-09-18 and its last day in the data is 2026-09-18.</description>
       <guid isPermaLink="false">New Zealand|2026-09-18|spike</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>Price spike: Australia (Victoria) at $51/MWh, 52% above usual</title>
+      <title>Price spike: Australia (Victoria) at $51/MWh, 53% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
       <description>Highest daily price $51.4/MWh on 2026-09-17, against a usual $33.7/MWh. The spike began on 2026-09-17 and its last day in the data is 2026-09-17.</description>
       <guid isPermaLink="false">Australia VIC|2026-09-17|spike</guid>
