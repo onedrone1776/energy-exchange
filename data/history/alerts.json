@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T02:52:36Z",
+ "generated_at": "2026-12-28T22:28:32Z",
  "rule": {
   "spike_times_usual": 1.5,
   "severe_times_usual": 2.0,
@@ -7,6 +7,22 @@
   "usual_window_days": 30
  },
  "alerts": [
+  {
+   "series": "Australia VIC",
+   "name": "Australia (Victoria)",
+   "zones": [
+    "AU-VIC"
+   ],
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "days": 1,
+   "peak_usd_mwh": 58.5,
+   "peak_day": "2026-12-28",
+   "usual_usd_mwh": 28.2,
+   "above_pct": 107,
+   "level": "severe",
+   "active": true
+  },
   {
    "series": "Australia VIC",
    "name": "Australia (Victoria)",

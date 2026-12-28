@@ -5,7 +5,14 @@
     <link>https://internationalenergyexchange.com/trends.html</link>
     <description>Wholesale power prices at least 50% above their usual level (the median of the 30 days before), in the grid zones Energy Exchange tracks.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 02:52:36 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 22:28:32 +0000</lastBuildDate>
+    <item>
+      <title>Severe price spike: Australia (Victoria) at $58/MWh, 107% above usual</title>
+      <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
+      <description>Highest daily price $58.5/MWh on 2026-12-28, against a usual $28.2/MWh. The spike began on 2026-12-28 and is still going.</description>
+      <guid isPermaLink="false">Australia VIC|2026-12-28|severe</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Severe price spike: Australia (Victoria) at $66/MWh, 111% above usual</title>
       <link>https://internationalenergyexchange.com/trends.html?zone=AU-VIC</link>
@@ -417,13 +424,6 @@
       <link>https://internationalenergyexchange.com/trends.html?zone=DE</link>
       <description>Highest daily price $296.3/MWh on 2026-09-14, against a usual $166.8/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
       <guid isPermaLink="false">DE-LU|2026-09-14|spike</guid>
-      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Price spike: Netherlands at $265/MWh, 59% above usual</title>
-      <link>https://internationalenergyexchange.com/trends.html?zone=NL</link>
-      <description>Highest daily price $265.0/MWh on 2026-09-14, against a usual $166.6/MWh. The spike began on 2026-09-14 and its last day in the data is 2026-09-14.</description>
-      <guid isPermaLink="false">NL|2026-09-14|spike</guid>
       <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>

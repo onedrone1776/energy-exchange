@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T02:52:36Z",
+ "generated_at": "2026-12-28T22:28:32Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -51,7 +51,7 @@
      "US-CA"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "ERCOT North": {
     "name": "ERCOT North hub (Texas)",
@@ -63,7 +63,7 @@
      "US-TX"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "Ontario": {
     "name": "Ontario",
@@ -75,7 +75,7 @@
      "CA-ON"
     ],
     "first": "2026-09-23",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "GB": {
     "name": "Great Britain",
@@ -87,7 +87,7 @@
      "GB"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "NL": {
     "name": "Netherlands",
@@ -99,7 +99,7 @@
      "NL"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "DE-LU": {
     "name": "Germany",
@@ -111,7 +111,7 @@
      "DE"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "FR": {
     "name": "France",
@@ -123,7 +123,7 @@
      "FR"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "NO2": {
     "name": "Norway (NO2, south-west)",
@@ -135,7 +135,7 @@
      "NO"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "IT-North": {
     "name": "Italy (North)",
@@ -147,7 +147,7 @@
      "IT"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "Brazil SE": {
     "name": "Brazil (Southeast)",
@@ -159,7 +159,7 @@
      "BR"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-25"
+    "last": "2026-12-29"
    },
    "Japan Tokyo": {
     "name": "Japan (Tokyo)",
@@ -195,7 +195,7 @@
      "AU-NSW"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "Australia VIC": {
     "name": "Australia (Victoria)",
@@ -207,7 +207,7 @@
      "AU-VIC"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "New Zealand": {
     "name": "New Zealand (Auckland)",
@@ -219,7 +219,7 @@
      "NZ"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    }
   },
   "zones": {
@@ -315,7 +315,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-IL": {
     "series": "PJM",
@@ -324,7 +324,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-OH": {
     "series": "PJM",
@@ -333,7 +333,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -351,7 +351,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -360,7 +360,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-CA": {
     "series": "CAISO",
@@ -369,7 +369,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-GA": {
     "series": "SOCO",
@@ -378,7 +378,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "IE": {
     "series": "IE",
@@ -468,7 +468,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -824,7 +824,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-IL": {
     "series": "PJM",
@@ -833,7 +833,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-OH": {
     "series": "PJM",
@@ -842,7 +842,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -860,7 +860,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -869,7 +869,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-CA": {
     "series": "CAISO",
@@ -878,7 +878,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "US-GA": {
     "series": "SOCO",
@@ -887,7 +887,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "IE": {
     "series": "IE",
@@ -977,7 +977,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-26"
+    "last": "2026-12-27"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -1331,27 +1331,27 @@
   },
   {
    "name": "CAISO prices",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
    "name": "ERCOT prices",
-   "values": 362,
+   "values": 363,
    "errors": []
   },
   {
    "name": "Elexon prices",
-   "values": 10,
-   "errors": []
-  },
-  {
-   "name": "IESO prices",
    "values": 11,
    "errors": []
   },
   {
+   "name": "IESO prices",
+   "values": 12,
+   "errors": []
+  },
+  {
    "name": "ONS prices",
-   "values": 8,
+   "values": 12,
    "errors": []
   },
   {
@@ -1361,17 +1361,17 @@
   },
   {
    "name": "AEMO prices",
-   "values": 20,
+   "values": 22,
    "errors": []
   },
   {
    "name": "EMI prices",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
    "name": "Energy-Charts prices",
-   "values": 55,
+   "values": 60,
    "errors": [
     "IE(SEM): licence does not allow public use, left out",
     "SE1: licence does not allow public use, left out",
@@ -1385,13 +1385,15 @@
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 54,
+   "values": 60,
    "errors": []
   },
   {
    "name": "IESO and Hydro-Quebec mix",
    "values": 10,
-   "errors": []
+   "errors": [
+    "CA-QC: JSONDecodeError: Unterminated string starting at: line 441 column 7 (char 9498)"
+   ]
   },
   {
    "name": "Energy-Charts mix",
