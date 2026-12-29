@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-29T05:17:50Z",
+  "run_at": "2026-12-29T13:32:07Z",
   "providers": [
     {
       "name": "Ember",
@@ -49,22 +49,22 @@
       "values": 0,
       "errors": [
         "IE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "IE generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=ie&start=2026-12-22T05%3A00Z&end=2026-12-29T05%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
-        "GB generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "IE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "GB generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=uk&start=2026-12-22T13%3A00Z&end=2026-12-29T13%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
         "NL price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "NL generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "DE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "DE generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=de&start=2026-12-22T05%3A00Z&end=2026-12-29T05%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "DE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "FR price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "FR generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "SE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "SE generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=se&start=2026-12-22T05%3A00Z&end=2026-12-29T05%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "SE generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=se&start=2026-12-22T13%3A00Z&end=2026-12-29T13%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
         "NO price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "NO generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "ES price: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=ES&start=2026-11-29T05%3A00Z&end=2026-12-29T05%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new c",
+        "ES price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "ES generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "IT price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "IT generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+        "IT generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=it&start=2026-12-22T13%3A00Z&end=2026-12-29T13%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e"
       ]
     },
     {
