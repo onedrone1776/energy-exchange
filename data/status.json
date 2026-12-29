@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-29T13:32:07Z",
+  "run_at": "2026-12-29T21:13:33Z",
   "providers": [
     {
       "name": "Ember",
@@ -50,7 +50,7 @@
       "errors": [
         "IE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "IE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "GB generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=uk&start=2026-12-22T13%3A00Z&end=2026-12-29T13%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "GB generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "NL price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "NL generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "DE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
@@ -58,13 +58,13 @@
         "FR price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "FR generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "SE price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "SE generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=se&start=2026-12-22T13%3A00Z&end=2026-12-29T13%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
+        "SE generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "NO price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "NO generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+        "NO generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=no&start=2026-12-22T21%3A00Z&end=2026-12-29T21%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e",
         "ES price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "ES generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
         "IT price: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-        "IT generation: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=it&start=2026-12-22T13%3A00Z&end=2026-12-29T13%3A00Z (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to e"
+        "IT generation: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
       ]
     },
     {
@@ -82,9 +82,9 @@
     {
       "name": "ENTSO-E",
       "status": "partial",
-      "values": 15,
+      "values": 3,
       "errors": [
-        "time budget reached, NO and later zones kept their last values"
+        "time budget reached, NL and later zones kept their last values"
       ]
     },
     {
@@ -136,11 +136,11 @@
     }
   ],
   "usd_per_eur": {
-    "rate": 1.0677,
-    "date": "2026-12-28",
+    "rate": 1.0662,
+    "date": "2026-12-29",
     "source": "European Central Bank"
   },
-  "values_applied": 484,
+  "values_applied": 472,
   "zones_refreshed": 62,
   "zones_total": 62
 }
