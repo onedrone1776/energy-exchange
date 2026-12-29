@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T22:28:32Z",
+ "generated_at": "2026-12-29T04:39:38Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -171,7 +171,7 @@
      "JP-TKY"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "Japan Kansai": {
     "name": "Japan (Kansai)",
@@ -183,7 +183,7 @@
      "JP-KSI"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "Australia NSW": {
     "name": "Australia (New South Wales)",
@@ -342,7 +342,7 @@
     "url": "https://www.ercot.com/gridinfo/generation",
     "licence": "Free reuse of public data under ERCOT's terms",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-OR": {
     "series": "BPAT",
@@ -369,7 +369,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-GA": {
     "series": "SOCO",
@@ -477,7 +477,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-26"
+    "last": "2026-12-28"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -851,7 +851,7 @@
     "url": "https://www.ercot.com/gridinfo/generation",
     "licence": "Free reuse of public data under ERCOT's terms",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-OR": {
     "series": "BPAT",
@@ -878,7 +878,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-GA": {
     "series": "SOCO",
@@ -986,7 +986,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-26"
+    "last": "2026-12-28"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -1331,7 +1331,7 @@
   },
   {
    "name": "CAISO prices",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
@@ -1341,17 +1341,17 @@
   },
   {
    "name": "Elexon prices",
-   "values": 11,
+   "values": 10,
    "errors": []
   },
   {
    "name": "IESO prices",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
    "name": "ONS prices",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
@@ -1361,44 +1361,57 @@
   },
   {
    "name": "AEMO prices",
-   "values": 22,
+   "values": 20,
    "errors": []
   },
   {
    "name": "EMI prices",
-   "values": 11,
+   "values": 10,
    "errors": []
   },
   {
    "name": "Energy-Charts prices",
-   "values": 60,
+   "values": 0,
    "errors": [
-    "IE(SEM): licence does not allow public use, left out",
-    "SE1: licence does not allow public use, left out",
-    "ES: licence does not allow public use, left out"
+    "IE(SEM) 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "NL 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "DE-LU 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "FR 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "SE1 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "NO2 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "ES 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "IT-North 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
    ]
   },
   {
    "name": "CAISO and ERCOT mix",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 60,
+   "values": 54,
    "errors": []
   },
   {
    "name": "IESO and Hydro-Quebec mix",
-   "values": 10,
-   "errors": [
-    "CA-QC: JSONDecodeError: Unterminated string starting at: line 441 column 7 (char 9498)"
-   ]
+   "values": 11,
+   "errors": []
   },
   {
    "name": "Energy-Charts mix",
-   "values": 89,
-   "errors": []
+   "values": 0,
+   "errors": [
+    "IE 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=ie&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "GB 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=uk&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "NL 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=nl&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "DE 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=de&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "FR 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "SE 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "NO 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=no&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "ES 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "IT 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
+   ]
   },
   {
    "name": "Ember monthly",
