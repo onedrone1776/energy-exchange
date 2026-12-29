@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T04:39:38Z",
+ "generated_at": "2026-12-29T21:13:51Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -51,7 +51,7 @@
      "US-CA"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "ERCOT North": {
     "name": "ERCOT North hub (Texas)",
@@ -63,7 +63,7 @@
      "US-TX"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "Ontario": {
     "name": "Ontario",
@@ -75,7 +75,7 @@
      "CA-ON"
     ],
     "first": "2026-09-23",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "GB": {
     "name": "Great Britain",
@@ -87,7 +87,7 @@
      "GB"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "NL": {
     "name": "Netherlands",
@@ -195,7 +195,7 @@
      "AU-NSW"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "Australia VIC": {
     "name": "Australia (Victoria)",
@@ -207,7 +207,7 @@
      "AU-VIC"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "New Zealand": {
     "name": "New Zealand (Auckland)",
@@ -219,7 +219,7 @@
      "NZ"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    }
   },
   "zones": {
@@ -315,7 +315,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-IL": {
     "series": "PJM",
@@ -324,7 +324,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-OH": {
     "series": "PJM",
@@ -333,7 +333,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -351,7 +351,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -360,7 +360,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-CA": {
     "series": "CAISO",
@@ -378,7 +378,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "IE": {
     "series": "IE",
@@ -468,7 +468,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -824,7 +824,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-IL": {
     "series": "PJM",
@@ -833,7 +833,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-OH": {
     "series": "PJM",
@@ -842,7 +842,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -860,7 +860,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -869,7 +869,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "US-CA": {
     "series": "CAISO",
@@ -887,7 +887,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "IE": {
     "series": "IE",
@@ -977,7 +977,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-28"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -1331,22 +1331,22 @@
   },
   {
    "name": "CAISO prices",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
    "name": "ERCOT prices",
-   "values": 363,
+   "values": 364,
    "errors": []
   },
   {
    "name": "Elexon prices",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
    "name": "IESO prices",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
@@ -1361,12 +1361,12 @@
   },
   {
    "name": "AEMO prices",
-   "values": 20,
+   "values": 22,
    "errors": []
   },
   {
    "name": "EMI prices",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
@@ -1375,7 +1375,7 @@
    "errors": [
     "IE(SEM) 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
     "NL 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "DE-LU 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "DE-LU 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /price?bzn=DE-LU&start=2026-12-19&end=2026-12-30 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connecti",
     "FR 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
     "SE1 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
     "NO2 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
@@ -1385,12 +1385,12 @@
   },
   {
    "name": "CAISO and ERCOT mix",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 54,
+   "values": 60,
    "errors": []
   },
   {
@@ -1402,13 +1402,13 @@
    "name": "Energy-Charts mix",
    "values": 0,
    "errors": [
-    "IE 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=ie&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
-    "GB 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=uk&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
-    "NL 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=nl&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
-    "DE 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=de&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "IE 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "GB 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "NL 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
+    "DE 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
     "FR 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "SE 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
-    "NO 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=no&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "SE 2026-12-19: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=se&start=2026-12-19&end=2026-12-29 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new con",
+    "NO 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
     "ES 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)",
     "IT 2026-12-19: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60)"
    ]

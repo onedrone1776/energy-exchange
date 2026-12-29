@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T04:39:38Z",
+ "generated_at": "2026-12-29T21:13:51Z",
  "rule": {
   "spike_times_usual": 1.5,
   "severe_times_usual": 2.0,
@@ -21,7 +21,7 @@
    "usual_usd_mwh": 28.2,
    "above_pct": 107,
    "level": "severe",
-   "active": true
+   "active": false
   },
   {
    "series": "Australia VIC",
