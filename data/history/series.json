@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T22:05:56Z",
+ "generated_at": "2026-12-30T23:38:56Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -360,7 +360,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "US-CA": {
     "series": "CAISO",
@@ -459,7 +459,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-29"
    },
    "CA-ON": {
     "series": "CA-ON",
@@ -869,7 +869,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-29"
    },
    "US-CA": {
     "series": "CAISO",
@@ -968,7 +968,7 @@
     "url": "https://energy-charts.info",
     "licence": "CC BY 4.0",
     "first": "2025-01-01",
-    "last": "2026-12-27"
+    "last": "2026-12-29"
    },
    "CA-ON": {
     "series": "CA-ON",
@@ -1378,7 +1378,7 @@
     "DE-LU 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-20&end=2026-12-31",
     "FR 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-20&end=2026-12-31",
     "SE1 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-20&end=2026-12-31",
-    "NO2 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-20&end=2026-12-31",
+    "NO2 2026-12-20: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "ES 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-20&end=2026-12-31",
     "IT-North 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-20&end=2026-12-31"
    ]
@@ -1390,10 +1390,8 @@
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 47,
-   "errors": [
-    "ERCO: ReadTimeout: HTTPSConnectionPool(host='api.eia.gov', port=443): Read timed out. (read timeout=90)"
-   ]
+   "values": 58,
+   "errors": []
   },
   {
    "name": "IESO and Hydro-Quebec mix",
@@ -1402,17 +1400,16 @@
   },
   {
    "name": "Energy-Charts mix",
-   "values": 0,
+   "values": 11,
    "errors": [
     "IE 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-20&end=2026-12-30",
     "GB 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-20&end=2026-12-30",
     "NL 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-20&end=2026-12-30",
-    "DE 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-20&end=2026-12-30",
-    "FR 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-20&end=2026-12-30",
-    "SE 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-20&end=2026-12-30",
-    "NO 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-20&end=2026-12-30",
-    "ES 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-20&end=2026-12-30",
-    "IT 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-20&end=2026-12-30"
+    "DE 2026-12-20: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "FR 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-20&end=2026-12-30",
+    "SE 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-20&end=2026-12-30",
+    "NO 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-20&end=2026-12-30",
+    "ES 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-20&end=2026-12-30"
    ]
   },
   {
