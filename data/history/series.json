@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T23:38:56Z",
+ "generated_at": "2026-12-31T15:18:27Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -171,7 +171,7 @@
      "JP-TKY"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "Japan Kansai": {
     "name": "Japan (Kansai)",
@@ -183,7 +183,7 @@
      "JP-KSI"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "Australia NSW": {
     "name": "Australia (New South Wales)",
@@ -195,7 +195,7 @@
      "AU-NSW"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "Australia VIC": {
     "name": "Australia (Victoria)",
@@ -207,7 +207,7 @@
      "AU-VIC"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "New Zealand": {
     "name": "New Zealand (Auckland)",
@@ -315,7 +315,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-IL": {
     "series": "PJM",
@@ -324,7 +324,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-OH": {
     "series": "PJM",
@@ -333,7 +333,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -342,7 +342,7 @@
     "url": "https://www.ercot.com/gridinfo/generation",
     "licence": "Free reuse of public data under ERCOT's terms",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-OR": {
     "series": "BPAT",
@@ -351,7 +351,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-30"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -360,7 +360,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-CA": {
     "series": "CAISO",
@@ -369,7 +369,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-GA": {
     "series": "SOCO",
@@ -378,7 +378,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-30"
    },
    "IE": {
     "series": "IE",
@@ -468,7 +468,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -477,7 +477,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -824,7 +824,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-IL": {
     "series": "PJM",
@@ -833,7 +833,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-OH": {
     "series": "PJM",
@@ -842,7 +842,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -851,7 +851,7 @@
     "url": "https://www.ercot.com/gridinfo/generation",
     "licence": "Free reuse of public data under ERCOT's terms",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-OR": {
     "series": "BPAT",
@@ -860,7 +860,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-30"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -869,7 +869,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-CA": {
     "series": "CAISO",
@@ -878,7 +878,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "US-GA": {
     "series": "SOCO",
@@ -887,7 +887,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-28"
+    "last": "2026-12-30"
    },
    "IE": {
     "series": "IE",
@@ -977,7 +977,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -986,7 +986,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-29"
+    "last": "2026-12-30"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -1331,7 +1331,7 @@
   },
   {
    "name": "CAISO prices",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
@@ -1341,17 +1341,17 @@
   },
   {
    "name": "Elexon prices",
-   "values": 11,
+   "values": 10,
    "errors": []
   },
   {
    "name": "IESO prices",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
    "name": "ONS prices",
-   "values": 12,
+   "values": 11,
    "errors": []
   },
   {
@@ -1366,21 +1366,21 @@
   },
   {
    "name": "EMI prices",
-   "values": 11,
+   "values": 10,
    "errors": []
   },
   {
    "name": "Energy-Charts prices",
    "values": 0,
    "errors": [
-    "IE(SEM) 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-12-20&end=2026-12-31",
-    "NL 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NL&start=2026-12-20&end=2026-12-31",
-    "DE-LU 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-20&end=2026-12-31",
-    "FR 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-20&end=2026-12-31",
-    "SE1 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-20&end=2026-12-31",
-    "NO2 2026-12-20: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "ES 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-20&end=2026-12-31",
-    "IT-North 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-20&end=2026-12-31"
+    "IE(SEM) 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-12-21&end=2027-01-01",
+    "NL 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NL&start=2026-12-21&end=2027-01-01",
+    "DE-LU 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-21&end=2027-01-01",
+    "FR 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-21&end=2027-01-01",
+    "SE1 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-21&end=2027-01-01",
+    "NO2 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-21&end=2027-01-01",
+    "ES 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-21&end=2027-01-01",
+    "IT-North 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-21&end=2027-01-01"
    ]
   },
   {
@@ -1390,7 +1390,7 @@
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 58,
+   "values": 60,
    "errors": []
   },
   {
@@ -1400,16 +1400,17 @@
   },
   {
    "name": "Energy-Charts mix",
-   "values": 11,
+   "values": 0,
    "errors": [
-    "IE 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-20&end=2026-12-30",
-    "GB 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-20&end=2026-12-30",
-    "NL 2026-12-20: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-20&end=2026-12-30",
-    "DE 2026-12-20: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "FR 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-20&end=2026-12-30",
-    "SE 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-20&end=2026-12-30",
-    "NO 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-20&end=2026-12-30",
-    "ES 2026-12-20: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-20&end=2026-12-30"
+    "IE 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-21&end=2026-12-31",
+    "GB 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-21&end=2026-12-31",
+    "NL 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-21&end=2026-12-31",
+    "DE 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-21&end=2026-12-31",
+    "FR 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-21&end=2026-12-31",
+    "SE 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-21&end=2026-12-31",
+    "NO 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-21&end=2026-12-31",
+    "ES 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-21&end=2026-12-31",
+    "IT 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-21&end=2026-12-31"
    ]
   },
   {
