@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T15:18:27Z",
+ "generated_at": "2027-01-01T02:45:01Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -51,7 +51,7 @@
      "US-CA"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "ERCOT North": {
     "name": "ERCOT North hub (Texas)",
@@ -63,7 +63,7 @@
      "US-TX"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "Ontario": {
     "name": "Ontario",
@@ -75,7 +75,7 @@
      "CA-ON"
     ],
     "first": "2026-09-23",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "GB": {
     "name": "Great Britain",
@@ -87,7 +87,7 @@
      "GB"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "NL": {
     "name": "Netherlands",
@@ -171,7 +171,7 @@
      "JP-TKY"
     ],
     "first": "2025-01-01",
-    "last": "2027-01-01"
+    "last": "2027-01-02"
    },
    "Japan Kansai": {
     "name": "Japan (Kansai)",
@@ -183,7 +183,7 @@
      "JP-KSI"
     ],
     "first": "2025-01-01",
-    "last": "2027-01-01"
+    "last": "2027-01-02"
    },
    "Australia NSW": {
     "name": "Australia (New South Wales)",
@@ -219,7 +219,7 @@
      "NZ"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    }
   },
   "zones": {
@@ -342,7 +342,7 @@
     "url": "https://www.ercot.com/gridinfo/generation",
     "licence": "Free reuse of public data under ERCOT's terms",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-OR": {
     "series": "BPAT",
@@ -851,7 +851,7 @@
     "url": "https://www.ercot.com/gridinfo/generation",
     "licence": "Free reuse of public data under ERCOT's terms",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-OR": {
     "series": "BPAT",
@@ -1327,7 +1327,9 @@
   {
    "name": "ICE hub prices (EIA)",
    "values": 671,
-   "errors": []
+   "errors": [
+    "2027: no file. ValueError: Excel file format cannot be determined, you must specify an engine manually. ValueError: Excel file format cannot be determined, you must specify an engine manually."
+   ]
   },
   {
    "name": "CAISO prices",
@@ -1336,8 +1338,10 @@
   },
   {
    "name": "ERCOT prices",
-   "values": 365,
-   "errors": []
+   "values": 366,
+   "errors": [
+    "2027: no file"
+   ]
   },
   {
    "name": "Elexon prices",
@@ -1351,7 +1355,7 @@
   },
   {
    "name": "ONS prices",
-   "values": 11,
+   "values": 10,
    "errors": []
   },
   {
@@ -1361,7 +1365,7 @@
   },
   {
    "name": "AEMO prices",
-   "values": 22,
+   "values": 20,
    "errors": []
   },
   {
@@ -1373,14 +1377,14 @@
    "name": "Energy-Charts prices",
    "values": 0,
    "errors": [
-    "IE(SEM) 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-12-21&end=2027-01-01",
-    "NL 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NL&start=2026-12-21&end=2027-01-01",
-    "DE-LU 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-21&end=2027-01-01",
-    "FR 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-21&end=2027-01-01",
-    "SE1 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-21&end=2027-01-01",
-    "NO2 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-21&end=2027-01-01",
-    "ES 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-21&end=2027-01-01",
-    "IT-North 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-21&end=2027-01-01"
+    "IE(SEM) 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IE%28SEM%29&start=2026-12-22&end=2027-01-02",
+    "NL 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NL&start=2026-12-22&end=2027-01-02",
+    "DE-LU 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-22&end=2027-01-02",
+    "FR 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=FR&start=2026-12-22&end=2027-01-02",
+    "SE1 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=SE1&start=2026-12-22&end=2027-01-02",
+    "NO2 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=NO2&start=2026-12-22&end=2027-01-02",
+    "ES 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=ES&start=2026-12-22&end=2027-01-02",
+    "IT-North 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/price?bzn=IT-North&start=2026-12-22&end=2027-01-02"
    ]
   },
   {
@@ -1390,27 +1394,27 @@
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 60,
+   "values": 54,
    "errors": []
   },
   {
    "name": "IESO and Hydro-Quebec mix",
-   "values": 11,
+   "values": 10,
    "errors": []
   },
   {
    "name": "Energy-Charts mix",
    "values": 0,
    "errors": [
-    "IE 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-21&end=2026-12-31",
-    "GB 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-21&end=2026-12-31",
-    "NL 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-21&end=2026-12-31",
-    "DE 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-21&end=2026-12-31",
-    "FR 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-21&end=2026-12-31",
-    "SE 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-21&end=2026-12-31",
-    "NO 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-21&end=2026-12-31",
-    "ES 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-21&end=2026-12-31",
-    "IT 2026-12-21: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-21&end=2026-12-31"
+    "IE 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=ie&start=2026-12-22&end=2027-01-01",
+    "GB 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-22&end=2027-01-01",
+    "NL 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-22&end=2027-01-01",
+    "DE 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-22&end=2027-01-01",
+    "FR 2026-12-22: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "SE 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-22&end=2027-01-01",
+    "NO 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-22&end=2027-01-01",
+    "ES 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-22&end=2027-01-01",
+    "IT 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-22&end=2027-01-01"
    ]
   },
   {
