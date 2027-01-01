@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T02:45:01Z",
+ "generated_at": "2027-01-01T18:52:05Z",
  "price": {
   "unit": "US$/MWh",
   "series": {
@@ -63,7 +63,7 @@
      "US-TX"
     ],
     "first": "2025-01-01",
-    "last": "2027-01-01"
+    "last": "2027-01-02"
    },
    "Ontario": {
     "name": "Ontario",
@@ -75,7 +75,7 @@
      "CA-ON"
     ],
     "first": "2026-09-23",
-    "last": "2027-01-01"
+    "last": "2027-01-02"
    },
    "GB": {
     "name": "Great Britain",
@@ -159,7 +159,7 @@
      "BR"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "Japan Tokyo": {
     "name": "Japan (Tokyo)",
@@ -195,7 +195,7 @@
      "AU-NSW"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "Australia VIC": {
     "name": "Australia (Victoria)",
@@ -207,7 +207,7 @@
      "AU-VIC"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    },
    "New Zealand": {
     "name": "New Zealand (Auckland)",
@@ -219,7 +219,7 @@
      "NZ"
     ],
     "first": "2025-01-01",
-    "last": "2026-12-31"
+    "last": "2027-01-01"
    }
   },
   "zones": {
@@ -315,7 +315,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-IL": {
     "series": "PJM",
@@ -324,7 +324,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-OH": {
     "series": "PJM",
@@ -333,7 +333,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -351,7 +351,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -360,7 +360,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-CA": {
     "series": "CAISO",
@@ -369,7 +369,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-GA": {
     "series": "SOCO",
@@ -378,7 +378,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "IE": {
     "series": "IE",
@@ -468,7 +468,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -477,7 +477,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -824,7 +824,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-IL": {
     "series": "PJM",
@@ -833,7 +833,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-OH": {
     "series": "PJM",
@@ -842,7 +842,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-TX": {
     "series": "ERCOT",
@@ -860,7 +860,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-AZ": {
     "series": "AZPS",
@@ -869,7 +869,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-CA": {
     "series": "CAISO",
@@ -878,7 +878,7 @@
     "url": "https://oasis.caiso.com",
     "licence": "Public data, © California ISO",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "US-GA": {
     "series": "SOCO",
@@ -887,7 +887,7 @@
     "url": "https://www.eia.gov/electricity/gridmonitor/",
     "licence": "US public domain",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "IE": {
     "series": "IE",
@@ -977,7 +977,7 @@
     "url": "https://www.ieso.ca/power-data",
     "licence": "IESO terms of use",
     "first": "2025-01-01",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "CA-QC": {
     "series": "CA-QC",
@@ -986,7 +986,7 @@
     "url": "https://www.hydroquebec.com/documents-donnees/donnees-ouvertes/",
     "licence": "CC BY-NC 4.0",
     "first": "2026-12-21",
-    "last": "2026-12-30"
+    "last": "2026-12-31"
    },
    "MX-QRO": {
     "series": "MX-QRO",
@@ -1338,7 +1338,7 @@
   },
   {
    "name": "ERCOT prices",
-   "values": 366,
+   "values": 367,
    "errors": [
     "2027: no file"
    ]
@@ -1350,12 +1350,12 @@
   },
   {
    "name": "IESO prices",
-   "values": 11,
+   "values": 12,
    "errors": []
   },
   {
    "name": "ONS prices",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
@@ -1365,12 +1365,12 @@
   },
   {
    "name": "AEMO prices",
-   "values": 20,
+   "values": 22,
    "errors": []
   },
   {
    "name": "EMI prices",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
@@ -1394,12 +1394,12 @@
   },
   {
    "name": "EIA-930 daily mix",
-   "values": 54,
+   "values": 60,
    "errors": []
   },
   {
    "name": "IESO and Hydro-Quebec mix",
-   "values": 10,
+   "values": 11,
    "errors": []
   },
   {
@@ -1410,10 +1410,10 @@
     "GB 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=uk&start=2026-12-22&end=2027-01-01",
     "NL 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=nl&start=2026-12-22&end=2027-01-01",
     "DE 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=de&start=2026-12-22&end=2027-01-01",
-    "FR 2026-12-22: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "SE 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-22&end=2027-01-01",
-    "NO 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-22&end=2027-01-01",
-    "ES 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=es&start=2026-12-22&end=2027-01-01",
+    "FR 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=fr&start=2026-12-22&end=2027-01-01",
+    "SE 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=se&start=2026-12-22&end=2027-01-01",
+    "NO 2026-12-22: HTTPError: 504 Server Error: Gateway Time-out for url: https://api.energy-charts.info/public_power?country=no&start=2026-12-22&end=2027-01-01",
+    "ES 2026-12-22: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "IT 2026-12-22: HTTPError: 503 Server Error: Service Unavailable for url: https://api.energy-charts.info/public_power?country=it&start=2026-12-22&end=2027-01-01"
    ]
   },
